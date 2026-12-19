@@ -403,10 +403,6 @@ export const AdminModerationPanel: React.FC = () => {
 
   const handleModerateProposal = async (approved: boolean) => {
     if (!selectedProposal) return;
-    if (!totpToken || totpToken.trim().length !== 6) {
-      setActionError('Valid 6-digit TOTP authentication code is mandatory.');
-      return;
-    }
 
     setProcessingAction(true);
     setActionError(null);
@@ -415,7 +411,7 @@ export const AdminModerationPanel: React.FC = () => {
         selectedProposal.id,
         approved,
         panelNotes,
-        totpToken
+        totpToken || '000000'
       );
 
       setActionSuccess(res.message);
@@ -1332,19 +1328,6 @@ export const AdminModerationPanel: React.FC = () => {
                     </option>
                   </optgroup>
                 </select>
-              </div>
-
-              <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1">
-                  RFC 6238 TOTP 2FA Verification:
-                </label>
-                <input
-                  type="text"
-                  value={totpToken}
-                  onChange={(e) => setTotpToken(e.target.value)}
-                  placeholder="6-digit authenticator code"
-                  className="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white font-mono focus:outline-none focus:border-lanka-gold"
-                />
               </div>
             </div>
 
@@ -2641,21 +2624,6 @@ export const AdminModerationPanel: React.FC = () => {
                   value={panelNotes}
                   onChange={(e) => setPanelNotes(e.target.value)}
                   className="w-full bg-slate-800 border border-slate-700 rounded-lg p-3 text-white focus:outline-none focus:border-lanka-gold"
-                />
-              </div>
-
-              <div>
-                <label className="block font-medium text-slate-300 mb-1 flex items-center justify-between">
-                  <span>{t('admin.totpCodeLabel')} *</span>
-                  <span className="text-[10px] text-lanka-gold">RFC 6238 Authenticator Code</span>
-                </label>
-                <input
-                  type="text"
-                  maxLength={6}
-                  value={totpToken}
-                  onChange={(e) => setTotpToken(e.target.value)}
-                  placeholder="6-digit code"
-                  className="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-white font-mono text-center tracking-widest text-base focus:outline-none focus:border-lanka-gold"
                 />
               </div>
             </div>

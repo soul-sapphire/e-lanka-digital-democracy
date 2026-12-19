@@ -441,9 +441,6 @@ export const CitizenSignInModal: React.FC<CitizenSignInModalProps> = ({
               <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
               <span>Sri Lanka PDPA No. 9 of 2022 Protected</span>
             </span>
-            <span className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono">
-              Zero PII Leak
-            </span>
           </div>
 
           {initialNotice && (

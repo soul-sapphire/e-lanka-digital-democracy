@@ -1028,7 +1028,7 @@ export const api = {
     email: string;
     password: string;
     role: 'PANEL_MODERATOR' | 'POLICY_ADMIN' | 'SYSTEM_AUDITOR';
-    totpToken: string;
+    totpToken?: string;
   }): Promise<any> => {
     const live = await tryFetch<any>('/auth/admin-login', {
       method: 'POST',
@@ -1040,15 +1040,12 @@ export const api = {
     if (credentials.email.toLowerCase() !== 'admin@cslk.org' || credentials.password !== 'E-LankaAdmin2026!') {
       throw new Error('Invalid administrative email address or password.');
     }
-    if (!credentials.totpToken || credentials.totpToken.trim().length !== 6) {
-      throw new Error('A 6-digit TOTP code is required.');
-    }
 
     const user = {
       id: `admin_master`,
       role: credentials.role,
       anonymizedAlias: `Admin-${credentials.role}`,
-      totpEnabled: true,
+      totpEnabled: false,
       requires2FA: false
     };
     return { token: `demo_jwt_admin_${Date.now()}`, user };
