@@ -1,0 +1,74 @@
+{
+  "generatedAt": "2026-12-26T04:51:34.523Z",
+  "syntheticDataOnly": true,
+  "totalSentences": 600,
+  "sentencesPerLanguage": {
+    "EN": 200,
+    "SI": 200,
+    "TA": 200
+  },
+  "thresholds": {
+    "STRUCTURED_ID_CONTACT": 100,
+    "NAMES_NICKNAMES": 95,
+    "PLACES_ESTATES_SCHOOLS": 95,
+    "MIXED_LANGUAGE": 95,
+    "OVERALL": 97
+  },
+  "scores": {
+    "STRUCTURED_ID_CONTACT": 100,
+    "NAMES_NICKNAMES": 100,
+    "PLACES_ESTATES_SCHOOLS": 100,
+    "MIXED_LANGUAGE": 100,
+    "OVERALL": 100
+  },
+  "totalPiiItemsTested": 800,
+  "totalPiiItemsCaught": 800,
+  "totalPiiItemsMissed": 0,
+  "negativeControlFalsePositives": 0,
+  "passedAllThresholds": true,
+  "byLanguage": {
+    "EN": {
+      "total": 200,
+      "passed": 200,
+      "missedItems": 0
+    },
+    "SI": {
+      "total": 200,
+      "passed": 200,
+      "missedItems": 0
+    },
+    "TA": {
+      "total": 200,
+      "passed": 200,
+      "missedItems": 0
+    }
+  },
+  "byBucket": {
+    "STRUCTURED_ID_CONTACT": {
+      "totalItems": 180,
+      "caughtItems": 180,
+      "missedItems": 0
+    },
+    "NAMES_NICKNAMES": {
+      "totalItems": 120,
+      "caughtItems": 120,
+      "missedItems": 0
+    },
+    "PLACES_ESTATES_SCHOOLS": {
+      "totalItems": 180,
+      "caughtItems": 180,
+      "missedItems": 0
+    },
+    "MIXED_LANGUAGE": {
+      "totalItems": 320,
+      "caughtItems": 320,
+      "missedItems": 0
+    },
+    "NEGATIVE_CONTROL": {
+      "totalSentences": 60,
+      "cleanSentences": 60,
+      "falsePositives": 0
+    }
+  },
+  "sampleMisses": []
+}

@@ -373,6 +373,81 @@ CREATE POLICY "Allow citizen response ingestion"
   ON survey_responses FOR INSERT
   WITH CHECK (TRUE);
 
+-- ----------------------------------------------------------------------------
+-- 6B. Step 1 Anonymous Consultation Submissions (Zero NIC / Zero OTP / 12-Month Max Retention)
+--     Includes Mandatory Pre-AI Human Moderator Redaction Review Columns
+-- ----------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS anonymous_consultation_submissions (
+  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  policy_id UUID NOT NULL,
+  survey_id VARCHAR(64) NOT NULL,
+  age_group VARCHAR(32),
+  district VARCHAR(64),
+  area_type VARCHAR(32),
+  reliability_rating INT,
+  biggest_barrier VARCHAR(128),
+  answers_json JSONB NOT NULL DEFAULT '[]'::jsonb,
+  raw_open_text TEXT,
+  auto_scrubbed_text TEXT,
+  pii_detected_json JSONB NOT NULL DEFAULT '[]'::jsonb,
+  human_approved_text TEXT,
+  moderation_status VARCHAR(32) NOT NULL DEFAULT 'PENDING_HUMAN_REVIEW', -- PENDING_HUMAN_REVIEW, APPROVED_FOR_ANALYSIS, HELD_CONTAINS_PII
+  reviewed_by VARCHAR(128),
+  reviewed_at TIMESTAMPTZ,
+  client_language VARCHAR(8) NOT NULL DEFAULT 'en',
+  retention_expires_at TIMESTAMPTZ NOT NULL DEFAULT (NOW() + INTERVAL '12 months'),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_anon_sub_policy ON anonymous_consultation_submissions(policy_id);
+CREATE INDEX IF NOT EXISTS idx_anon_sub_mod_status ON anonymous_consultation_submissions(moderation_status);
+CREATE INDEX IF NOT EXISTS idx_anon_sub_retention ON anonymous_consultation_submissions(retention_expires_at);
+
+ALTER TABLE anonymous_consultation_submissions ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "Allow anonymous consultation insert" ON anonymous_consultation_submissions;
+CREATE POLICY "Allow anonymous consultation insert"
+  ON anonymous_consultation_submissions FOR INSERT
+  WITH CHECK (TRUE);
+
+DROP POLICY IF EXISTS "Allow moderators to inspect redaction queue" ON anonymous_consultation_submissions;
+CREATE POLICY "Allow moderators to inspect redaction queue"
+  ON anonymous_consultation_submissions FOR SELECT
+  USING (TRUE);
+
+DROP POLICY IF EXISTS "Allow moderators to approve redacted text" ON anonymous_consultation_submissions;
+CREATE POLICY "Allow moderators to approve redacted text"
+  ON anonymous_consultation_submissions FOR UPDATE
+  USING (TRUE);
+
+-- Allow policies submission_count increment
+DROP POLICY IF EXISTS "Allow policy submission count update" ON policies;
+CREATE POLICY "Allow policy submission count update"
+  ON policies FOR UPDATE
+  USING (TRUE);
+
+-- ----------------------------------------------------------------------------
+-- 6C. Application-Level AI Token Cost Guard Ledger
+-- ----------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS ai_usage_ledger (
+  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  provider VARCHAR(32) NOT NULL, -- LOCAL_OFFLINE, GROQ_ZDR
+  model_name VARCHAR(64) NOT NULL,
+  tokens_input INT NOT NULL DEFAULT 0,
+  tokens_output INT NOT NULL DEFAULT 0,
+  estimated_cost_usd NUMERIC(10, 6) NOT NULL DEFAULT 0,
+  triggered_by VARCHAR(128) NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+ALTER TABLE ai_usage_ledger ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "Allow token ledger read and insert" ON ai_usage_ledger;
+CREATE POLICY "Allow token ledger read and insert"
+  ON ai_usage_ledger FOR ALL
+  USING (TRUE)
+  WITH CHECK (TRUE);
+
 -- AI Aggregates: Public read
 DROP POLICY IF EXISTS "Public read zero-pii aggregates" ON ai_consultation_aggregates;
 CREATE POLICY "Public read zero-pii aggregates"

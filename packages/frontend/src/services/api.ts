@@ -49,8 +49,34 @@ import {
   fetchLivePetitionsFromSupabase,
   fetchLiveCounterFromSupabase,
   recordSignatureInSupabase,
-  createPetitionInSupabase
+  createPetitionInSupabase,
+  submitAnonymousConsultationToSupabase,
+  fetchRedactionQueueFromSupabase,
+  updateRedactionApprovalInSupabase,
+  AnonymousConsultationSubmissionRecord
 } from './supabase.service';
+import { scrubSriLankanPII } from './redaction.service';
+
+const LOCAL_REDACTION_QUEUE_KEY = 'elanka_cslk_redaction_queue_v1';
+
+function getLocalRedactionQueue(): AnonymousConsultationSubmissionRecord[] {
+  try {
+    const raw = localStorage.getItem(LOCAL_REDACTION_QUEUE_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveLocalRedactionQueue(items: AnonymousConsultationSubmissionRecord[]): void {
+  try {
+    localStorage.setItem(LOCAL_REDACTION_QUEUE_KEY, JSON.stringify(items.slice(0, 200)));
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
+export type { AnonymousConsultationSubmissionRecord };
 
 export {
   getClientDemoPolicies,
@@ -62,7 +88,10 @@ export {
   fetchLivePetitionsFromSupabase,
   fetchLiveCounterFromSupabase,
   recordSignatureInSupabase,
-  createPetitionInSupabase
+  createPetitionInSupabase,
+  submitAnonymousConsultationToSupabase,
+  fetchRedactionQueueFromSupabase,
+  updateRedactionApprovalInSupabase
 };
 
 const API_BASE = '/api/v1';
@@ -293,24 +322,112 @@ export const api = {
     answers: any[];
     citizenIdentifier?: string;
     clientLanguage: string;
-  }): Promise<{ success: boolean; submissionCount: number }> => {
+  }): Promise<{ success: boolean; submissionCount: number; savedToCloud?: boolean }> => {
     const live = await tryFetch<{ success: boolean; submissionCount: number }>('/surveys/submit', {
       method: 'POST',
       body: JSON.stringify(payload)
     });
     if (live) return live;
 
-    // Standalone fallback: increment submission count
+    // Extract structured anonymous Step 1 answers (Zero NIC, Zero OTP)
+    const findAnswer = (qId: string) => payload.answers.find((a) => a.questionId === qId);
+    const openAns = payload.answers.find((a) => a.questionType === 'OPEN_TEXT' || a.questionId === 'q005');
+    const rawOpenText = (openAns?.rawOpenText || '').trim();
+    const firstPassRedaction = scrubSriLankanPII(rawOpenText);
+
+    const id =
+      typeof crypto !== 'undefined' && crypto.randomUUID
+        ? crypto.randomUUID()
+        : `sub_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+
+    const now = new Date();
+    const expires = new Date(now.getTime() + 365 * 24 * 3600 * 1000); // 12-month max retention
+
+    const record: AnonymousConsultationSubmissionRecord = {
+      id,
+      policyId: payload.policyId,
+      surveyId: payload.surveyId,
+      ageGroup: findAnswer('q001')?.selectedOptionId,
+      district: findAnswer('q002')?.selectedOptionId,
+      areaType: findAnswer('q002b')?.selectedOptionId,
+      reliabilityRating: findAnswer('q003')?.numericRating,
+      biggestBarrier: findAnswer('q004')?.selectedOptionId,
+      answersJson: payload.answers,
+      rawOpenText,
+      autoScrubbedText: firstPassRedaction.scrubbedText,
+      piiDetected: firstPassRedaction.piiItemsDetected,
+      moderationStatus: rawOpenText ? 'PENDING_HUMAN_REVIEW' : 'APPROVED_FOR_ANALYSIS',
+      clientLanguage: payload.clientLanguage || 'en',
+      createdAt: now.toISOString(),
+      retentionExpiresAt: expires.toISOString(),
+      source: 'LOCAL'
+    };
+
+    // Attempt direct Supabase cloud persistence first
+    let savedToCloud = false;
+    let cloudCount: number | undefined;
+    const sbRes = await submitAnonymousConsultationToSupabase(record);
+    if (sbRes.success) {
+      savedToCloud = true;
+      cloudCount = sbRes.newSubmissionCount;
+      record.source = 'SUPABASE';
+    }
+
+    // Mirror into local redaction queue so Admin Pre-AI Human Review works seamlessly online or offline
+    const existingQueue = getLocalRedactionQueue();
+    saveLocalRedactionQueue([record, ...existingQueue]);
+
+    // Update policy submission count locally as well
     const policies = getClientDemoPolicies(true);
     const policy = policies.find(p => p.id === payload.policyId);
-    let newCount = 1;
+    let newCount = cloudCount ?? 1;
     if (policy) {
-      policy.submissionCount += 1;
+      policy.submissionCount = cloudCount ?? (policy.submissionCount + 1);
       newCount = policy.submissionCount;
       saveClientDemoPolicies(policies);
     }
 
-    return { success: true, submissionCount: newCount };
+    return { success: true, submissionCount: newCount, savedToCloud };
+  },
+
+  getRedactionReviewQueue: async (policyId?: string): Promise<AnonymousConsultationSubmissionRecord[]> => {
+    const sbItems = await fetchRedactionQueueFromSupabase(policyId);
+    const localItems = getLocalRedactionQueue().filter((item) => !policyId || item.policyId === policyId);
+
+    const merged = new Map<string, AnonymousConsultationSubmissionRecord>();
+    if (sbItems) {
+      sbItems.forEach((item) => merged.set(item.id, item));
+    }
+    localItems.forEach((item) => {
+      if (!merged.has(item.id)) merged.set(item.id, item);
+    });
+
+    return Array.from(merged.values()).sort(
+      (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+    );
+  },
+
+  saveRedactionDecision: async (params: {
+    id: string;
+    approvedText: string;
+    status: 'APPROVED_FOR_ANALYSIS' | 'HELD_CONTAINS_PII';
+    reviewedBy: string;
+  }): Promise<{ success: boolean }> => {
+    await updateRedactionApprovalInSupabase(params);
+
+    const localItems = getLocalRedactionQueue().map((item) =>
+      item.id === params.id
+        ? {
+            ...item,
+            humanApprovedText: params.approvedText,
+            moderationStatus: params.status,
+            reviewedBy: params.reviewedBy,
+            reviewedAt: new Date().toISOString()
+          }
+        : item
+    );
+    saveLocalRedactionQueue(localItems);
+    return { success: true };
   },
 
   // Petitions

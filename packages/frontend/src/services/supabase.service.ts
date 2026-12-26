@@ -326,3 +326,169 @@ export async function createPetitionInSupabase(petition: EPetition): Promise<{
     return { success: false, error: err.message || 'Failed to insert petition' };
   }
 }
+
+export interface AnonymousConsultationSubmissionRecord {
+  id: string;
+  policyId: string;
+  surveyId: string;
+  ageGroup?: string;
+  district?: string;
+  areaType?: string;
+  reliabilityRating?: number;
+  biggestBarrier?: string;
+  answersJson: any[];
+  rawOpenText: string;
+  autoScrubbedText: string;
+  piiDetected: { type: string; count: number }[];
+  humanApprovedText?: string;
+  moderationStatus: 'PENDING_HUMAN_REVIEW' | 'APPROVED_FOR_ANALYSIS' | 'HELD_CONTAINS_PII';
+  reviewedBy?: string;
+  reviewedAt?: string;
+  clientLanguage: string;
+  createdAt: string;
+  retentionExpiresAt: string;
+  source?: 'SUPABASE' | 'LOCAL';
+}
+
+/**
+ * Persist an Anonymous Step 1 Consultation Submission to Supabase PostgreSQL
+ * Zero NIC, zero phone/email OTP, automatic 12-month retention expiry.
+ */
+export async function submitAnonymousConsultationToSupabase(record: AnonymousConsultationSubmissionRecord): Promise<{
+  success: boolean;
+  newSubmissionCount?: number;
+  error?: string;
+}> {
+  const sb = getSupabase();
+  if (!sb) {
+    return { success: false, error: 'Supabase client not initialized' };
+  }
+
+  try {
+    const isValidUuid = (val?: string) =>
+      typeof val === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(val);
+    const validId = isValidUuid(record.id)
+      ? record.id
+      : (typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : record.id);
+
+    const { error: insertError } = await sb.from('anonymous_consultation_submissions').insert({
+      id: validId,
+      policy_id: record.policyId,
+      survey_id: record.surveyId,
+      age_group: record.ageGroup || null,
+      district: record.district || null,
+      area_type: record.areaType || null,
+      reliability_rating: record.reliabilityRating ?? null,
+      biggest_barrier: record.biggestBarrier || null,
+      answers_json: record.answersJson,
+      raw_open_text: record.rawOpenText || null,
+      auto_scrubbed_text: record.autoScrubbedText || null,
+      pii_detected_json: record.piiDetected || [],
+      moderation_status: record.moderationStatus,
+      client_language: record.clientLanguage || 'en',
+      retention_expires_at: record.retentionExpiresAt
+    });
+
+    if (insertError) {
+      console.warn('[Supabase Frontend] Anonymous consultation insert error:', insertError.message);
+      return { success: false, error: insertError.message };
+    }
+
+    // Increment real submission count on policies table
+    const { data: polRow } = await sb
+      .from('policies')
+      .select('submission_count')
+      .eq('id', record.policyId)
+      .maybeSingle();
+
+    const newCount = (polRow?.submission_count || 0) + 1;
+    await sb
+      .from('policies')
+      .update({ submission_count: newCount })
+      .eq('id', record.policyId);
+
+    return { success: true, newSubmissionCount: newCount };
+  } catch (err: any) {
+    return { success: false, error: err.message || 'Failed to save anonymous consultation' };
+  }
+}
+
+/**
+ * Fetch anonymous consultation submissions awaiting Human Moderator Redaction Review
+ */
+export async function fetchRedactionQueueFromSupabase(policyId?: string): Promise<AnonymousConsultationSubmissionRecord[] | null> {
+  const sb = getSupabase();
+  if (!sb) return null;
+
+  try {
+    let query = sb
+      .from('anonymous_consultation_submissions')
+      .select('*')
+      .order('created_at', { ascending: false })
+      .limit(100);
+
+    if (policyId) {
+      query = query.eq('policy_id', policyId);
+    }
+
+    const { data, error } = await query;
+    if (error || !data) {
+      return null;
+    }
+
+    return data.map((row: any) => ({
+      id: row.id,
+      policyId: row.policy_id,
+      surveyId: row.survey_id,
+      ageGroup: row.age_group,
+      district: row.district,
+      areaType: row.area_type,
+      reliabilityRating: row.reliability_rating,
+      biggestBarrier: row.biggest_barrier,
+      answersJson: row.answers_json || [],
+      rawOpenText: row.raw_open_text || '',
+      autoScrubbedText: row.auto_scrubbed_text || '',
+      piiDetected: row.pii_detected_json || [],
+      humanApprovedText: row.human_approved_text || undefined,
+      moderationStatus: row.moderation_status || 'PENDING_HUMAN_REVIEW',
+      reviewedBy: row.reviewed_by || undefined,
+      reviewedAt: row.reviewed_at || undefined,
+      clientLanguage: row.client_language || 'en',
+      createdAt: row.created_at,
+      retentionExpiresAt: row.retention_expires_at,
+      source: 'SUPABASE' as const
+    }));
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Persist Human Moderator Pre-AI Redaction Approval or Hold Decision in Supabase
+ */
+export async function updateRedactionApprovalInSupabase(params: {
+  id: string;
+  approvedText: string;
+  status: 'APPROVED_FOR_ANALYSIS' | 'HELD_CONTAINS_PII';
+  reviewedBy: string;
+}): Promise<{ success: boolean; error?: string }> {
+  const sb = getSupabase();
+  if (!sb) return { success: false, error: 'Supabase client not initialized' };
+
+  try {
+    const { error } = await sb
+      .from('anonymous_consultation_submissions')
+      .update({
+        human_approved_text: params.approvedText,
+        moderation_status: params.status,
+        reviewed_by: params.reviewedBy,
+        reviewed_at: new Date().toISOString()
+      })
+      .eq('id', params.id);
+
+    if (error) return { success: false, error: error.message };
+    return { success: true };
+  } catch (err: any) {
+    return { success: false, error: err.message || 'Update failed' };
+  }
+}
