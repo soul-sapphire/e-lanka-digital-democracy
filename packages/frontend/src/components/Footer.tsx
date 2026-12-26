@@ -12,18 +12,20 @@ export const Footer: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
           {/* Column 1: Platform Overview */}
           <div className="space-y-3">
-            <div className="flex items-center gap-2">
-              <div className="w-7 h-7 rounded bg-lanka-maroon border border-lanka-gold/50 flex items-center justify-center text-lanka-gold font-bold text-xs">
-                EL
-              </div>
+            <div className="flex items-center gap-2.5">
+              <img
+                src="/logos/cslk-logo-green.jpg"
+                alt="CSLK"
+                className="w-8 h-8 rounded object-cover border border-emerald-600/40"
+              />
               <span className="font-bold text-white text-sm">E-LANKA DEMOCRACY</span>
             </div>
             <p className="text-slate-400 text-xs leading-relaxed">
-              Sri Lanka's sovereign civic engagement ecosystem designed for transparent policy formulation, verified e-petitioning, and privacy-preserving public consultation.
+              Beyond Comments: Turn Your Voice into National Policy. Operated by Community Solutions Lanka (CSLK) for anonymous public consultations and civic literacy across Sri Lanka.
             </p>
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-slate-900 border border-slate-800 text-[11px] text-lanka-gold font-mono">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-slate-900 border border-slate-800 text-[11px] text-emerald-400 font-mono">
               <Cpu className="w-3.5 h-3.5" />
-              <span>Sovereign Civic Platform • Verified & Secure</span>
+              <span>Civic Platform • PDPA No. 9 of 2022</span>
             </div>
           </div>
 
@@ -61,7 +63,7 @@ export const Footer: React.FC = () => {
               Security & Integrity
             </h4>
             <p className="text-xs text-slate-400 leading-relaxed">
-              Your signature and identity are 100% secure. Protected by military-grade privacy safeguards and statutory PDPA disclosure protocols.
+              Built with Sri Lanka PDPA No. 9 of 2022 data minimization, 12-month maximum retention, and 72-hour Sri Lanka CERT (cert@cert.gov.lk) breach disclosure protocols.
             </p>
             <div className="pt-1 flex flex-col space-y-1.5 font-medium">
               <Link
@@ -125,6 +127,68 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
+        {/* Official Partner Visibility Bar — DAL Communication Guidelines: Bottom CIVICUS first, then Organisation Logo */}
+        <div className="py-6 border-t border-slate-800/80 space-y-4">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-6">
+              <a
+                href="https://www.civicus.org"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-white px-4 py-2 rounded-xl shadow-sm hover:opacity-95 transition-opacity flex items-center"
+                title="CIVICUS"
+              >
+                <img
+                  src="/logos/civicus-logo.png"
+                  alt="CIVICUS"
+                  className="h-11 sm:h-12 w-auto object-contain"
+                />
+              </a>
+
+              <a
+                href="https://www.cslk.org"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-3 py-1.5 rounded-xl bg-[#0d280c]/70 border border-emerald-700/40 hover:opacity-95 transition-opacity flex items-center"
+                title="Community Solutions Lanka (CSLK) — Our Community, Our Solutions"
+              >
+                <img
+                  src="/logos/cslk-logo-transparent.png"
+                  alt="Community Solutions Lanka (CSLK)"
+                  className="h-11 sm:h-12 w-auto object-contain"
+                />
+              </a>
+            </div>
+
+            <div className="text-center sm:text-right max-w-md space-y-1">
+              <p className="text-xs text-slate-300 leading-relaxed">
+                This platform was developed as part of the{' '}
+                <a
+                  href="https://web.civicus.org/DAL"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-lanka-gold hover:underline font-semibold"
+                >
+                  CIVICUS Digital Action Lab (DAL)
+                </a>
+                , under the{' '}
+                <a
+                  href="https://web.civicus.org/DDI"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-lanka-gold hover:underline font-semibold"
+                >
+                  Digital Democracy Initiative (DDI)
+                </a>
+                .
+              </p>
+              <p className="text-[11px] text-slate-500">
+                Community Solutions Lanka (CSLK) • Registered under the Voluntary Social Service Organizations Act No. 31 of 1980
+              </p>
+            </div>
+          </div>
+        </div>
+
         {/* Essential Legal & Security Quick Links Bar */}
         <div className="py-4 border-t border-slate-800/80 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-medium text-slate-400">
           <Link to="/privacy" className="hover:text-lanka-gold transition-colors">
@@ -155,11 +219,11 @@ export const Footer: React.FC = () => {
         {/* Bottom copyright & build note */}
         <div className="pt-4 border-t border-slate-900 flex flex-col sm:flex-row items-center justify-between text-[11px] text-slate-500 gap-2">
           <div>
-            © 2026 E-Lanka Digital Democracy Platform. Open Civic Architecture.
+            © 2026–2027 Community Solutions Lanka (CSLK) • E-Lanka Digital Democracy Platform.
           </div>
           <div className="flex items-center gap-1 text-slate-500">
-            <span>Built for the Citizens of Sri Lanka with</span>
-            <Heart className="w-3 h-3 text-red-500 fill-red-500 inline" />
+            <span>Our Community – Our Solutions • Sri Lanka</span>
+            <Heart className="w-3 h-3 text-emerald-500 fill-emerald-500 inline" />
           </div>
         </div>
       </div>

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import {
@@ -12,50 +12,61 @@ import {
   Trophy,
   Users,
   Globe2,
-  ArrowRight
+  ArrowRight,
+  Lock
 } from 'lucide-react';
 
 export const LMSAcademyView: React.FC = () => {
   const { t } = useTranslation();
 
+  // Age-Range Gate for Online Course (Never asks for NIC or ID documents)
+  const [selectedAgeRange, setSelectedAgeRange] = useState<'AGE_15' | 'AGE_16_17' | 'AGE_18_PLUS' | null>(null);
+  const [guardianConsentConfirmed, setGuardianConsentConfirmed] = useState(false);
+
   const officialCourse = {
     id: 'LMS-CSLK-DDR',
     title: 'Digital Democracy and Rights',
-    subtitle: 'Official National Civic Literacy & Digital Rights Certification',
-    category: 'Certified Civic Program',
-    duration: 'Open Access • 3 Hours • Self-Paced • Sinhala / தமிழ் / English • Automated E-Certificate',
-    level: 'All Sri Lankan Citizens & Youth',
-    url: 'https://www.cslk.org/courses/digital-democracy-and-rights',
+    subtitle: 'A free, 3-hour, self-paced trilingual online course (Sinhala, Tamil, English) with an automated e-certificate. Youth learn civic literacy, digital safety under Sri Lankan law, and how to participate safely in public policy.',
+    category: 'Official CSLK Online Course',
+    duration: 'Free • 3 Hours • Self-Paced • Sinhala / தமிழ் / English • Automated E-Certificate',
+    level: 'Sri Lankan Youth & Citizens (Ages 15+)',
+    // Kept completely separate from E-Lanka core app — linked via standard external web link only (no webhook auto-promotion)
+    url: 'https://www.cslk.org',
     modules: [
       {
         number: '01',
-        title: 'Module 1: Digital Democracy & Civic Literacy',
+        title: 'Module 1: Digital Democracy, Civic Literacy & Policy-Making',
         topics: [
-          'Foundations of citizen participation, constitutional rights, and public petitions',
-          'Democracy in the information age: How policy consultations shape statutory law',
-          'Navigating parliamentary committee referrals and citizen oversight'
+          'Participatory governance and citizen rights in Sri Lanka',
+          'How public policy is formulated and debated in Sri Lanka',
+          'Inclusive youth engagement across all districts and communities'
         ]
       },
       {
         number: '02',
-        title: 'Module 2: Digital Safety, Online Safety Act 2024 & PDPA 2022',
+        title: 'Module 2: Digital Safety, Privacy & Sri Lankan Law',
         topics: [
-          'Practical citizen rights under the Personal Data Protection Act (PDPA) No. 9 of 2022',
-          'Analyzing the Online Safety Act (OSA) No. 9 of 2024 and protecting speech from misuse',
-          'Digital hygiene, encrypted communications, and counteracting harassment or doxxing'
+          'Personal Data Protection Act (PDPA) No. 9 of 2022 citizen rights',
+          'Online Safety Act awareness and responsible digital expression',
+          'Two-factor authentication (2FA), phishing defense, and digital hygiene'
         ]
       },
       {
         number: '03',
         title: 'Module 3: Practical Guide to E-Lanka',
         topics: [
-          'Step-by-step citizen submission guide: Proposing policies and signing verified e-petitions',
-          'How military-grade encryption protects your identity and ensures 100% security',
-          'How to delete your account and data (PDPA Section 16) and verify privacy records'
+          'How to join anonymous public consultations safely without sharing personal IDs',
+          'How to read public consultation dashboards and policy reports',
+          'How to participate responsibly in evidence-based civic advocacy'
         ]
       }
     ]
   };
+
+  const canOpenCourse =
+    selectedAgeRange === 'AGE_18_PLUS' ||
+    selectedAgeRange === 'AGE_16_17' ||
+    (selectedAgeRange === 'AGE_15' && guardianConsentConfirmed);
 
   return (
     <div className="space-y-8 pb-16 max-w-5xl mx-auto">
@@ -63,13 +74,13 @@ export const LMSAcademyView: React.FC = () => {
       <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-10 text-white space-y-3 shadow-xl">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-lanka-gold/15 border border-lanka-gold/30 text-xs font-semibold text-lanka-gold">
           <BookOpen className="w-3.5 h-3.5" />
-          <span>Trilingual Online Course • Hosted on www.cslk.org</span>
+          <span>Trilingual Online Course • Hosted Separately on www.cslk.org</span>
         </div>
         <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
-          Democracy Academy & Civic Learning Platform
+          Democracy Academy &amp; Civic Learning Platform
         </h1>
         <p className="text-sm text-slate-300 max-w-3xl leading-relaxed">
-          Empowering citizens with foundational knowledge on democratic rights, digital safety, and sovereign participation. Hosted by <strong className="text-white">Community Solutions Lanka (CSLK)</strong>. Earn your automated, verifiable e-certificate upon completion.
+          {officialCourse.subtitle} Hosted independently by <strong className="text-white">Community Solutions Lanka (CSLK)</strong>.
         </p>
       </div>
 
@@ -84,7 +95,7 @@ export const LMSAcademyView: React.FC = () => {
                 OFFICIAL COURSE
               </span>
               <span className="text-emerald-400 font-semibold px-2.5 py-1 rounded bg-emerald-950/70 border border-emerald-800 flex items-center gap-1">
-                <Sparkles className="w-3.5 h-3.5" /> Open Access & Accredited
+                <Sparkles className="w-3.5 h-3.5" /> Free &amp; Open Access
               </span>
               <span className="text-slate-300 flex items-center gap-1">
                 <Globe2 className="w-3.5 h-3.5 text-lanka-gold" /> Trilingual: සිංහල • தமிழ் • English
@@ -94,19 +105,119 @@ export const LMSAcademyView: React.FC = () => {
               {officialCourse.title}
             </h2>
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              {officialCourse.subtitle}
+              {officialCourse.duration}
             </p>
           </div>
+        </div>
 
-          <a
-            href={officialCourse.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full md:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-lanka-gold hover:bg-amber-400 text-slate-950 font-black text-xs sm:text-sm uppercase tracking-wider transition-all shadow-xl hover:scale-105 shrink-0"
-          >
-            <span>OPEN COURSE AT WWW.CSLK.ORG</span>
-            <ExternalLink className="w-4 h-4" />
-          </a>
+        {/* Age-Range Safeguard Enrollment Gate (Ages 15 / 16-17 / 18+ — Zero ID Documents) */}
+        <div className="p-5 rounded-2xl bg-slate-950/80 border border-slate-700/80 space-y-4">
+          <div className="flex items-center justify-between flex-wrap gap-2">
+            <div className="flex items-center gap-2 text-emerald-400 font-bold text-xs uppercase tracking-wider">
+              <ShieldCheck className="w-4 h-4" />
+              <span>Step 1: Select Your Age Range to Access Course</span>
+            </div>
+            <span className="text-[11px] text-slate-400">No NIC or identity document required</span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+            <button
+              type="button"
+              onClick={() => {
+                setSelectedAgeRange('AGE_15');
+                setGuardianConsentConfirmed(false);
+              }}
+              className={`p-3.5 rounded-xl border text-left transition-all ${
+                selectedAgeRange === 'AGE_15'
+                  ? 'bg-amber-500/15 border-amber-400 text-white'
+                  : 'bg-slate-900 border-slate-700 text-slate-300 hover:border-slate-500'
+              }`}
+            >
+              <div className="font-bold text-sm">Age 15</div>
+              <div className="text-[11px] text-slate-400 mt-0.5">Guardian consent mandatory</div>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setSelectedAgeRange('AGE_16_17');
+                setGuardianConsentConfirmed(false);
+              }}
+              className={`p-3.5 rounded-xl border text-left transition-all ${
+                selectedAgeRange === 'AGE_16_17'
+                  ? 'bg-sky-500/15 border-sky-400 text-white'
+                  : 'bg-slate-900 border-slate-700 text-slate-300 hover:border-slate-500'
+              }`}
+            >
+              <div className="font-bold text-sm">Ages 16–17</div>
+              <div className="text-[11px] text-slate-400 mt-0.5">Guardian consent recommended</div>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setSelectedAgeRange('AGE_18_PLUS');
+                setGuardianConsentConfirmed(false);
+              }}
+              className={`p-3.5 rounded-xl border text-left transition-all ${
+                selectedAgeRange === 'AGE_18_PLUS'
+                  ? 'bg-emerald-500/15 border-emerald-400 text-white'
+                  : 'bg-slate-900 border-slate-700 text-slate-300 hover:border-slate-500'
+              }`}
+            >
+              <div className="font-bold text-sm">Age 18 &amp; Over</div>
+              <div className="text-[11px] text-slate-400 mt-0.5">Direct enrollment</div>
+            </button>
+          </div>
+
+          {selectedAgeRange === 'AGE_15' && (
+            <label className="flex items-start gap-2.5 p-3.5 rounded-xl bg-amber-950/40 border border-amber-600/50 text-xs text-amber-100 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={guardianConsentConfirmed}
+                onChange={(e) => setGuardianConsentConfirmed(e.target.checked)}
+                className="mt-0.5 rounded border-amber-500 text-amber-500 focus:ring-amber-400"
+              />
+              <span>
+                <strong>Mandatory Guardian Consent (Age 15):</strong> I confirm that my parent or legal guardian has reviewed this free educational course and given consent for me to participate.
+              </span>
+            </label>
+          )}
+
+          {selectedAgeRange === 'AGE_16_17' && (
+            <div className="p-3 rounded-xl bg-sky-950/40 border border-sky-700/50 text-xs text-sky-200 flex items-start gap-2">
+              <ShieldCheck className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
+              <span>
+                <strong>Guardian Consent Recommended (Ages 16–17):</strong> We encourage letting a parent or guardian know you are taking this free CSLK civic literacy course.
+              </span>
+            </div>
+          )}
+
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-1">
+            <span className="text-[11px] text-slate-400">
+              Course link opens externally on the separate CSLK WordPress LifterLMS portal (official course URL finalizing for January 2027).
+            </span>
+            {canOpenCourse ? (
+              <a
+                href={officialCourse.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-lanka-gold hover:bg-amber-400 text-slate-950 font-black text-xs uppercase tracking-wider transition-all shadow-lg shrink-0"
+              >
+                <span>Open Course at www.cslk.org</span>
+                <ExternalLink className="w-4 h-4" />
+              </a>
+            ) : (
+              <button
+                type="button"
+                disabled
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-slate-800 border border-slate-700 text-slate-400 font-bold text-xs uppercase tracking-wider cursor-not-allowed shrink-0"
+              >
+                <Lock className="w-4 h-4" />
+                <span>{selectedAgeRange === 'AGE_15' ? 'Confirm Guardian Consent Above' : 'Select Age Range Above'}</span>
+              </button>
+            )}
+          </div>
         </div>
 
         {/* Course Highlights Grid */}
@@ -115,40 +226,40 @@ export const LMSAcademyView: React.FC = () => {
             <Clock className="w-5 h-5 text-lanka-gold shrink-0" />
             <div>
               <div className="font-bold text-white">3 Hours • Self-Paced</div>
-              <div className="text-slate-400 text-[11px]">Learn on your own schedule</div>
+              <div className="text-slate-400 text-[11px]">3 structured trilingual modules</div>
             </div>
           </div>
           <div className="p-3.5 rounded-xl bg-slate-800/60 border border-slate-700/60 flex items-center gap-3">
             <Award className="w-5 h-5 text-emerald-400 shrink-0" />
             <div>
               <div className="font-bold text-white">Automated E-Certificate</div>
-              <div className="text-slate-400 text-[11px]">Shareable digital credential</div>
+              <div className="text-slate-400 text-[11px]">Issued upon course completion</div>
             </div>
           </div>
           <div className="p-3.5 rounded-xl bg-slate-800/60 border border-slate-700/60 flex items-center gap-3">
             <ShieldCheck className="w-5 h-5 text-sky-400 shrink-0" />
             <div>
-              <div className="font-bold text-white">PDPA 2022 & OSA 2024</div>
-              <div className="text-slate-400 text-[11px]">Practical rights defense</div>
+              <div className="font-bold text-white">PDPA 2022 &amp; OSA Awareness</div>
+              <div className="text-slate-400 text-[11px]">Digital safety &amp; civic literacy</div>
             </div>
           </div>
         </div>
 
-        {/* Youth Champions Highlight Box */}
+        {/* Youth Champions Highlight Box — Manual Vetting & Selection */}
         <div className="p-5 rounded-2xl bg-gradient-to-r from-amber-950/60 via-slate-900 to-amber-950/60 border border-amber-600/50 shadow-lg space-y-3">
           <div className="flex items-center gap-2 text-lanka-gold font-bold text-sm">
             <Trophy className="w-5 h-5 text-amber-400 shrink-0" />
-            <span>Special Opportunity: Youth Champions Selection</span>
+            <span>Special Opportunity: CSLK Youth Champions Selection (Top 10)</span>
           </div>
           <p className="text-xs text-slate-200 leading-relaxed">
-            The <strong>top 10 graduates</strong> of the <em>Digital Democracy and Rights</em> course will be selected as official <strong>"CSLK Youth Champions"</strong>. Youth Champions will receive specialized leadership mentorship, a digital stipend, and will co-lead civic consultation drives in their home districts across Sri Lanka.
+            <strong>Community Solutions Lanka (CSLK)</strong> will <strong>manually review and select the top 10 Youth Champions</strong> ensuring regional and gender balance across Sri Lanka. Selected Youth Champions complete a dedicated <strong>4-day training program</strong> and apply strict community privacy and security protocols. <em>(No automatic account promotion — all selections are vetted directly by CSLK.)</em>
           </p>
           <div className="pt-1">
             <Link
               to="/collector"
               className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-lanka-gold/20 hover:bg-lanka-gold/30 border border-lanka-gold/50 text-lanka-gold hover:text-white font-bold text-xs uppercase tracking-wider transition-all"
             >
-              <span>Launch Youth Champion Field Collector Mode</span>
+              <span>Launch Youth Champion Field QR Mode</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
@@ -187,21 +298,19 @@ export const LMSAcademyView: React.FC = () => {
           </div>
         </div>
 
-        {/* Bottom CTA */}
+        {/* Bottom Note */}
         <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-slate-800">
           <div className="flex items-center gap-2 text-xs text-slate-400">
             <Users className="w-4 h-4 text-emerald-400" />
-            <span>Over 2,500 Sri Lankan youth, students, and advocates currently enrolled.</span>
+            <span>Open to Sri Lankan youth, students, and community advocates across all 25 districts.</span>
           </div>
-          <a
-            href={officialCourse.url}
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            to="/"
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-lanka-gold hover:text-amber-300 font-bold text-xs uppercase tracking-wider transition"
           >
-            <span>Start Learning Now</span>
-            <ExternalLink className="w-3.5 h-3.5" />
-          </a>
+            <span>Explore Active Consultation</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
         </div>
       </div>
     </div>

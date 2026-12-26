@@ -47,7 +47,21 @@ const YOUTH_CHAMPION_ROSTER = [
 export const FieldCollectorView: React.FC = () => {
   const { t } = useTranslation();
   const [isOnline, setIsOnline] = useState(navigator.onLine);
-  const [activeTab, setActiveTab] = useState<'PETITION' | 'SURVEY' | 'QUEUE'>('PETITION');
+  const [activeTab, setActiveTab] = useState<'QR_LAUNCH' | 'PETITION' | 'SURVEY' | 'QUEUE'>('QR_LAUNCH');
+  const [copiedQrLink, setCopiedQrLink] = useState(false);
+
+  const directConsultationUrl =
+    typeof window !== 'undefined'
+      ? `${window.location.origin}/policies/b0000000-0000-0000-0000-000000000001/survey`
+      : 'https://elanka.cslk.org/policies/b0000000-0000-0000-0000-000000000001/survey';
+
+  const handleCopyConsultationLink = () => {
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(directConsultationUrl);
+      setCopiedQrLink(true);
+      setTimeout(() => setCopiedQrLink(false), 2500);
+    }
+  };
 
   // Champion Session
   const [selectedChampionId, setSelectedChampionId] = useState('YC-2026-001');
@@ -368,18 +382,18 @@ export const FieldCollectorView: React.FC = () => {
         </div>
       </div>
 
-      {/* Interactive Tabs: Petition Signature vs. Survey vs. Queue Ledger */}
-      <div className="flex items-center gap-2 border-b border-slate-800 pb-2">
+      {/* Interactive Tabs: Primary QR Code Launcher + Secondary Offline Fallback */}
+      <div className="flex flex-wrap items-center gap-2 border-b border-slate-800 pb-2">
         <button
           type="button"
-          onClick={() => setActiveTab('PETITION')}
+          onClick={() => setActiveTab('QR_LAUNCH')}
           className={`px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all ${
-            activeTab === 'PETITION'
-              ? 'bg-lanka-gold text-slate-950 shadow-md'
+            activeTab === 'QR_LAUNCH'
+              ? 'bg-emerald-500 text-slate-950 shadow-md'
               : 'bg-slate-900 text-slate-400 hover:text-white border border-slate-800'
           }`}
         >
-          1. Collect Petition Signature (Rapid)
+          ★ Primary: Citizen QR &amp; Link (Zero Device Data)
         </button>
 
         <button
@@ -391,7 +405,19 @@ export const FieldCollectorView: React.FC = () => {
               : 'bg-slate-900 text-slate-400 hover:text-white border border-slate-800'
           }`}
         >
-          2. Collect Policy Survey (Rapid)
+          Anonymous Offline Survey Fallback
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setActiveTab('PETITION')}
+          className={`px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all ${
+            activeTab === 'PETITION'
+              ? 'bg-lanka-gold text-slate-950 shadow-md'
+              : 'bg-slate-900 text-slate-400 hover:text-white border border-slate-800'
+          }`}
+        >
+          Step 2 Petition Mode (April 2027)
         </button>
 
         <button
@@ -406,6 +432,79 @@ export const FieldCollectorView: React.FC = () => {
           3. Offline Queue & Device Security ({queueStats.totalPending})
         </button>
       </div>
+
+      {/* PRIMARY TAB: Citizen Own-Phone QR & Direct Link (Zero Readable Data on Field Devices) */}
+      {activeTab === 'QR_LAUNCH' && (
+        <div className="p-6 sm:p-8 rounded-3xl bg-slate-900 border border-emerald-700/50 text-white space-y-6 shadow-xl">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+            <div className="space-y-1">
+              <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-400">
+                <ShieldCheck className="w-4 h-4" />
+                <span>CSLK Field Security Protocol • Zero Citizen Data on Field Phones</span>
+              </div>
+              <h2 className="text-lg sm:text-xl font-bold text-white">
+                Share Anonymous Step 1 Consultation via QR Code or Direct Link
+              </h2>
+              <p className="text-xs text-slate-300 leading-relaxed max-w-2xl">
+                Field phones must never store readable citizen data. Ask participants (aged 18+) to scan this QR code or open the link directly on their own mobile phone to submit anonymous feedback.
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+            <div className="flex flex-col items-center justify-center p-6 rounded-2xl bg-white text-slate-950 space-y-3 shadow-inner">
+              <img
+                src={`https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(directConsultationUrl)}`}
+                alt="QR Code for Anonymous Step 1 Public Consultation"
+                className="w-52 h-52 object-contain"
+              />
+              <div className="text-center">
+                <div className="font-extrabold text-xs uppercase tracking-wider text-slate-900">
+                  Scan on Citizen&apos;s Own Phone
+                </div>
+                <div className="text-[11px] text-slate-600">
+                  Anonymous Consultation • No Name or NIC Needed
+                </div>
+              </div>
+            </div>
+
+            <div className="space-y-4 text-xs">
+              <div className="p-4 rounded-xl bg-slate-800/70 border border-slate-700 space-y-2">
+                <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                  Direct Anonymous Consultation Link
+                </div>
+                <div className="font-mono text-[11px] text-emerald-300 break-all bg-slate-950 p-2.5 rounded-lg border border-slate-800">
+                  {directConsultationUrl}
+                </div>
+                <div className="flex flex-wrap gap-2 pt-1">
+                  <button
+                    type="button"
+                    onClick={handleCopyConsultationLink}
+                    className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition"
+                  >
+                    {copiedQrLink ? '✓ Link Copied!' : 'Copy Direct Link'}
+                  </button>
+                  <a
+                    href={`https://wa.me/?text=${encodeURIComponent(`Join CSLK's Anonymous Public Consultation on Fair, Fast & Affordable Internet for Sri Lankan Youth (No name or NIC required): ${directConsultationUrl}`)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-bold text-xs transition"
+                  >
+                    Share via WhatsApp
+                  </a>
+                </div>
+              </div>
+
+              <div className="p-4 rounded-xl bg-amber-950/30 border border-amber-700/40 text-amber-100/90 space-y-1.5">
+                <div className="font-bold text-amber-300">Youth Safeguarding Reminder (Ages 15–17):</div>
+                <p className="leading-relaxed text-[11px]">
+                  Participants aged 15–17 must not submit individual online forms — facilitate anonymous group listening sessions (with zero personal names recorded) and invite them to the free <strong>Digital Democracy and Rights</strong> online course.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* TAB 1: Fast Petition Signature Collector */}
       {activeTab === 'PETITION' && (

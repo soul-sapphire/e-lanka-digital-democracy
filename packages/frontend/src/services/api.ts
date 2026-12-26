@@ -182,11 +182,20 @@ export const api = {
       return live.data;
     }
     // Query live Supabase PostgreSQL (Singapore Region - ap-southeast-1)
+    const OBSOLETE_DEMO_POLICY_CODES = new Set([
+      'EL-POL-2026-001',
+      'EL-POL-2026-002',
+      'EL-POL-2026-003',
+      'EL-POL-2026-004'
+    ]);
     const sbData = await fetchLivePoliciesFromSupabase(Boolean(isAdmin));
     if (sbData && sbData.length > 0) {
-      return sbData;
+      const realSbPolicies = sbData.filter(p => !OBSOLETE_DEMO_POLICY_CODES.has((p.code || '').toUpperCase()));
+      if (realSbPolicies.length > 0) {
+        return realSbPolicies;
+      }
     }
-    // Standalone Demo Fallback (enforce unapproved draft privacy)
+    // Standalone / CSLK Official Step 1 Fallback
     return getClientDemoPolicies(Boolean(isAdmin));
   },
 
@@ -318,12 +327,15 @@ export const api = {
     const petitionMap = new Map<string, EPetition>();
     const seenTitles = new Set<string>();
 
+    const OBSOLETE_DEMO_PETITION_CODES = new Set(['PET-2026-012', 'PET-2026-018']);
     if (sbData && Array.isArray(sbData)) {
-      sbData.forEach(p => {
-        petitionMap.set(p.id, p);
-        if (p.title?.en) seenTitles.add(p.title.en.trim().toLowerCase());
-        if (p.code) seenTitles.add(p.code.trim().toUpperCase());
-      });
+      sbData
+        .filter(p => !OBSOLETE_DEMO_PETITION_CODES.has((p.code || '').toUpperCase()))
+        .forEach(p => {
+          petitionMap.set(p.id, p);
+          if (p.title?.en) seenTitles.add(p.title.en.trim().toLowerCase());
+          if (p.code) seenTitles.add(p.code.trim().toUpperCase());
+        });
     }
 
     if (local && Array.isArray(local)) {
@@ -1036,15 +1048,27 @@ export const api = {
     });
     if (live) return live;
 
-    // Standalone fallback: validate default admin credentials
-    if (credentials.email.toLowerCase() !== 'admin@cslk.org' || credentials.password !== 'E-LankaAdmin2026!') {
+    // Standalone fallback: validate authorized CSLK staff credentials
+    const authorizedEmails = ['admin@cslk.org', 'ra.pathum@cslk.org', 'secretary@cslk.org'];
+    if (!authorizedEmails.includes(credentials.email.toLowerCase()) || credentials.password !== 'E-LankaAdmin2026!') {
       throw new Error('Invalid administrative email address or password.');
     }
 
+    const staffNameMap: Record<string, string> = {
+      'ra.pathum@cslk.org': 'Pathum Ranasinghe Arachchilage (POLICY_ADMIN)',
+      'secretary@cslk.org': 'Ravindu Anuradha Edirisinghe (PANEL_MODERATOR)',
+      'admin@cslk.org': `Admin-${credentials.role}`
+    };
+
     const user = {
-      id: `admin_master`,
+      id: credentials.email.toLowerCase() === 'ra.pathum@cslk.org'
+        ? 'a0000000-0000-0000-0000-000000000001'
+        : credentials.email.toLowerCase() === 'secretary@cslk.org'
+          ? 'a0000000-0000-0000-0000-000000000002'
+          : 'admin_master',
       role: credentials.role,
-      anonymizedAlias: `Admin-${credentials.role}`,
+      anonymizedAlias: staffNameMap[credentials.email.toLowerCase()] || `Admin-${credentials.role}`,
+      district: 'Colombo',
       totpEnabled: false,
       requires2FA: false
     };

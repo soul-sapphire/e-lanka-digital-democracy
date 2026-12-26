@@ -39,18 +39,38 @@ export const AboutContactView: React.FC = () => {
   return (
     <div className="space-y-8 pb-16 max-w-4xl mx-auto text-slate-300 text-xs sm:text-sm">
       {/* Header Banner */}
-      <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-10 text-white space-y-4 shadow-xl">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-lanka-maroon/80 border border-lanka-gold/40 text-xs font-semibold text-lanka-gold">
-          <Building2 className="w-3.5 h-3.5" />
-          <span>Civil Society Organisation • Sri Lanka</span>
+      <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-10 text-white space-y-5 shadow-xl">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-2">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-600/40 text-xs font-semibold text-emerald-300">
+              <Building2 className="w-3.5 h-3.5" />
+              <span>Civil Society / NGO • Registered under Act No. 31 of 1980</span>
+            </div>
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+              About Community Solutions Lanka (CSLK) &amp; Contact Us
+            </h1>
+          </div>
+          <div className="p-3 rounded-xl bg-[#0d280c]/80 border border-emerald-700/40 shrink-0 self-start">
+            <img
+              src="/logos/cslk-logo-transparent.png"
+              alt="Community Solutions Lanka (CSLK)"
+              className="h-16 sm:h-20 w-auto object-contain"
+            />
+          </div>
         </div>
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-          About Community Solutions Lanka (CSLK) & Contact Us
-        </h1>
+
         <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-3xl">
-          Community Solutions Lanka (CSLK) is a dedicated civil society institution committed to participatory democracy, rule of law, and digital constitutionalism across all communities and districts in Sri Lanka.
+          <strong className="text-white">Community Solutions Lanka (CSLK)</strong> is a Sri Lankan civil society organisation guided by the core motto <em>&ldquo;Our Community – Our Solutions&rdquo;</em> and the E-Lanka mission: <em>&ldquo;Beyond Comments: Turn Your Voice into National Policy.&rdquo;</em> This platform was developed as part of the{' '}
+          <a href="https://web.civicus.org/DAL" target="_blank" rel="noopener noreferrer" className="text-lanka-gold hover:underline font-semibold">
+            CIVICUS Digital Action Lab (DAL)
+          </a>
+          , under the{' '}
+          <a href="https://web.civicus.org/DDI" target="_blank" rel="noopener noreferrer" className="text-lanka-gold hover:underline font-semibold">
+            Digital Democracy Initiative (DDI)
+          </a>
+          .
         </p>
-        <div className="flex flex-wrap items-center gap-3 pt-2 text-[11px] text-slate-400 font-mono">
+        <div className="flex flex-wrap items-center gap-3 pt-1 text-[11px] text-slate-400 font-mono">
           <a
             href="https://www.cslk.org"
             target="_blank"
@@ -61,7 +81,7 @@ export const AboutContactView: React.FC = () => {
             <ExternalLink className="w-3 h-3" />
           </a>
           <span>•</span>
-          <span>Technical Partner: CIVICUS Digital Action Lab (DAL)</span>
+          <span>Proposed Platform Domain: elanka.cslk.org</span>
         </div>
       </div>
 
@@ -107,38 +127,51 @@ export const AboutContactView: React.FC = () => {
 
           <div className="space-y-3 text-xs">
             <div className="p-3.5 rounded-xl bg-slate-800/60 border border-slate-700/60 space-y-1">
-              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Headquarters Address</span>
+              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Physical Office Address</span>
               <p className="text-slate-200 leading-relaxed">
                 Community Solutions Lanka (CSLK)<br />
-                Colombo & Kandy Secretariat<br />
-                Sri Lanka
+                No. 164/3, Panaluwa, Watareka, Padukka<br />
+                Colombo District, Sri Lanka
+              </p>
+              <p className="text-[10px] text-slate-400 pt-1">
+                Registered under the Voluntary Social Service Organizations Act No. 31 of 1980
               </p>
             </div>
 
             <div className="p-3.5 rounded-xl bg-slate-800/60 border border-slate-700/60 space-y-1">
-              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Email Channels</span>
-              <div className="space-y-0.5 font-mono text-[11px]">
-                <div>General Inquiries: <strong className="text-white">info@cslk.org</strong></div>
-                <div>Media & Public Relations: <strong className="text-white">media@cslk.org</strong></div>
-                <div>Data Protection Officer: <strong className="text-emerald-400">dpo@cslk.org</strong></div>
-                <div>Security Vulnerabilities: <strong className="text-red-400">security@cslk.org</strong></div>
+              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Official Email Channels</span>
+              <div className="space-y-1 font-mono text-[11px]">
+                <div>General &amp; Media Inquiries: <strong className="text-white">info@cslk.org</strong></div>
+                <div>Data Protection Officer (Provisional): <strong className="text-emerald-400">help@cslk.org</strong></div>
+                <div>Security &amp; Vulnerability Reporting (Provisional): <strong className="text-amber-400">help@cslk.org</strong></div>
               </div>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-slate-800/60 border border-slate-700/60 space-y-1">
-              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Direct WhatsApp Hotline</span>
-              <p className="text-slate-300 text-[11px] leading-relaxed">
-                Reach our citizen helpline directly on WhatsApp for guidance on policy submissions or technical assistance:
+            <div className="p-3.5 rounded-xl bg-slate-800/60 border border-slate-700/60 space-y-2">
+              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Official Social Channels</span>
+              <div className="flex flex-wrap gap-2 pt-0.5">
+                <a
+                  href="https://www.facebook.com/share/1FsRUV8Rav/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-900/50 hover:bg-blue-800/60 border border-blue-700/60 text-blue-200 font-semibold text-xs transition"
+                >
+                  <ExternalLink className="w-3.5 h-3.5" />
+                  <span>Facebook (CSLK)</span>
+                </a>
+                <a
+                  href="https://www.linkedin.com/company/community-solutions-sri-lanka/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-900/50 hover:bg-sky-800/60 border border-sky-700/60 text-sky-200 font-semibold text-xs transition"
+                >
+                  <ExternalLink className="w-3.5 h-3.5" />
+                  <span>LinkedIn (CSLK)</span>
+                </a>
+              </div>
+              <p className="text-[11px] text-slate-400">
+                Public Helpline / WhatsApp channel will be published here once finalized by CSLK.
               </p>
-              <a
-                href="https://wa.me/94771234567?text=Hello%20CSLK%20Team%2C%20I%20have%20an%20inquiry%20regarding%20E-Lanka"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white font-semibold text-xs mt-1 transition"
-              >
-                <MessageCircle className="w-3.5 h-3.5" />
-                <span>Launch WhatsApp (+94 77 123 4567)</span>
-              </a>
             </div>
           </div>
         </div>

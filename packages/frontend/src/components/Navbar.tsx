@@ -67,42 +67,69 @@ export const Navbar: React.FC = () => {
 
   return (
     <header className="sticky top-0 z-40 bg-slate-900 border-b border-slate-800 text-white shadow-md">
-      {/* Top statutory compliance bar */}
-      <div className="bg-lanka-maroon text-white text-[11px] font-medium py-1 px-4 flex justify-between items-center tracking-wider">
-        <div className="flex items-center gap-2">
-          <Shield className="w-3.5 h-3.5 text-lanka-gold" />
-          <span>{t('app.pdpaBadge')}</span>
-          <span className="hidden sm:inline text-white/50">•</span>
-          <span className="hidden sm:inline">{t('app.encryptionBadge')}</span>
-        </div>
-        <div className="flex items-center gap-2">
-          <span className="inline-flex items-center gap-1">
-            {isOnline ? (
-              <>
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span className="text-emerald-300 hidden sm:inline">{t('nav.online')}</span>
-              </>
-            ) : (
-              <>
-                <span className="w-2 h-2 rounded-full bg-amber-400"></span>
-                <span className="text-amber-300 font-bold">{t('nav.offline')}</span>
-              </>
-            )}
-          </span>
-          <span className="text-white/40">|</span>
-          <span className="text-lanka-gold text-[10px] font-mono uppercase bg-black/30 px-1.5 py-0.5 rounded">
-            {t('app.lowBandwidth')}
-          </span>
+      {/* Official Partner Visibility Bar — DAL Communication Guidelines: DDI Top Left, DAL Top Right */}
+      <div className="bg-slate-950 border-b border-slate-800/90 py-1.5 px-4">
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
+          <a
+            href="https://web.civicus.org/DDI"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center shrink-0 hover:opacity-90 transition-opacity"
+            title="Digital Democracy Initiative (DDI)"
+          >
+            <img
+              src="/logos/ddi-horizontal-white.svg"
+              alt="Digital Democracy Initiative"
+              className="h-5 sm:h-6 w-auto object-contain"
+            />
+          </a>
+
+          <div className="hidden lg:flex items-center gap-2 text-[11px] text-slate-300">
+            <Shield className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+            <span>{t('app.pdpaBadge')}</span>
+            <span className="text-slate-600">•</span>
+            <span className="inline-flex items-center gap-1">
+              {isOnline ? (
+                <>
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                  <span className="text-emerald-300">{t('nav.online')}</span>
+                </>
+              ) : (
+                <>
+                  <span className="w-2 h-2 rounded-full bg-amber-400"></span>
+                  <span className="text-amber-300 font-bold">{t('nav.offline')}</span>
+                </>
+              )}
+            </span>
+          </div>
+
+          <a
+            href="https://web.civicus.org/DAL"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center shrink-0 hover:opacity-90 transition-opacity"
+            title="CIVICUS Digital Action Lab (DAL)"
+          >
+            <img
+              src="/logos/dal-logo-darkbg.png"
+              alt="CIVICUS Digital Action Lab"
+              className="h-7 sm:h-8 w-auto object-contain"
+            />
+          </a>
         </div>
       </div>
 
       {/* Main navigation header */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 gap-2 lg:gap-4 flex-nowrap">
-          {/* Logo */}
+          {/* Logo — CSLK Official Version A Badge + E-Lanka Title */}
           <Link to="/" className="flex items-center gap-2.5 sm:gap-3 group shrink-0">
-            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-gradient-to-br from-lanka-maroon via-lanka-emerald to-slate-900 border border-lanka-gold/40 flex items-center justify-center shadow-inner shrink-0">
-              <Landmark className="w-4 h-4 sm:w-5 sm:h-5 text-lanka-gold group-hover:scale-110 transition-transform" />
+            <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-lg bg-[#0d280c] border border-emerald-500/40 overflow-hidden flex items-center justify-center shadow-inner shrink-0">
+              <img
+                src="/logos/cslk-logo-green.jpg"
+                alt="Community Solutions Lanka (CSLK)"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform"
+              />
             </div>
             <div className="shrink-0">
               <div className="flex items-center gap-1.5">
@@ -112,7 +139,7 @@ export const Navbar: React.FC = () => {
                 </span>
               </div>
               <p className="text-[10px] sm:text-[11px] text-slate-400 font-sinhala leading-none mt-0.5 whitespace-nowrap">
-                ඩිජිටල් ප්‍රජාතන්ත්‍රවාදය • டிஜிட்டல் ஜனநாயகம்
+                කමෙන්ටුවකින් ඔබ්බට ගිය පුරවැසි බලය
               </p>
             </div>
           </Link>

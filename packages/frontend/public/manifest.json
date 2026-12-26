@@ -3,15 +3,21 @@
   "name": "E-Lanka Digital Democracy Platform | ඊ-ලංකා | ஈ-இலங்கை",
   "icons": [
     {
+      "src": "/cslk-icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    },
+    {
       "src": "/favicon.svg",
       "type": "image/svg+xml",
-      "sizes": "192x192 512x512",
-      "purpose": "any maskable"
+      "sizes": "192x192",
+      "purpose": "any"
     }
   ],
   "start_url": "/",
   "background_color": "#0F172A",
-  "theme_color": "#8D153A",
+  "theme_color": "#0F2912",
   "display": "standalone",
   "orientation": "portrait-primary",
   "scope": "/"

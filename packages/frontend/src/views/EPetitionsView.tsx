@@ -85,17 +85,27 @@ export const EPetitionsView: React.FC = () => {
   return (
     <div className="space-y-8 pb-16">
       {/* Header Banner */}
-      <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-10 text-white space-y-3 shadow-xl">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-lanka-maroon/80 border border-lanka-gold/30 text-xs font-semibold text-lanka-gold">
+      <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-10 text-white space-y-4 shadow-xl">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/40 text-xs font-semibold text-amber-300">
           <Vote className="w-3.5 h-3.5" />
-          <span>Sovereign Citizen E-Petitions</span>
+          <span>Step 2 Launch: April 2027 • Privacy &amp; Legal Review In Progress</span>
         </div>
         <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
           {t('petitions.title')}
         </h1>
         <p className="text-sm text-slate-300 max-w-3xl leading-relaxed">
-          {t('petitions.subtitle')} Your signature and identity are 100% secure and confidential.
+          {t('petitions.subtitle')} E-Petition participation is reserved for citizens aged 18 and over under Sri Lanka PDPA No. 9 of 2022.
         </p>
+
+        <div className="p-4 rounded-xl bg-amber-950/40 border border-amber-700/50 text-xs text-amber-100/90 flex items-start gap-3">
+          <AlertCircle className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
+          <div className="space-y-1 leading-relaxed">
+            <div className="font-bold text-amber-300">Draft Preview Mode — Signing Opens April 2027</div>
+            <p>
+              Signature verification is currently under specialist privacy review to ensure <strong>zero NIC collection</strong> and minimal personal data. No SMS or phone verification is collected during Step 1. In the meantime, join our live anonymous public consultation on the Policy Hub.
+            </p>
+          </div>
+        </div>
       </div>
 
       {/* Petitions List */}
@@ -127,8 +137,12 @@ export const EPetitionsView: React.FC = () => {
                       <span className="text-xs uppercase font-semibold text-slate-400">
                         {petition.category}
                       </span>
-                      <span className="text-[11px] font-mono text-emerald-400 bg-emerald-950/60 border border-emerald-800 px-2 py-0.5 rounded">
-                        {petition.status}
+                      <span className={`text-[11px] font-mono px-2 py-0.5 rounded border ${
+                        petition.status === 'DRAFT'
+                          ? 'text-amber-300 bg-amber-950/60 border-amber-700'
+                          : 'text-emerald-400 bg-emerald-950/60 border-emerald-800'
+                      }`}>
+                        {petition.status === 'DRAFT' ? 'DRAFT PREVIEW • APRIL 2027' : petition.status}
                       </span>
                     </div>
 
@@ -165,14 +179,26 @@ export const EPetitionsView: React.FC = () => {
                       <span>{t('petitions.shareBtn')}</span>
                     </button>
 
-                    <button
-                      type="button"
-                      onClick={() => handleOpenSignModal(petition)}
-                      className="flex-1 lg:flex-none inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-lanka-maroon hover:bg-red-800 text-white text-xs font-bold uppercase tracking-wider transition-all shadow-md hover:scale-105"
-                    >
-                      <Vote className="w-4 h-4 text-lanka-gold" />
-                      <span>{t('petitions.signBtn')}</span>
-                    </button>
+                    {petition.status === 'DRAFT' ? (
+                      <button
+                        type="button"
+                        disabled
+                        className="flex-1 lg:flex-none inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-slate-800 border border-amber-600/40 text-amber-300 text-xs font-bold uppercase tracking-wider cursor-not-allowed opacity-85"
+                        title="Signing opens in April 2027 after privacy review"
+                      >
+                        <ShieldCheck className="w-4 h-4 text-amber-400" />
+                        <span>Opens April 2027 (18+)</span>
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => handleOpenSignModal(petition)}
+                        className="flex-1 lg:flex-none inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-lanka-maroon hover:bg-red-800 text-white text-xs font-bold uppercase tracking-wider transition-all shadow-md hover:scale-105"
+                      >
+                        <Vote className="w-4 h-4 text-lanka-gold" />
+                        <span>{t('petitions.signBtn')}</span>
+                      </button>
+                    )}
                   </div>
                 </div>
 

@@ -845,10 +845,10 @@ async function runTestSuite() {
     assert.ok(academyContent.includes('Digital Democracy and Rights'), 'LMSAcademyView must feature official course');
     assert.ok(academyContent.includes('3 Hours'), 'LMSAcademyView must state 3 Hours');
     assert.ok(academyContent.includes('Youth Champions'), 'LMSAcademyView must feature Youth Champions highlight box');
-    assert.ok(academyContent.includes('Module 1: Digital Democracy & Civic Literacy'), 'LMSAcademyView must include Module 1');
-    assert.ok(academyContent.includes('Module 2: Digital Safety, Online Safety Act 2024 & PDPA 2022'), 'LMSAcademyView must include Module 2 (OSA 2024)');
-    assert.ok(academyContent.includes('Module 3: Practical Guide to E-Lanka'), 'LMSAcademyView must include Module 3');
-    assert.ok(academyContent.includes('https://www.cslk.org/courses/digital-democracy-and-rights'), 'LMSAcademyView must link to direct course page');
+    assert.ok(academyContent.includes('Module 1: Digital Democracy, Civic Literacy & Policy-Making'), 'LMSAcademyView must include CSLK Module 1');
+    assert.ok(academyContent.includes('Module 2: Digital Safety, Privacy & Sri Lankan Law'), 'LMSAcademyView must include CSLK Module 2');
+    assert.ok(academyContent.includes('Module 3: Practical Guide to E-Lanka'), 'LMSAcademyView must include CSLK Module 3');
+    assert.ok(academyContent.includes('https://www.cslk.org'), 'LMSAcademyView must link externally to CSLK website');
 
     // 3. Check LMSCard.tsx
     const cardContent = fs.readFileSync(path.join(__dirname, '../packages/frontend/src/components/LMSCard.tsx'), 'utf8');
@@ -1065,7 +1065,7 @@ async function runTestSuite() {
 
     const academyPath = path.join(__dirname, '../packages/frontend/src/views/LMSAcademyView.tsx');
     const academyContent = fs.readFileSync(academyPath, 'utf8');
-    assert.ok(academyContent.includes('Launch Youth Champion Field Collector Mode'), 'LMS Academy must link to field collector mode');
+    assert.ok(academyContent.includes('to="/collector"'), 'LMS Academy must link to field collector / QR mode');
   });
 
   it('12.4 Issue 3.4: Public Visualization of AI Insights - Infographics, Sentiment Splits & Thematic Clusters', () => {
@@ -1188,7 +1188,7 @@ async function runTestSuite() {
     assert.strictEqual(enLoc.hero.signPetitionCta, 'Sign an E-Petition', 'English CTA must match Sign an E-Petition');
     assert.strictEqual(enLoc.hero.joinConsultationCta, 'Join a Consultation', 'English CTA must match Join a Consultation');
 
-    assert.ok(siLoc.hero.title.includes('හුදු අදහස්වලින් ඔබ්බට'), 'Sinhala hero title must reflect Master Campaign Narrative');
+    assert.ok(siLoc.hero.title.includes('කමෙන්ටුවකින් ඔබ්බට ගිය පුරවැසි බලය'), 'Sinhala hero title must reflect official CSLK Sinhala tagline');
     assert.strictEqual(siLoc.hero.signPetitionCta, 'ඊ-පෙත්සමක් අත්සන් කරන්න', 'Sinhala CTA must match Sign an E-Petition');
     assert.strictEqual(siLoc.hero.joinConsultationCta, 'ප්‍රතිපත්ති සාකච්ඡාවකට එක්වන්න', 'Sinhala CTA must match Join a Consultation');
 
@@ -1227,20 +1227,21 @@ async function runTestSuite() {
     assert.strictEqual(siLoc.dashboard.erasureBtn, 'මගේ ගිණුම සහ දත්ත මකාදමන්න', 'Sinhala erasure button must be plain language');
     assert.strictEqual(taLoc.dashboard.erasureBtn, 'எனது கணக்கு மற்றும் தரவை நீக்கு', 'Tamil erasure button must be plain language');
 
-    // 4. Plain assurances on public pages
-    assert.strictEqual(enLoc.app.encryptionBadge, 'Your Identity & Signature Are 100% Secure', 'Header badge must be plain security assurance');
-    assert.strictEqual(siLoc.app.encryptionBadge, 'ඔබගේ අනන්‍යතාව සහ අත්සන 100% ක් සුරක්ෂිතයි', 'Sinhala header badge must be plain security assurance');
-    assert.strictEqual(taLoc.app.encryptionBadge, 'உங்கள் அடையாளம் மற்றும் கையொப்பம் 100% பாதுகாப்பானது', 'Tamil header badge must be plain security assurance');
+    // 4. Verified privacy-preserving wording (no unverified "100% Secure" marketing claims per CSLK Intake Section 8)
+    assert.strictEqual(enLoc.app.encryptionBadge, 'Privacy-Preserving Civic Participation', 'Header badge must avoid unverified 100% Secure claim');
+    assert.strictEqual(siLoc.app.encryptionBadge, 'පෞද්ගලිකත්වය සුරකින පුරවැසි සහභාගීත්වය', 'Sinhala header badge must avoid unverified 100% Secure claim');
+    assert.strictEqual(taLoc.app.encryptionBadge, 'தனியுரிமை பாதுகாக்கப்பட்ட குடிமக்கள் பங்களிப்பு', 'Tamil header badge must avoid unverified 100% Secure claim');
 
-    // 5. Verify UI files replaced technical jargon with plain assurances
+    // 5. Verify UI files replaced technical jargon and unverified claims with accurate PDPA & DAL assurances
     const footerContent = fs.readFileSync(path.join(__dirname, '../packages/frontend/src/components/Footer.tsx'), 'utf8');
     assert.ok(!footerContent.includes('Zero-PHP Engine'), 'Footer must not contain Zero-PHP Engine');
-    assert.ok(footerContent.includes('Sovereign Civic Platform • Verified & Secure'), 'Footer must display verified civic platform badge');
-    assert.ok(footerContent.includes('Your signature and identity are 100% secure'), 'Footer must give plain assurance');
+    assert.ok(footerContent.includes('Civic Platform • PDPA No. 9 of 2022'), 'Footer must display PDPA civic platform badge');
+    assert.ok(footerContent.includes('cert@cert.gov.lk'), 'Footer must reference Sri Lanka CERT breach protocol');
+    assert.ok(footerContent.includes('CIVICUS Digital Action Lab (DAL)'), 'Footer must include mandatory DAL attribution');
 
     const petitionsContent = fs.readFileSync(path.join(__dirname, '../packages/frontend/src/views/EPetitionsView.tsx'), 'utf8');
     assert.ok(!petitionsContent.includes('(Section 3.2)'), 'EPetitionsView must not display Section 3.2 code');
-    assert.ok(petitionsContent.includes('Your signature and identity are 100% secure and confidential'), 'EPetitionsView must give plain assurance');
+    assert.ok(petitionsContent.includes('April 2027'), 'EPetitionsView must reflect Step 2 April 2027 launch status');
 
     const dashboardContent = fs.readFileSync(path.join(__dirname, '../packages/frontend/src/views/CitizenDashboard.tsx'), 'utf8');
     assert.ok(!dashboardContent.includes('Section 3.3'), 'CitizenDashboard must not display Section 3.3 code');

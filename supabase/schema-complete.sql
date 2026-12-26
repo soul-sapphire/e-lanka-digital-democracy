@@ -393,14 +393,12 @@ CREATE POLICY "Auditors can inspect audit logs"
 REVOKE UPDATE, DELETE ON pdpa_audit_logs FROM PUBLIC, authenticated, anon;
 
 -- ----------------------------------------------------------------------------
--- 14. Seed Data (Pre-Populated Administrative Accounts & Consultations)
+-- 14. Seed Data (CSLK Official Staff Accounts, Step 1 Consultation & April 2027 Draft Petition)
 -- ----------------------------------------------------------------------------
 INSERT INTO profiles (id, role, nic_blind_index, email_blind_index, anonymized_alias, district, is_verified_citizen, totp_enabled)
 VALUES
-  ('a0000000-0000-0000-0000-000000000001', 'PANEL_MODERATOR', 'blind_mod_001_hash', 'blind_mod_email_001', 'Panel-Lead-Dr-Fernando', 'Colombo', TRUE, TRUE),
-  ('a0000000-0000-0000-0000-000000000002', 'POLICY_ADMIN', 'blind_adm_002_hash', 'blind_adm_email_002', 'Policy-Admin-Perera', 'Kandy', TRUE, TRUE),
-  ('a0000000-0000-0000-0000-000000000003', 'SYSTEM_AUDITOR', 'blind_aud_003_hash', 'blind_aud_email_003', 'PDPA-Auditor-Silva', 'Galle', TRUE, TRUE),
-  ('c0000000-0000-0000-0000-000000000001', 'CITIZEN', 'blind_cit_001_hash', 'blind_cit_email_001', 'Citizen-Western-9421', 'Colombo', TRUE, FALSE)
+  ('a0000000-0000-0000-0000-000000000001', 'POLICY_ADMIN', 'cslk_staff_001_blind', 'cslk_email_pathum_blind', 'Pathum-Ranasinghe-POLICY_ADMIN', 'Colombo', TRUE, TRUE),
+  ('a0000000-0000-0000-0000-000000000002', 'PANEL_MODERATOR', 'cslk_staff_002_blind', 'cslk_email_secretary_blind', 'Ravindu-Edirisinghe-PANEL_MODERATOR', 'Colombo', TRUE, TRUE)
 ON CONFLICT (id) DO NOTHING;
 
 INSERT INTO policies (
@@ -414,95 +412,26 @@ INSERT INTO policies (
 VALUES
 (
   'b0000000-0000-0000-0000-000000000001',
-  'EL-POL-2026-001',
-  'Stop Algorithmic Bias: Safe & Fair AI for Everyone!',
-  'ඇල්ගොරිතම පක්ෂග්‍රාහීත්වය නවතමු: සැමට සාධාරණ AI තාක්ෂණයක්!',
-  'அல்காரிதம் சார்புநிலையை நிறுத்துங்கள்: அனைவருக்கும் பாதுகாப்பான நியாயமான AI!',
-  'National AI Ethics & Algorithmic Accountability Framework',
-  'ජාතික කෘතිම බුද්ධි ආචාරධර්ම සහ ඇල්ගොරිතම වගවීම පිළිබඳ රාමුව',
-  'தேசிய செயற்கை நுண்ணறிவு நெறிமுறைகள் மற்றும் அல்காரிதம் பொறுப்புக்கூறல் கட்டமைப்பு',
-  'Establish regulatory safety guardrails, bias prevention, and transparency audits for government and private AI systems.',
-  'රාජ්‍ය සහ පෞද්ගලික AI පද්ධති සඳහා නියාමන ආරක්ෂණ, පක්ෂග්‍රාහී බව වැළැක්වීම සහ විනිවිදභාවය තහවුරු කිරීම.',
-  'அரசு மற்றும் தனியார் AI அமைப்புகளுக்கான ஒழுங்குமுறை பாதுகாப்பு, பக்கச்சார்பு தடுப்பு மற்றும் வெளிப்படைத்தன்மை தணிக்கைகளை நிறுவுதல்.',
-  'Comprehensive legislative whitepaper outlining mandatory risk classifications for high-impact AI models, citizen redressal against automated decision-making, and open data sharing standards.',
-  'අධි-බලපෑම් සහිත AI ආකෘති සඳහා අනිවාර්ය අවදානම් වර්ගීකරණය, ස්වයංක්‍රීය තීරණවලට එරෙහිව පුරවැසියන්ගේ අයිතිවාසිකම් සහ විවෘත දත්ත ප්‍රමිති පිළිබඳ විස්තර.',
-  'அதிவேக AI மாதிரிகளுக்கான கட்டாய இடர் வகைப்பாடுகள் மற்றும் முடிவுகளுக்கு எதிரான குடிமக்களின் தீர்வு ஆகியவற்றை விளக்கும் விரிவான ஆவணம்.',
+  'EL-POL-2027-001',
+  'Fair, Fast & Affordable Internet for Every Sri Lankan Youth!',
+  'Fair, Fast & Affordable Internet for Every Sri Lankan Youth!',
+  'Fair, Fast & Affordable Internet for Every Sri Lankan Youth!',
+  'Public Consultation on National Digital Accessibility, Rural Connectivity, and Mobile Data Affordability',
+  'Public Consultation on National Digital Accessibility, Rural Connectivity, and Mobile Data Affordability',
+  'Public Consultation on National Digital Accessibility, Rural Connectivity, and Mobile Data Affordability',
+  'High mobile data costs and weak rural connectivity prevent thousands of Sri Lankan youth from accessing online education, work, and civic participation. This anonymous public consultation collects real citizen experiences across all districts to build an evidence-based policy report for national authorities.',
+  'High mobile data costs and weak rural connectivity prevent thousands of Sri Lankan youth from accessing online education, work, and civic participation. This anonymous public consultation collects real citizen experiences across all districts to build an evidence-based policy report for national authorities.',
+  'High mobile data costs and weak rural connectivity prevent thousands of Sri Lankan youth from accessing online education, work, and civic participation. This anonymous public consultation collects real citizen experiences across all districts to build an evidence-based policy report for national authorities.',
+  'Access to affordable and reliable internet is essential for education, employment, and democratic participation in Sri Lanka. However, young people—especially in rural areas, estate communities, young women, and persons with disabilities—continue to face poor 3G/4G coverage, high mobile data charges, and limited digital access. Community Solutions Lanka (CSLK) is conducting this anonymous trilingual consultation to document real connectivity challenges, gather practical community solutions, and submit structured, evidence-based policy recommendations to relevant national institutions, including TRCSL, the Parliament of Sri Lanka, and the Presidential Secretariat. No personal names or identity documents are required to participate.',
+  'Access to affordable and reliable internet is essential for education, employment, and democratic participation in Sri Lanka. However, young people—especially in rural areas, estate communities, young women, and persons with disabilities—continue to face poor 3G/4G coverage, high mobile data charges, and limited digital access. Community Solutions Lanka (CSLK) is conducting this anonymous trilingual consultation to document real connectivity challenges, gather practical community solutions, and submit structured, evidence-based policy recommendations to relevant national institutions, including TRCSL, the Parliament of Sri Lanka, and the Presidential Secretariat. No personal names or identity documents are required to participate.',
+  'Access to affordable and reliable internet is essential for education, employment, and democratic participation in Sri Lanka. However, young people—especially in rural areas, estate communities, young women, and persons with disabilities—continue to face poor 3G/4G coverage, high mobile data charges, and limited digital access. Community Solutions Lanka (CSLK) is conducting this anonymous trilingual consultation to document real connectivity challenges, gather practical community solutions, and submit structured, evidence-based policy recommendations to relevant national institutions, including TRCSL, the Parliament of Sri Lanka, and the Presidential Secretariat. No personal names or identity documents are required to participate.',
   'DIGITAL_RIGHTS',
   'ACTIVE_CONSULTATION',
-  'Ministry of Technology & Digital Economy',
-  'National Digital Council',
-  1420,
-  TRUE,
-  'Approved by Independent Ethics Board on 2026-01-15'
-),
-(
-  'b0000000-0000-0000-0000-000000000002',
-  'EL-POL-2026-002',
-  'Solar Farming & Smart Tech Subsidies for Rural Agriculture',
-  'ග්‍රාමීය කෘෂිකර්මාන්තය සඳහා සූර්ය බලශක්ති සහ ස්මාර්ට් තාක්ෂණ සහනාධාර',
-  'கிராமப்புற விவசாயத்திற்கான சூரிய சக்தி மற்றும் ஸ்மார்ட் தொழில்நுட்ப மானியங்கள்',
-  'Sustainable Agritech Subsidies & Renewable Solar Farming Policy',
-  'තිරසාර කෘෂි තාක්‍ෂණ සහනාධාර සහ සූර්ය බලශක්ති ගොවිතැන් ප්‍රතිපත්තිය',
-  'நிலையான விவசாய தொழில்நுட்ப மானியங்கள் மற்றும் சூரிய சக்தி விவசாயக் கொள்கை',
-  'Micro-incentives and IoT-enabled moisture sensing subsidies to bolster paddy yields and smallholder farmer resilience.',
-  'කුඩා ගොවීන්ගේ ඔරොත්තු දීමේ හැකියාව සහ වී අස්වැන්න වැඩි කිරීම සඳහා ක්ෂුද්‍ර දිරිගැන්වීම් සහ IoT තෙතමනය සංවේදක සහනාධාර.',
-  'நெல் விளைச்சல் மற்றும் சிறு விவசாயிகளின் நிலைத்தன்மையை வலுப்படுத்த IoT அடிப்படையிலான ஈரப்பதம் உணரி மானியங்கள்.',
-  'National framework enabling direct subsidy cash-transfers, duty exemptions on smart agri-sensors, and distributed agrivoltaic systems across the dry zones.',
-  'වියළි කලාපයේ ස්මාර්ට් කෘෂි සංවේදක සඳහා බදු සහන සහ සූර්ය බලශක්ති පද්ධති ප්‍රවර්ධනය කිරීමේ ජාතික රාමුව.',
-  'வறண்ட பகுதிகளில் ஸ்மார்ட் விவசாய சென்சார்களுக்கான வரி விலக்குகள் மற்றும் விநியோகிக்கப்பட்ட சூரிய விவசாய அமைப்புகளை செயல்படுத்தும் தேசிய கட்டமைப்பு.',
-  'AGRICULTURE_FOOD_SECURITY',
-  'ACTIVE_CONSULTATION',
-  'Ministry of Agriculture & Irrigation',
-  'Agrarian Development Board',
-  980,
-  TRUE,
-  'Reviewed by Environmental and Agrarian committee.'
-),
-(
-  'b0000000-0000-0000-0000-000000000003',
-  'EL-POL-2026-003',
-  'Live Public Tracking of Government Tenders Over LKR 50M',
-  'රුපියල් මිලියන 50 ට වැඩි රජයේ ටෙන්ඩර් සජීවීව නිරීක්ෂණය කිරීම',
-  'ரூ. 50 மில்லியனுக்கு மேற்பட்ட அரசாங்க டெண்டர்களை நேரலையாக கண்காணித்தல்',
-  'Civic Transparency in Public Procurement & Asset Declaration Act',
-  'රාජ්‍ය ප්‍රසම්පාදන සහ වත්කම් ප්‍රකාශ කිරීමේ විනිවිදභාවය පිළිබඳ පනත',
-  'பொதுக் கொள்முதல் மற்றும் சொத்து அறிவிப்புச் சட்டத்தில் குடிமை வெளிப்படைத்தன்மை',
-  'Real-time public tracking of tenders above LKR 50M, open contractual disclosures, and digitized asset registry.',
-  'රුපියල් මිලියන 50 ට වැඩි ප්‍රසම්පාදන ටෙන්ඩර් සජීවීව නිරීක්ෂණය සහ ඩිජිටල් වත්කම් ලේඛනය.',
-  'ரூ. 50 மில்லியனுக்கு மேற்பட்ட டெண்டர்களை நேரலையாக கண்காணித்தல் மற்றும் டிஜிட்டல் சொத்து பதிவேடு.',
-  'Mandatory publication of beneficial ownership, API access for investigative journalists, and automated conflict-of-interest flagging.',
-  'සමාගම්වල සැබෑ හිමිකාරිත්වය හෙළිදරව් කිරීම සහ ගැටුම් ස්වයංක්‍රීයව හඳුනාගැනීම.',
-  'நன்மை பயக்கும் உரிமையை கட்டாயமாக வெளியிடுதல் மற்றும் ஆர்வ முரண்பாடுகளை தானியங்கு முறையில் கண்டறிதல்.',
-  'CONSTITUTIONAL_GOVERNANCE',
-  'APPROVED_PANEL',
-  'Ministry of Justice & Constitutional Affairs',
-  'Anti-Corruption Commission',
+  'Telecommunications Regulatory Commission of Sri Lanka (TRCSL) & Ministry of Digital Economy',
+  'Community Solutions Lanka (CSLK)',
   0,
   TRUE,
-  'Approved by Expert Panel. Questionnaire formulation underway.'
-),
-(
-  'b0000000-0000-0000-0000-000000000004',
-  'EL-POL-2026-004',
-  'Decentralized Telemedicine for Peripheral Hospitals',
-  'පර්යන්ත රෝහල් සඳහා විමධ්‍යගත ටෙලිමෙඩිසින් සේවාව',
-  'கிராமப்புற மருத்துவமனைகளுக்கான பரவலாக்கப்பட்ட தொலைமருத்துவ சேவை',
-  'Decentralized Healthcare Telemedicine Network for Rural Hospitals',
-  'ග්‍රාමීය රෝහල් සඳහා විමධ්‍යගත ටෙලිමෙඩිසින් සෞඛ්‍ය ජාලය',
-  'கிராமப்புற மருத்துவமனைகளுக்கான பரவலாக்கப்பட்ட டெலிமெடிசின் சுகாதார வலையமைப்பு',
-  'Proposal submitted by Primary Care Physicians to bridge specialist shortages in peripheral healthcare units.',
-  'ප්‍රාථමික සත්කාර වෛද්‍යවරුන් විසින් ඉදිරිපත් කරන ලද ග්‍රාමීය විශේෂඥ හිඟය පියවීමේ යෝජනාව.',
-  'கிராமப்புற சுகாதாரப் பிரிவுகளில் உள்ள நிபுணர் பற்றாக்குறையை நிவர்த்தி செய்வதற்காக ஆரம்ப சுகாதார மருத்துவர்களால் முன்வைக்கப்பட்ட திட்டம்.',
-  'Draft proposal awaiting statutory moderation gate approval prior to questionnaire formulation.',
-  'ප්‍රශ්නාවලිය සැකසීමට පෙර ව්‍යවස්ථාපිත මධ්‍යස්ථතා මණ්ඩලයේ අනුමැතිය අපේක්ෂාවෙන් පවතී.',
-  'கேள்வித்தாள் உருவாக்கத்திற்கு முன் சட்டரீதியான நடுவர் குழுவின் ஒப்புதலுக்காக காத்திருக்கும் வரைவு முன்மொழிவு.',
-  'HEALTHCARE_WELFARE',
-  'PENDING_REVIEW',
-  'Ministry of Health',
-  'Government Medical Officers Federation',
-  0,
-  FALSE,
-  'Queued for Stage 1 Moderation Gate'
+  'Pending final CSLK Expert Advisory Panel review and legal check. Anonymous mode active — no personal names or identity documents required.'
 )
 ON CONFLICT (id) DO NOTHING;
 
@@ -516,40 +445,21 @@ INSERT INTO petitions (
 VALUES
 (
   'e0000000-0000-0000-0000-000000000001',
-  'PET-2026-012',
-  'Provide High-Speed Internet to All Rural Schools!',
-  'සියලුම ග්‍රාමීය පාසල් සඳහා අධිවේගී අන්තර්ජාලය ලබා දෙන්න!',
-  'அனைத்து கிராமப்புற பாடசாலைகளுக்கும் அதிவேக இணையத்தை வழங்குங்கள்!',
-  'Mandate Open Fiber Access for Rural Education Zones',
-  'ග්‍රාමීය අධ්‍යාපන කලාප සඳහා විවෘත ෆයිබර් ප්‍රවේශය අනිවාර්ය කිරීම',
-  'கிராமப்புற கல்வி வலயங்களுக்கு திறந்த ஃபைபர் அணுகலை கட்டாயமாக்குதல்',
-  'Ensure every public school in peripheral districts has gigabit connectivity for digital classrooms by end of 2026.',
-  '2026 අවසන් වන විට ග්‍රාමීය පාසල් සඳහා ඩිජිටල් පන්ති කාමර සම්බන්ධතාව සහතික කිරීම.',
-  '2026 இறுதிக்குள் தொலைதூரப் பாடசாலைகளுக்கு கிகாபிட் இணைப்பை உறுதி செய்தல்.',
-  'Telecommunications Regulatory Commission of Sri Lanka (TRCSL)',
-  'EDUCATION_YOUTH',
-  5000,
-  3842,
-  'ACTIVE',
-  NOW() + INTERVAL '45 days'
-),
-(
-  'e0000000-0000-0000-0000-000000000002',
-  'PET-2026-018',
-  'Protect Our Beaches: Ban Single-Use Plastics Now!',
-  'අපගේ වෙරළ තීරයන් රකිමු: එක්වරක් භාවිත කරන ප්ලාස්ටික් වහාම තහනම් කරනු!',
-  'நமது கடற்கரைகளைப் பாதுகாப்போம்: ஒருமுறை பயன்படுத்தும் பிளாஸ்டிக்கை உடனடியாக தடை செய்வோம்!',
-  'Statutory Ban on Single-Use Non-Biodegradable Plastics',
-  'එක්වරක් භාවිත කරන ජෛව හායනය නොවන ප්ලාස්ටික් සඳහා ව්‍යවස්ථාපිත තහනම',
-  'ஒருமுறை மட்டுமே பயன்படுத்தக்கூடிய மக்காத பிளாஸ்டிக்குகளுக்கு சட்டரீதியான தடை',
-  'Phase out all non-essential consumer polyethylene packaging across Sri Lankan retail chains by Q3 2026.',
-  '2026 තුන්වන කාර්තුව වන විට සියලුම අත්‍යවශ්‍ය නොවන පොලිතීන් භාවිතය නතර කිරීම.',
-  '2026 ஆம் ஆண்டின் 3 ஆம் காலாண்டிற்குள் அனைத்து அத்தியாவசியமற்ற பொலித்தீன் பயன்பாட்டையும் நிறுத்துதல்.',
-  'Central Environmental Authority (CEA)',
-  'ENVIRONMENT_CLIMATE',
+  'PET-2027-001',
+  'Make Internet Affordable and Accessible for All Sri Lankan Youth!',
+  'Make Internet Affordable and Accessible for All Sri Lankan Youth!',
+  'Make Internet Affordable and Accessible for All Sri Lankan Youth!',
+  'Citizen Petition for National Digital Accessibility Standards and Affordable Youth Internet Packages',
+  'Citizen Petition for National Digital Accessibility Standards and Affordable Youth Internet Packages',
+  'Citizen Petition for National Digital Accessibility Standards and Affordable Youth Internet Packages',
+  'We call on the relevant national authorities to introduce affordable student and youth mobile data packages, expand reliable 4G broadband coverage to underserved rural and estate areas, and establish transparent public consultation mechanisms for digital policy decisions within 12 months.',
+  'We call on the relevant national authorities to introduce affordable student and youth mobile data packages, expand reliable 4G broadband coverage to underserved rural and estate areas, and establish transparent public consultation mechanisms for digital policy decisions within 12 months.',
+  'We call on the relevant national authorities to introduce affordable student and youth mobile data packages, expand reliable 4G broadband coverage to underserved rural and estate areas, and establish transparent public consultation mechanisms for digital policy decisions within 12 months.',
+  'Parliament of Sri Lanka, Presidential Secretariat, and Telecommunications Regulatory Commission of Sri Lanka (TRCSL)',
+  'DIGITAL_RIGHTS',
   10000,
-  7129,
-  'ACTIVE',
-  NOW() + INTERVAL '30 days'
+  0,
+  'DRAFT',
+  '2027-05-31T23:59:59Z'
 )
 ON CONFLICT (id) DO NOTHING;

@@ -1,9 +1,9 @@
 {
   "app": {
     "name": "E-Lanka Digital Democracy",
-    "tagline": "Civic Participation, Transparent Policy Consultations & E-Petitions",
+    "tagline": "Beyond Comments: Turn Your Voice into National Policy",
     "pdpaBadge": "Sri Lanka PDPA No. 9 of 2022 Compliant",
-    "encryptionBadge": "Your Identity & Signature Are 100% Secure",
+    "encryptionBadge": "Privacy-Preserving Civic Participation",
     "lowBandwidth": "Ultra-Low Bandwidth PWA"
   },
   "nav": {
@@ -76,9 +76,9 @@
     "submit": "Submit Secure Feedback",
     "submitting": "Securing & Submitting...",
     "offlineNotice": "You are offline. Submission saved to local queue and will sync automatically upon reconnection.",
-    "privacyNotice": "Protected under Sri Lanka PDPA No. 9 of 2022. Your feedback and identity are 100% secure with statutory non-retaliation protections.",
-    "successTitle": "Civic Feedback Ingested!",
-    "successDesc": "Your response has been recorded. Your signature and identity are 100% secure with complete non-retaliation protections."
+    "privacyNotice": "Protected under Sri Lanka PDPA No. 9 of 2022. This consultation is anonymous — no personal names, NICs, or identity documents are required.",
+    "successTitle": "Anonymous Feedback Recorded!",
+    "successDesc": "Thank you for contributing to Sri Lanka's national policy dialogue. Your anonymous response has been recorded under our 12-month data retention and PDPA safeguards."
   },
   "petitions": {
     "title": "Verified Civic E-Petitions",

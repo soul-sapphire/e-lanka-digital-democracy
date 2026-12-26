@@ -214,14 +214,15 @@ export const AdminLoginView: React.FC = () => {
           </form>
 
           {/* Institutional Credentials Testing Callout */}
-          <div className="p-3 rounded-xl bg-slate-950/70 border border-slate-800 text-[11px] text-slate-400 space-y-1">
+          <div className="p-3 rounded-xl bg-slate-950/70 border border-slate-800 text-[11px] text-slate-400 space-y-1.5">
             <div className="flex items-center gap-1.5 text-slate-300 font-medium">
               <HelpCircle className="w-3.5 h-3.5 text-lanka-gold" />
-              <span>Official Test Administrative Credentials:</span>
+              <span>Authorized CSLK Staff Accounts (Testing Mode):</span>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-1 pt-0.5 text-slate-300 font-mono text-[10px]">
-              <div>Email: <span className="text-white">admin@cslk.org</span></div>
-              <div>Password: <span className="text-white">E-LankaAdmin2026!</span></div>
+            <div className="space-y-1 pt-0.5 text-slate-300 font-mono text-[10px]">
+              <div>POLICY_ADMIN: <span className="text-white">ra.pathum@cslk.org</span> (Colombo)</div>
+              <div>PANEL_MODERATOR: <span className="text-white">secretary@cslk.org</span> (Colombo)</div>
+              <div>Testing Fallback: <span className="text-white">admin@cslk.org</span> / <span className="text-white">E-LankaAdmin2026!</span></div>
             </div>
           </div>
 
