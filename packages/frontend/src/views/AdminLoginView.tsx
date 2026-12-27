@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
@@ -14,11 +14,19 @@ import {
   UserCheck,
   Clock
 } from 'lucide-react';
-import { api, setAuthToken, setStoredUser } from '../services/api';
+import { api, getStoredUser, setAuthToken, setStoredUser } from '../services/api';
 
 export const AdminLoginView: React.FC = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
+
+  // Redirect directly to Admin Portal if already authenticated as an administrator
+  useEffect(() => {
+    const existingUser = getStoredUser();
+    if (existingUser && ['PANEL_MODERATOR', 'POLICY_ADMIN', 'SYSTEM_AUDITOR'].includes(existingUser.role)) {
+      navigate('/admin', { replace: true });
+    }
+  }, [navigate]);
 
   const [email, setEmail] = useState('admin@cslk.org');
   const [password, setPassword] = useState('E-LankaAdmin2026!');
@@ -78,14 +86,14 @@ export const AdminLoginView: React.FC = () => {
               <Lock className="w-6 h-6" />
             </div>
             <div>
-              <div className="flex items-center gap-2">
-                <h1 className="text-xl font-bold text-white tracking-tight">Admin Login Portal</h1>
+              <div className="flex items-center gap-2 flex-wrap">
+                <h1 className="text-xl font-bold text-white tracking-tight">{t('adminLogin.title')}</h1>
                 <span className="text-[10px] uppercase font-mono px-2 py-0.5 rounded bg-red-950 border border-red-800 text-red-300 font-bold">
-                  RESTRICTED
+                  {t('adminLogin.restricted')}
                 </span>
               </div>
               <p className="text-xs text-slate-400 mt-0.5">
-                Statutory moderation, policy lifecycle governance, & audit ledger inspection
+                {t('adminLogin.subtitle')}
               </p>
             </div>
           </div>
@@ -93,10 +101,10 @@ export const AdminLoginView: React.FC = () => {
           <div className="p-3.5 rounded-xl bg-slate-800/70 border border-slate-700/60 text-xs text-slate-300 space-y-2">
             <div className="flex items-center gap-2 text-amber-400 font-semibold text-[11px]">
               <ShieldAlert className="w-4 h-4 shrink-0" />
-              <span>Administrative Access Control (Testing Mode)</span>
+              <span>{t('adminLogin.testingTitle')}</span>
             </div>
             <p className="text-[11px] text-slate-400 leading-relaxed">
-              Sign in with verified staff credentials and select your administrative role. Authenticator 2FA is temporarily bypassed for evaluation and testing.
+              {t('adminLogin.testingDesc')}
             </p>
           </div>
 
@@ -120,7 +128,7 @@ export const AdminLoginView: React.FC = () => {
           <form onSubmit={handleAdminLogin} className="space-y-4 text-xs">
             <div>
               <label className="block font-medium text-slate-300 mb-1">
-                Administrative Email Address *
+                {t('adminLogin.emailLabel')}
               </label>
               <input
                 type="email"
@@ -134,7 +142,7 @@ export const AdminLoginView: React.FC = () => {
 
             <div>
               <label className="block font-medium text-slate-300 mb-1">
-                Administrative Password *
+                {t('adminLogin.passwordLabel')}
               </label>
               <input
                 type="password"
@@ -148,7 +156,7 @@ export const AdminLoginView: React.FC = () => {
 
             <div>
               <label className="block font-medium text-slate-300 mb-1">
-                Select Administrative Role *
+                {t('adminLogin.roleLabel')}
               </label>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                 <button
@@ -201,12 +209,12 @@ export const AdminLoginView: React.FC = () => {
                 {isLoading ? (
                   <>
                     <Loader2 className="w-4 h-4 animate-spin" />
-                    <span>Verifying Credentials...</span>
+                    <span>{t('adminLogin.verifyingBtn')}</span>
                   </>
                 ) : (
                   <>
                     <Lock className="w-4 h-4" />
-                    <span>Authenticate & Access Moderation Gate</span>
+                    <span>{t('adminLogin.submitBtn')}</span>
                   </>
                 )}
               </button>
@@ -228,10 +236,10 @@ export const AdminLoginView: React.FC = () => {
 
           <div className="pt-2 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
             <Link to="/" className="hover:text-white transition-colors">
-              ← Return to Policy Hub
+              {t('adminLogin.returnHub')}
             </Link>
-            <Link to="/dashboard" className="text-lanka-gold hover:underline">
-              Citizen Dashboard →
+            <Link to="/profile" className="text-lanka-gold hover:underline">
+              {t('adminLogin.citizenDash')}
             </Link>
           </div>
         </div>

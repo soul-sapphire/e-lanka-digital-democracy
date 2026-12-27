@@ -92,6 +92,35 @@ export const CitizenSignInModal: React.FC<CitizenSignInModalProps> = ({
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [otpError, setOtpError] = useState<string | null>(null);
+
+  const resetAllFormFields = () => {
+    setLoginIdentifier('');
+    setLoginPassword('');
+    setShowLoginPassword(false);
+    setIsPasswordlessMode(false);
+    setAgeRange('UNSELECTED');
+    setDistrict('Colombo');
+    setEmail('');
+    setRegisterPassword('');
+    setShowRegisterPassword(false);
+    setOtpDispatched(false);
+    setOtpReference('');
+    setOtpCode('');
+    setMaskedDestination('');
+    setOtpVerified(false);
+    setResendCooldown(0);
+    setError(null);
+    setOtpError(null);
+    setBiometricInfoMsg(null);
+  };
+
+  // Reset form cleanly whenever the modal closes or re-opens
+  useEffect(() => {
+    if (!isOpen) {
+      resetAllFormFields();
+    }
+  }, [isOpen]);
 
   useEffect(() => {
     if (resendCooldown <= 0) return;
@@ -175,8 +204,11 @@ export const CitizenSignInModal: React.FC<CitizenSignInModalProps> = ({
   // Handle Verifying 6-Digit Email Code
   const handleVerifyOtp = async (targetEmail: string) => {
     setError(null);
+    setOtpError(null);
     if (!otpCode || otpCode.trim().length !== 6) {
-      setError('Please enter the full 6-digit verification code sent to your email.');
+      const msg = 'Please enter the full 6-digit verification code sent to your email.';
+      setError(msg);
+      setOtpError(msg);
       return;
     }
 
@@ -186,11 +218,16 @@ export const CitizenSignInModal: React.FC<CitizenSignInModalProps> = ({
       const res = await api.verifyMobileOTP(otpReference, dest, otpCode);
       if (res.success && res.data && res.data.verified) {
         setOtpVerified(true);
+        setOtpError(null);
       } else {
-        setError(res.error || 'Invalid 6-digit verification code. Please check your email inbox and spam folder.');
+        const msg = res.error || 'Invalid 6-digit verification code. Please check your email inbox and try again.';
+        setError(msg);
+        setOtpError(msg);
       }
     } catch (err: any) {
-      setError(err.message || 'Verification failed.');
+      const msg = err.message || 'Verification failed. Please check the 6-digit code and try again.';
+      setError(msg);
+      setOtpError(msg);
     } finally {
       setIsVerifyingOtp(false);
     }
@@ -227,6 +264,7 @@ export const CitizenSignInModal: React.FC<CitizenSignInModalProps> = ({
       if (res && res.token && res.user) {
         setAuthToken(res.token);
         setStoredUser(res.user);
+        resetAllFormFields();
         onSuccess(res.user);
         onClose();
         navigate('/profile');
@@ -314,6 +352,7 @@ export const CitizenSignInModal: React.FC<CitizenSignInModalProps> = ({
       saveRegisteredCitizen(citizenUser);
       setAuthToken(res.token);
       setStoredUser(res.user);
+      resetAllFormFields();
       onSuccess(res.user);
       onClose();
       navigate('/profile');
@@ -325,8 +364,8 @@ export const CitizenSignInModal: React.FC<CitizenSignInModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/85 backdrop-blur-md p-0 sm:p-4 overflow-y-auto">
-      <div className="bg-slate-900 border border-slate-700/80 rounded-t-2xl sm:rounded-2xl max-w-md w-full max-h-[92vh] sm:max-h-[90vh] flex flex-col text-white shadow-2xl relative my-0 sm:my-auto">
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/85 backdrop-blur-md p-2 sm:p-4 overflow-y-auto">
+      <div className="bg-slate-900 border border-slate-700/80 rounded-2xl w-full max-w-[calc(100vw-1rem)] sm:max-w-md max-h-[92vh] sm:max-h-[90vh] flex flex-col text-white shadow-2xl relative my-auto overflow-hidden">
         {/* Fixed Header */}
         <div className="p-4 sm:p-5 pb-3 border-b border-slate-800 shrink-0">
           <button
@@ -559,6 +598,12 @@ export const CitizenSignInModal: React.FC<CitizenSignInModalProps> = ({
                           {isVerifyingOtp ? <Loader2 className="w-4 h-4 animate-spin" /> : otpVerified ? '✓ Verified' : 'Verify'}
                         </button>
                       </div>
+                      {otpError && (
+                        <p className="text-[11px] text-red-300 bg-red-950/60 border border-red-800/70 rounded-lg px-2.5 py-1.5 flex items-center gap-1.5">
+                          <AlertCircle className="w-3.5 h-3.5 text-red-400 shrink-0" />
+                          <span>{otpError}</span>
+                        </p>
+                      )}
                       {otpVerified && (
                         <p className="text-[11px] text-emerald-400 flex items-center gap-1">
                           <CheckCircle2 className="w-3.5 h-3.5" />

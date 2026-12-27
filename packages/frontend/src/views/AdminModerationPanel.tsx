@@ -1071,8 +1071,102 @@ export const AdminModerationPanel: React.FC = () => {
     document.body.removeChild(link);
   };
 
-  const handlePrintReport = () => {
-    window.print();
+  const handlePrintReport = async () => {
+    try {
+      // Fetch ALL matching immutable audit ledger records (not just the current paginated slice)
+      const fullRes = await api.getAuditLogs({
+        page: 1,
+        limit: 1000,
+        action: auditActionFilter !== 'ALL' ? auditActionFilter : undefined,
+        role: auditRoleFilter !== 'ALL' ? auditRoleFilter : undefined,
+        search: auditSearch.trim() || undefined
+      });
+      const allLogs = fullRes?.logs && fullRes.logs.length > 0 ? fullRes.logs : auditLogs;
+
+      const escapeHtml = (str: string) =>
+        String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+
+      const generatedAt = formatSriLankanTimestamp(new Date().toISOString());
+      const rowsHtml = allLogs
+        .map(
+          (l: any, idx: number) => `
+          <tr>
+            <td>${idx + 1}</td>
+            <td style="white-space:nowrap;font-family:monospace;">${escapeHtml(formatSriLankanTimestamp(l.timestamp))}</td>
+            <td style="font-weight:bold;">${escapeHtml(l.action)}</td>
+            <td style="font-family:monospace;">${escapeHtml(l.actorRole)}</td>
+            <td style="font-family:monospace;">${escapeHtml(l.resourceType)}${l.resourceId ? `<br/><span style="color:#64748b;font-size:9px;">${escapeHtml(l.resourceId)}</span>` : ''}</td>
+            <td>${escapeHtml(l.purposeDescription)}</td>
+            <td style="font-family:monospace;font-size:9px;word-break:break-all;">${escapeHtml(l.immutableSignature)}</td>
+          </tr>`
+        )
+        .join('');
+
+      const printWindow = window.open('', '_blank', 'width=1100,height=800');
+      if (!printWindow) {
+        window.print();
+        return;
+      }
+
+      printWindow.document.write(`<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>PDPA Statutory Immutable Audit Ledger - E-Lanka (CSLK)</title>
+  <style>
+    @page { size: A4 landscape; margin: 12mm; }
+    body { font-family: Arial, Helvetica, sans-serif; color: #0f172a; margin: 0; padding: 16px; font-size: 11px; }
+    h1 { font-size: 16px; margin: 0 0 4px 0; color: #0f172a; }
+    .meta { font-size: 10px; color: #475569; margin-bottom: 12px; border-bottom: 2px solid #0f172a; padding-bottom: 8px; }
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    th, td { border: 1px solid #cbd5e1; padding: 6px; text-align: left; vertical-align: top; word-wrap: break-word; }
+    th { background: #f1f5f9; font-size: 10px; text-transform: uppercase; letter-spacing: 0.03em; }
+    tr:nth-child(even) { background: #f8fafc; }
+    .footer { margin-top: 12px; font-size: 9px; color: #64748b; text-align: center; }
+  </style>
+</head>
+<body>
+  <h1>E-Lanka Digital Democracy Platform — PDPA Statutory Immutable Audit Ledger (Sections 12 &amp; 21)</h1>
+  <div class="meta">
+    <strong>Operator:</strong> Community Solutions Lanka (CSLK) &nbsp;|&nbsp;
+    <strong>Total Records Included:</strong> ${allLogs.length} &nbsp;|&nbsp;
+    <strong>Filters:</strong> Action=${escapeHtml(auditActionFilter)}, Role=${escapeHtml(auditRoleFilter)}, Search=${escapeHtml(auditSearch || 'None')} &nbsp;|&nbsp;
+    <strong>Exported (SLST):</strong> ${escapeHtml(generatedAt)}
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:3%;">#</th>
+        <th style="width:14%;">Timestamp (+05:30)</th>
+        <th style="width:13%;">Action</th>
+        <th style="width:11%;">Actor Role</th>
+        <th style="width:12%;">Resource</th>
+        <th style="width:27%;">Statutory Purpose Description</th>
+        <th style="width:20%;">Full HMAC-SHA256 Chain Seal</th>
+      </tr>
+    </thead>
+    <tbody>
+      ${rowsHtml || '<tr><td colspan="7" style="text-align:center;">No audit records match the active filter.</td></tr>'}
+    </tbody>
+  </table>
+  <div class="footer">
+    Sri Lanka Personal Data Protection Act (PDPA), No. 9 of 2022 • Complete Immutable Audit Export • All fields preserved without truncation
+  </div>
+  <script>
+    window.onload = function() {
+      setTimeout(function() { window.print(); }, 250);
+    };
+  </script>
+</body>
+</html>`);
+      printWindow.document.close();
+    } catch {
+      window.print();
+    }
   };
 
   const handleSendBreachAlert = async (e: React.FormEvent) => {
@@ -1183,57 +1277,57 @@ export const AdminModerationPanel: React.FC = () => {
         </div>
       </div>
 
-      {/* Tabs navigation */}
-      <div className="flex items-center gap-2 border-b border-slate-800 pb-2 text-xs sm:text-sm font-semibold">
+      {/* Tabs navigation — mobile-responsive wrapping & scroll-safe */}
+      <div className="flex flex-wrap items-center gap-2 border-b border-slate-800 pb-3 text-xs sm:text-sm font-semibold max-w-full overflow-hidden">
         <button
           onClick={() => setActiveTab('moderation')}
-          className={`flex items-center gap-2 px-4 py-2.5 rounded-xl transition-all ${
+          className={`flex items-center gap-2 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl transition-all max-w-full text-left ${
             activeTab === 'moderation'
               ? 'bg-lanka-maroon text-white font-bold shadow-md'
               : 'text-slate-400 hover:text-white hover:bg-slate-800'
           }`}
         >
-          <Clock className="w-4 h-4 text-lanka-gold" />
-          <span>Stage 1 Moderation Gate</span>
-          <span className="text-[10px] bg-black/40 px-1.5 py-0.5 rounded-full font-mono">
+          <Clock className="w-4 h-4 text-lanka-gold shrink-0" />
+          <span className="break-words">{t('admin.tabModeration')}</span>
+          <span className="text-[10px] bg-black/40 px-1.5 py-0.5 rounded-full font-mono shrink-0">
             {pendingQueue.length}
           </span>
         </button>
 
         <button
           onClick={() => setActiveTab('ai_worker')}
-          className={`flex items-center gap-2 px-4 py-2.5 rounded-xl transition-all ${
+          className={`flex items-center gap-2 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl transition-all max-w-full text-left ${
             activeTab === 'ai_worker'
               ? 'bg-lanka-maroon text-white font-bold shadow-md'
               : 'text-slate-400 hover:text-white hover:bg-slate-800'
           }`}
         >
-          <Sparkles className="w-4 h-4 text-lanka-gold" />
-          <span>AI Opinion Mapping & PII Scrubbing</span>
+          <Sparkles className="w-4 h-4 text-lanka-gold shrink-0" />
+          <span className="break-words">{t('admin.tabAi')}</span>
         </button>
 
         <button
           onClick={() => setActiveTab('petitions_forge')}
-          className={`flex items-center gap-2 px-4 py-2.5 rounded-xl transition-all ${
+          className={`flex items-center gap-2 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl transition-all max-w-full text-left ${
             activeTab === 'petitions_forge'
               ? 'bg-lanka-maroon text-white font-bold shadow-md'
               : 'text-slate-400 hover:text-white hover:bg-slate-800'
           }`}
         >
-          <Languages className="w-4 h-4 text-lanka-gold" />
-          <span>Trilingual Petition Forge (1-Click AI Translation)</span>
+          <Languages className="w-4 h-4 text-lanka-gold shrink-0" />
+          <span className="break-words">{t('admin.tabPetitionForge')}</span>
         </button>
 
         <button
           onClick={() => setActiveTab('audit_logs')}
-          className={`flex items-center gap-2 px-4 py-2.5 rounded-xl transition-all ${
+          className={`flex items-center gap-2 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl transition-all max-w-full text-left ${
             activeTab === 'audit_logs'
               ? 'bg-lanka-maroon text-white font-bold shadow-md'
               : 'text-slate-400 hover:text-white hover:bg-slate-800'
           }`}
         >
-          <Shield className="w-4 h-4 text-lanka-gold" />
-          <span>PDPA Statutory Audit Ledger</span>
+          <Shield className="w-4 h-4 text-lanka-gold shrink-0" />
+          <span className="break-words">{t('admin.tabAuditLedger')}</span>
         </button>
       </div>
 
@@ -1340,11 +1434,11 @@ export const AdminModerationPanel: React.FC = () => {
                 <div className="flex items-center gap-2">
                   <Sparkles className="w-5 h-5 text-lanka-gold" />
                   <h3 className="text-lg font-bold text-white">
-                    Asynchronous AI Opinion Mapping & Policy Brief Engine
+                    {t('admin.aiSectionTitle')}
                   </h3>
                 </div>
                 <p className="text-xs text-slate-300 leading-relaxed max-w-3xl mt-1">
-                  Extracts qualitative sentiment, clusters public feedback into legislative priorities, scrubs PII, and prepares formal statutory policy briefs for state institutions.
+                  {t('admin.aiSectionDesc')}
                 </p>
               </div>
 
@@ -1970,10 +2064,10 @@ export const AdminModerationPanel: React.FC = () => {
                 </div>
                 <div>
                   <h3 className="text-lg font-bold text-white flex items-center gap-2">
-                    <span>Trilingual Petition Forge & 1-Click Neural Translation</span>
+                    <span>{t('admin.forgeSectionTitle')}</span>
                   </h3>
                   <p className="text-xs text-slate-400">
-                    Draft in English and automatically synthesize 100% accurate, legally compliant Sinhala (සිංහල) and Tamil (தமிழ்) petitions.
+                    {t('admin.forgeSectionDesc')}
                   </p>
                 </div>
               </div>
@@ -2363,14 +2457,14 @@ export const AdminModerationPanel: React.FC = () => {
               <div className="flex items-center gap-2">
                 <Shield className="w-5 h-5 text-lanka-gold" />
                 <h3 className="text-base sm:text-lg font-bold text-white tracking-tight">
-                  PDPA Statutory Immutable Audit Ledger (Sections 12 & 21)
+                  {t('admin.auditSectionTitle')}
                 </h3>
                 <span className="text-[10px] font-mono text-emerald-400 bg-emerald-950/80 border border-emerald-800 px-2.5 py-0.5 rounded font-bold">
                   SEAL INTACT
                 </span>
               </div>
               <p className="text-xs text-slate-400 leading-relaxed">
-                Chained cryptographic HMAC-SHA256 signatures guarantee tamper-evident logging across all administrative access, voting, and data erasure.
+                {t('admin.auditSectionDesc')}
               </p>
             </div>
 
@@ -2389,7 +2483,7 @@ export const AdminModerationPanel: React.FC = () => {
                 ) : (
                   <>
                     <CheckCircle2 className="w-3.5 h-3.5" />
-                    <span>Verify Chain Integrity</span>
+                    <span>{t('admin.verifyChainBtn')}</span>
                   </>
                 )}
               </button>
@@ -2400,7 +2494,7 @@ export const AdminModerationPanel: React.FC = () => {
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold transition-all"
               >
                 <Download className="w-3.5 h-3.5 text-lanka-gold" />
-                <span>Export CSV</span>
+                <span>{t('admin.exportCsvBtn')}</span>
               </button>
 
               <button
@@ -2409,7 +2503,7 @@ export const AdminModerationPanel: React.FC = () => {
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold transition-all"
               >
                 <Printer className="w-3.5 h-3.5 text-slate-300" />
-                <span>Print / PDF</span>
+                <span>{t('admin.printPdfBtn')}</span>
               </button>
 
               <button
@@ -2418,7 +2512,7 @@ export const AdminModerationPanel: React.FC = () => {
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-950/70 hover:bg-red-900 text-red-300 border border-red-800 text-xs font-semibold transition-all"
               >
                 <AlertTriangle className="w-3.5 h-3.5" />
-                <span>Breach Alert</span>
+                <span>{t('admin.breachAlertBtn')}</span>
               </button>
             </div>
           </div>

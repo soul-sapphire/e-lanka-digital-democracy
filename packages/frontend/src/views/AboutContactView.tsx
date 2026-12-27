@@ -16,7 +16,7 @@ import {
 } from 'lucide-react';
 
 export const AboutContactView: React.FC = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -43,11 +43,11 @@ export const AboutContactView: React.FC = () => {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-2">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-600/40 text-xs font-semibold text-emerald-300">
-              <Building2 className="w-3.5 h-3.5" />
-              <span>Civil Society / NGO • Registered under Act No. 31 of 1980</span>
+              <Building2 className="w-3.5 h-3.5 shrink-0" />
+              <span>{t('pages.aboutBadge')}</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-              About Community Solutions Lanka (CSLK) &amp; Contact Us
+              {t('pages.aboutTitle')}
             </h1>
           </div>
           <div className="p-3 rounded-xl bg-[#0d280c]/80 border border-emerald-700/40 shrink-0 self-start">
@@ -58,6 +58,12 @@ export const AboutContactView: React.FC = () => {
             />
           </div>
         </div>
+
+        {i18n.language !== 'en' && (
+          <div className="p-3 rounded-xl bg-amber-950/50 border border-amber-700/50 text-amber-200 text-xs leading-relaxed">
+            {t('pages.translationReviewNotice')}
+          </div>
+        )}
 
         <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-3xl">
           <strong className="text-white">Community Solutions Lanka (CSLK)</strong> is a Sri Lankan civil society organisation guided by the core motto <em>&ldquo;Our Community – Our Solutions&rdquo;</em> and the E-Lanka mission: <em>&ldquo;Beyond Comments: Turn Your Voice into National Policy.&rdquo;</em> This platform was developed as part of the{' '}

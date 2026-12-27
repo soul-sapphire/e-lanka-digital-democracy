@@ -14,19 +14,24 @@ import {
 } from 'lucide-react';
 
 export const PrivacyPolicyView: React.FC = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   return (
     <div className="space-y-8 pb-16 max-w-4xl mx-auto text-slate-300 text-xs sm:text-sm">
       {/* Header Banner */}
       <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-10 text-white space-y-4 shadow-xl">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-800 text-xs font-semibold text-emerald-300">
-          <Shield className="w-3.5 h-3.5" />
-          <span>Statutory Compliance: Sri Lanka PDPA No. 9 of 2022</span>
+          <Shield className="w-3.5 h-3.5 shrink-0" />
+          <span>{t('pages.privacyBadge')}</span>
         </div>
         <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-          Privacy Policy &amp; Statutory PDPA Notice
+          {t('pages.privacyTitle')}
         </h1>
+        {i18n.language !== 'en' && (
+          <div className="p-3 rounded-xl bg-amber-950/50 border border-amber-700/50 text-amber-200 text-xs leading-relaxed">
+            {t('pages.translationReviewNotice')}
+          </div>
+        )}
         <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-3xl">
           The E-Lanka Digital Democracy Platform is operated by <strong className="text-white">Community Solutions Lanka (CSLK)</strong> (registered under the Voluntary Social Service Organizations Act No. 31 of 1980). This notice explains what minimal data is collected, how long it is retained, and your rights under Sri Lanka&apos;s Personal Data Protection Act (PDPA), No. 9 of 2022.
         </p>
@@ -128,7 +133,7 @@ export const PrivacyPolicyView: React.FC = () => {
               <span className="text-[10px] text-emerald-400 bg-emerald-950 px-2 py-0.5 rounded border border-emerald-800">ENFORCEABLE</span>
             </h4>
             <p className="text-xs text-slate-300 leading-relaxed">
-              Where any personal data is held, you may request access to your records via our Data Protection contact or <Link to="/dashboard" className="text-lanka-gold underline">My Citizen Dashboard</Link>.
+              Where any personal data is held, you may request access to your records via our Data Protection contact or <Link to="/profile" className="text-lanka-gold underline">My Citizen Dashboard</Link>.
             </p>
           </div>
 

@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 
 export const LMSAcademyView: React.FC = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   // Age-Range Gate for Online Course (Never asks for NIC or ID documents)
   const [selectedAgeRange, setSelectedAgeRange] = useState<'AGE_15' | 'AGE_16_17' | 'AGE_18_PLUS' | null>(null);
@@ -73,15 +73,20 @@ export const LMSAcademyView: React.FC = () => {
       {/* Header Banner */}
       <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-10 text-white space-y-3 shadow-xl">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-lanka-gold/15 border border-lanka-gold/30 text-xs font-semibold text-lanka-gold">
-          <BookOpen className="w-3.5 h-3.5" />
-          <span>Trilingual Online Course • Hosted Separately on www.cslk.org</span>
+          <BookOpen className="w-3.5 h-3.5 shrink-0" />
+          <span>{t('academy.badge')}</span>
         </div>
         <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
-          Democracy Academy &amp; Civic Learning Platform
+          {t('academy.title')}
         </h1>
         <p className="text-sm text-slate-300 max-w-3xl leading-relaxed">
           {officialCourse.subtitle} Hosted independently by <strong className="text-white">Community Solutions Lanka (CSLK)</strong>.
         </p>
+        {i18n.language !== 'en' && (
+          <div className="p-3 rounded-xl bg-amber-950/50 border border-amber-700/50 text-amber-200 text-xs leading-relaxed">
+            {t('pages.translationReviewNotice')}
+          </div>
+        )}
       </div>
 
       {/* Featured Single Official Course Card */}
@@ -115,9 +120,9 @@ export const LMSAcademyView: React.FC = () => {
           <div className="flex items-center justify-between flex-wrap gap-2">
             <div className="flex items-center gap-2 text-emerald-400 font-bold text-xs uppercase tracking-wider">
               <ShieldCheck className="w-4 h-4" />
-              <span>Step 1: Select Your Age Range to Access Course</span>
+              <span>{t('academy.ageStepTitle')}</span>
             </div>
-            <span className="text-[11px] text-slate-400">No NIC or identity document required</span>
+            <span className="text-[11px] text-slate-400">{t('academy.noNicRequired')}</span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
@@ -204,7 +209,7 @@ export const LMSAcademyView: React.FC = () => {
                 rel="noopener noreferrer"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-lanka-gold hover:bg-amber-400 text-slate-950 font-black text-xs uppercase tracking-wider transition-all shadow-lg shrink-0"
               >
-                <span>Open Course at www.cslk.org</span>
+                <span>{t('academy.openCourseBtn')}</span>
                 <ExternalLink className="w-4 h-4" />
               </a>
             ) : (
@@ -214,7 +219,7 @@ export const LMSAcademyView: React.FC = () => {
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-slate-800 border border-slate-700 text-slate-400 font-bold text-xs uppercase tracking-wider cursor-not-allowed shrink-0"
               >
                 <Lock className="w-4 h-4" />
-                <span>{selectedAgeRange === 'AGE_15' ? 'Confirm Guardian Consent Above' : 'Select Age Range Above'}</span>
+                <span>{selectedAgeRange === 'AGE_15' ? t('academy.confirmGuardianPrompt') : t('academy.selectAgePrompt')}</span>
               </button>
             )}
           </div>
@@ -259,7 +264,7 @@ export const LMSAcademyView: React.FC = () => {
               to="/collector"
               className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-lanka-gold/20 hover:bg-lanka-gold/30 border border-lanka-gold/50 text-lanka-gold hover:text-white font-bold text-xs uppercase tracking-wider transition-all"
             >
-              <span>Launch Youth Champion Field QR Mode</span>
+              <span>{t('academy.launchFieldBtn')}</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
@@ -268,7 +273,7 @@ export const LMSAcademyView: React.FC = () => {
         {/* The 3 Core Modules */}
         <div className="space-y-3">
           <span className="text-xs font-bold text-slate-300 uppercase tracking-wider block">
-            Official 3-Module Curriculum
+            {t('academy.curriculumHeading')}
           </span>
 
           <div className="space-y-3">
@@ -308,7 +313,7 @@ export const LMSAcademyView: React.FC = () => {
             to="/"
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-lanka-gold hover:text-amber-300 font-bold text-xs uppercase tracking-wider transition"
           >
-            <span>Explore Active Consultation</span>
+            <span>{t('academy.exploreConsultationBtn')}</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>

@@ -21,7 +21,7 @@ export const Footer: React.FC = () => {
               <span className="font-bold text-white text-sm">E-LANKA DEMOCRACY</span>
             </div>
             <p className="text-slate-400 text-xs leading-relaxed">
-              Beyond Comments: Turn Your Voice into National Policy. Operated by Community Solutions Lanka (CSLK) for anonymous public consultations and civic literacy across Sri Lanka.
+              {t('footer.overview')}
             </p>
             <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-slate-900 border border-slate-800 text-[11px] text-emerald-400 font-mono">
               <Cpu className="w-3.5 h-3.5" />
@@ -33,10 +33,10 @@ export const Footer: React.FC = () => {
           <div className="space-y-2">
             <h4 className="text-white font-semibold text-sm flex items-center gap-1.5">
               <Shield className="w-4 h-4 text-emerald-400" />
-              Legal & Statutory
+              {t('footer.legalTitle')}
             </h4>
             <p className="text-xs text-slate-400 leading-relaxed">
-              Compliant with Sri Lanka Personal Data Protection Act (PDPA), No. 9 of 2022. Guarantees data minimization, right to erasure (Section 16), and statutory auditability (Sections 12 & 21).
+              {t('footer.legalDesc')}
             </p>
             <div className="pt-1 flex flex-col space-y-1.5 font-medium">
               <Link
@@ -44,14 +44,14 @@ export const Footer: React.FC = () => {
                 className="text-emerald-400 hover:text-emerald-300 flex items-center gap-1.5 transition-colors"
               >
                 <FileText className="w-3.5 h-3.5" />
-                <span>Privacy Policy & PDPA Notice</span>
+                <span>{t('footer.privacyLink')}</span>
               </Link>
               <Link
                 to="/code-of-conduct"
                 className="text-slate-300 hover:text-white flex items-center gap-1.5 transition-colors"
               >
                 <Shield className="w-3.5 h-3.5" />
-                <span>Civic Code of Conduct</span>
+                <span>{t('footer.conductLink')}</span>
               </Link>
             </div>
           </div>
@@ -60,10 +60,13 @@ export const Footer: React.FC = () => {
           <div className="space-y-2">
             <h4 className="text-white font-semibold text-sm flex items-center gap-1.5">
               <AlertTriangle className="w-4 h-4 text-amber-400" />
-              Security & Integrity
+              {t('footer.securityTitle')}
             </h4>
             <p className="text-xs text-slate-400 leading-relaxed">
-              Built with Sri Lanka PDPA No. 9 of 2022 data minimization, 12-month maximum retention, and 72-hour Sri Lanka CERT (cert@cert.gov.lk) breach disclosure protocols.
+              {t('footer.securityDesc')}
+            </p>
+            <p className="text-[10px] text-slate-500 font-mono">
+              CERT | CC: cert@cert.gov.lk
             </p>
             <div className="pt-1 flex flex-col space-y-1.5 font-medium">
               <Link
@@ -71,21 +74,21 @@ export const Footer: React.FC = () => {
                 className="text-amber-400 hover:text-amber-300 flex items-center gap-1.5 transition-colors"
               >
                 <AlertTriangle className="w-3.5 h-3.5" />
-                <span>Report Vulnerability / Incident</span>
+                <span>{t('footer.reportIncidentLink')}</span>
               </Link>
               <Link
                 to="/academy"
                 className="text-lanka-gold hover:text-amber-300 flex items-center gap-1.5 transition-colors"
               >
                 <ExternalLink className="w-3.5 h-3.5" />
-                <span>Democracy Academy (LMS)</span>
+                <span>{t('footer.academyLink')}</span>
               </Link>
               <Link
                 to="/collector"
                 className="text-amber-400 hover:text-amber-300 flex items-center gap-1.5 transition-colors font-medium"
               >
                 <Users className="w-3.5 h-3.5" />
-                <span>Youth Champions Field Mode</span>
+                <span>{t('footer.fieldModeLink')}</span>
               </Link>
               <div className="text-[11px] text-slate-400 pt-0.5">
                 Official Course: <strong className="text-slate-300">"Digital Democracy and Rights"</strong> (Open Access • 3 Hours • Sinhala / தமிழ் / English • Automated E-Certificate)
@@ -97,10 +100,10 @@ export const Footer: React.FC = () => {
           <div className="space-y-2">
             <h4 className="text-white font-semibold text-sm flex items-center gap-1.5">
               <Users className="w-4 h-4 text-sky-400" />
-              About & Contact
+              {t('footer.aboutTitle')}
             </h4>
             <p className="text-xs text-slate-400 leading-relaxed">
-              Convened by Community Solutions Lanka (CSLK) in collaboration with civic and digital partners.
+              {t('footer.aboutDesc')}
             </p>
             <div className="pt-1 flex flex-col space-y-1.5 font-medium">
               <Link
@@ -108,7 +111,7 @@ export const Footer: React.FC = () => {
                 className="text-sky-400 hover:text-sky-300 flex items-center gap-1.5 transition-colors"
               >
                 <HelpCircle className="w-3.5 h-3.5" />
-                <span>About CSLK & Contact Us</span>
+                <span>{t('footer.aboutLink')}</span>
               </Link>
               <a
                 href="https://www.cslk.org"
@@ -117,12 +120,12 @@ export const Footer: React.FC = () => {
                 className="text-slate-300 hover:text-white flex items-center gap-1.5 transition-colors"
               >
                 <ExternalLink className="w-3.5 h-3.5" />
-                <span>Official Site: cslk.org</span>
+                <span>{t('footer.officialSiteLink')}</span>
               </a>
             </div>
             <p className="text-[11px] text-emerald-400 flex items-center gap-1 pt-1">
               <Lock className="w-3 h-3" />
-              Non-retaliation citizen protections active
+              {t('footer.nonRetaliation')}
             </p>
           </div>
         </div>
@@ -192,27 +195,27 @@ export const Footer: React.FC = () => {
         {/* Essential Legal & Security Quick Links Bar */}
         <div className="py-4 border-t border-slate-800/80 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-medium text-slate-400">
           <Link to="/privacy" className="hover:text-lanka-gold transition-colors">
-            Privacy Policy (PDPA)
+            {t('footer.quickPrivacy')}
           </Link>
           <span className="text-slate-700 hidden sm:inline">•</span>
           <Link to="/code-of-conduct" className="hover:text-lanka-gold transition-colors">
-            Civic Code of Conduct
+            {t('footer.quickConduct')}
           </Link>
           <span className="text-slate-700 hidden sm:inline">•</span>
           <Link to="/security" className="hover:text-lanka-gold transition-colors">
-            Security & Incident Protocol
+            {t('footer.quickSecurity')}
           </Link>
           <span className="text-slate-700 hidden sm:inline">•</span>
           <Link to="/about" className="hover:text-lanka-gold transition-colors">
-            About CSLK & Contact
+            {t('footer.quickAbout')}
           </Link>
           <span className="text-slate-700 hidden sm:inline">•</span>
           <Link to="/academy" className="hover:text-lanka-gold transition-colors">
-            Democracy Academy
+            {t('footer.quickAcademy')}
           </Link>
           <span className="text-slate-700 hidden sm:inline">•</span>
-          <Link to="/admin/login" className="hover:text-amber-400 transition-colors text-slate-500">
-            Moderator Portal
+          <Link to="/admin/login" className="hover:text-lanka-gold transition-colors">
+            {t('footer.quickModerator')}
           </Link>
         </div>
 
@@ -222,7 +225,7 @@ export const Footer: React.FC = () => {
             © 2026–2027 Community Solutions Lanka (CSLK) • E-Lanka Digital Democracy Platform.
           </div>
           <div className="flex items-center gap-1 text-slate-500">
-            <span>Our Community – Our Solutions • Sri Lanka</span>
+            <span>{t('footer.motto')}</span>
             <Heart className="w-3 h-3 text-emerald-500 fill-emerald-500 inline" />
           </div>
         </div>

@@ -207,7 +207,7 @@ export const DynamicSurveyRunner: React.FC = () => {
               Return to Policy Analytics
             </Link>
             <Link
-              to="/dashboard"
+              to="/profile"
               className="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs uppercase tracking-wider transition-all"
             >
               View Citizen Dashboard

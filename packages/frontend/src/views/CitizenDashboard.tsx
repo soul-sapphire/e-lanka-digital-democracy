@@ -20,6 +20,7 @@ import {
   ScanFace
 } from 'lucide-react';
 import { api, getStoredUser } from '../services/api';
+import { CitizenSignInModal } from '../components/CitizenSignInModal';
 import {
   getBiometricsForNic,
   registerBiometrics,
@@ -32,6 +33,7 @@ import {
 export const CitizenDashboard: React.FC = () => {
   const { t } = useTranslation();
   const [user, setUser] = useState<any>(getStoredUser());
+  const [showLoginModal, setShowLoginModal] = useState(false);
   const [engagement, setEngagement] = useState<any>(null);
   const [loading, setLoading] = useState(true);
 
@@ -42,7 +44,22 @@ export const CitizenDashboard: React.FC = () => {
   const [erasureResult, setErasureResult] = useState<any>(null);
 
   useEffect(() => {
-    loadEngagement();
+    const syncAuth = () => {
+      const fresh = getStoredUser();
+      setUser(fresh);
+      setErasureNic(fresh?.nicNumber || fresh?.email || '');
+    };
+    window.addEventListener('elanka-auth-changed', syncAuth);
+    window.addEventListener('storage', syncAuth);
+    if (user) {
+      loadEngagement();
+    } else {
+      setLoading(false);
+    }
+    return () => {
+      window.removeEventListener('elanka-auth-changed', syncAuth);
+      window.removeEventListener('storage', syncAuth);
+    };
   }, []);
 
   const loadEngagement = async () => {
@@ -161,7 +178,53 @@ export const CitizenDashboard: React.FC = () => {
 
   const verifiedEmail = user?.verifiedEmail || (user?.verificationChannel === 'EMAIL' ? user?.email : null);
   const verifiedMobile = user?.verifiedMobile || (user?.verificationChannel === 'MOBILE' ? user?.mobile : null);
-  const isAccountVerified = user?.isVerifiedCitizen || user?.otpVerified || !!verifiedEmail || !!verifiedMobile;
+  const isAccountVerified = Boolean(user && (user.isVerifiedCitizen || user.otpVerified || verifiedEmail || verifiedMobile));
+
+  // Security Fix: Never expose citizen dashboard or profile information when unauthenticated
+  if (!user) {
+    return (
+      <div className="max-w-xl mx-auto py-12 px-4 pb-20">
+        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-10 text-center text-white space-y-5 shadow-2xl">
+          <div className="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-center mx-auto text-lanka-gold">
+            <Lock className="w-7 h-7" />
+          </div>
+          <div className="space-y-2">
+            <h1 className="text-xl sm:text-2xl font-extrabold text-white">
+              Citizen Sign In Required
+            </h1>
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Your personal Citizen Dashboard is protected and only visible after signing in. Note that <strong className="text-white">no account is required</strong> to participate in the anonymous Step 1 public consultation.
+            </p>
+          </div>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+            <button
+              type="button"
+              onClick={() => setShowLoginModal(true)}
+              className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-lanka-gold hover:bg-amber-400 text-slate-950 font-bold text-xs uppercase tracking-wider transition-all"
+            >
+              Sign In / Create 18+ Profile
+            </button>
+            <Link
+              to="/"
+              className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs transition-all"
+            >
+              Return to Policy Hub
+            </Link>
+          </div>
+        </div>
+
+        <CitizenSignInModal
+          isOpen={showLoginModal}
+          onClose={() => setShowLoginModal(false)}
+          onSuccess={(loggedInUser) => {
+            setUser(loggedInUser);
+            setShowLoginModal(false);
+            loadEngagement();
+          }}
+        />
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-8 pb-16 max-w-5xl mx-auto">

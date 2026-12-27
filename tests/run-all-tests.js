@@ -855,7 +855,7 @@ async function runTestSuite() {
     assert.ok(cardContent.includes('Digital Democracy and Rights'), 'LMSCard must default to Digital Democracy and Rights');
     assert.ok(cardContent.includes('3 Hours'), 'LMSCard must state 3 Hours');
     assert.ok(cardContent.includes('Youth Champions'), 'LMSCard must mention Youth Champions');
-    assert.ok(cardContent.includes('https://www.cslk.org/courses/digital-democracy-and-rights'), 'LMSCard must link to direct course page');
+    assert.ok(cardContent.includes('https://www.cslk.org'), 'LMSCard must link to official CSLK website');
   });
 
   it('11.3 Issue 2.3: Verifies no internal specification codes (EL-SPEC-2026-V3, Workstream 4, Section 3.4) exposed in frontend UI', () => {

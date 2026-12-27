@@ -537,7 +537,7 @@ export const FieldCollectorView: React.FC = () => {
                 >
                   {petitionsList.map(p => (
                     <option key={p.id} value={p.id}>
-                      [{p.category}] {p.title}
+                      [{p.category}] {typeof p.title === 'string' ? p.title : (p.title?.en || p.code)}
                     </option>
                   ))}
                 </select>
@@ -680,7 +680,7 @@ export const FieldCollectorView: React.FC = () => {
               >
                 {policiesList.map(p => (
                   <option key={p.id} value={p.id}>
-                    [{p.code}] {p.title}
+                    [{p.code}] {typeof p.title === 'string' ? p.title : (p.title?.en || p.code)}
                   </option>
                 ))}
               </select>

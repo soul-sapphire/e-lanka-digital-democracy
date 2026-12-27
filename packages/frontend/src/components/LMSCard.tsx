@@ -12,7 +12,7 @@ interface LMSCardProps {
 export const LMSCard: React.FC<LMSCardProps> = ({
   courseId = 'LMS-CSLK-DDR',
   courseTitle,
-  url = 'https://www.cslk.org/courses/digital-democracy-and-rights'
+  url = 'https://www.cslk.org'
 }) => {
   const { t, i18n } = useTranslation();
   const currentLang = (i18n.language as 'en' | 'si' | 'ta') || 'en';

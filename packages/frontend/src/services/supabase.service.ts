@@ -47,6 +47,24 @@ export function isSupabaseAvailable(): boolean {
 }
 
 /**
+ * Bound Supabase read queries to prevent slow initial page loads if cloud DB is cold/paused
+ */
+async function withTimeout<T>(promise: PromiseLike<T>, timeoutMs: number = 2500): Promise<T | null> {
+  return new Promise<T | null>((resolve) => {
+    const timer = setTimeout(() => resolve(null), timeoutMs);
+    Promise.resolve(promise)
+      .then((res) => {
+        clearTimeout(timer);
+        resolve(res);
+      })
+      .catch(() => {
+        clearTimeout(timer);
+        resolve(null);
+      });
+  });
+}
+
+/**
  * Fetch active and approved policies live from Supabase
  */
 export async function fetchLivePoliciesFromSupabase(isAdmin: boolean = false): Promise<PolicyConsultation[] | null> {
@@ -66,7 +84,9 @@ export async function fetchLivePoliciesFromSupabase(isAdmin: boolean = false): P
         .in('stage', ['APPROVED_PANEL', 'ACTIVE_CONSULTATION', 'AI_ANALYSIS_SYNC', 'CONCLUDED_ARCHIVED']);
     }
 
-    const { data, error } = await query;
+    const result = await withTimeout(query, 2500);
+    if (!result) return null;
+    const { data, error } = result;
     if (error || !data) {
       console.warn('[Supabase Frontend] Policies fetch notice:', error?.message);
       return null;
@@ -121,10 +141,15 @@ export async function fetchLivePetitionsFromSupabase(): Promise<EPetition[] | nu
   if (!sb) return null;
 
   try {
-    const { data, error } = await sb
-      .from('petitions')
-      .select('*')
-      .order('created_at', { ascending: false });
+    const result = await withTimeout(
+      sb
+        .from('petitions')
+        .select('*')
+        .order('created_at', { ascending: false }),
+      2500
+    );
+    if (!result) return null;
+    const { data, error } = result;
 
     if (error || !data) {
       console.warn('[Supabase Frontend] Petitions fetch notice:', error?.message);

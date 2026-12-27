@@ -14,19 +14,24 @@ import {
 } from 'lucide-react';
 
 export const CodeOfConductView: React.FC = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   return (
     <div className="space-y-8 pb-16 max-w-4xl mx-auto text-slate-300 text-xs sm:text-sm">
       {/* Header Banner */}
       <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-10 text-white space-y-4 shadow-xl">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-lanka-maroon/80 border border-lanka-gold/40 text-xs font-semibold text-lanka-gold">
-          <Scale className="w-3.5 h-3.5" />
-          <span>Civic Standards: Constructive Democratic Deliberation</span>
+          <Scale className="w-3.5 h-3.5 shrink-0" />
+          <span>{t('pages.conductBadge')}</span>
         </div>
         <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-          Civic Code of Conduct & Hate Speech Prevention
+          {t('pages.conductTitle')}
         </h1>
+        {i18n.language !== 'en' && (
+          <div className="p-3 rounded-xl bg-amber-950/50 border border-amber-700/50 text-amber-200 text-xs leading-relaxed">
+            {t('pages.translationReviewNotice')}
+          </div>
+        )}
         <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-3xl">
           E-Lanka is a multi-ethnic, trilingual civic platform built to foster democratic participation across Sri Lanka. To protect public safety, democratic integrity, and human dignity, all participants must abide by this Code of Conduct.
         </p>

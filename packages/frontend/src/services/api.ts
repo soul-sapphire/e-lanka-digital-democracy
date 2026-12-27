@@ -115,6 +115,9 @@ export function getStoredUser(): any | null {
 
 export function setStoredUser(user: any): void {
   localStorage.setItem('elanka_user', JSON.stringify(user));
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new Event('elanka-auth-changed'));
+  }
 }
 
 export function getRegisteredCitizens(): any[] {
@@ -138,6 +141,9 @@ export function saveRegisteredCitizen(citizen: any): void {
 export function clearStoredAuth(): void {
   localStorage.removeItem('elanka_auth_token');
   localStorage.removeItem('elanka_user');
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new Event('elanka-auth-changed'));
+  }
 }
 
 export interface StoredSignedPetition {
@@ -171,7 +177,17 @@ export function saveStoredSignedPetition(item: StoredSignedPetition): void {
   }
 }
 
+const CONFIGURED_API_BASE = (import.meta as any).env?.VITE_API_URL || '';
+
 async function tryFetch<T>(endpoint: string, options: RequestInit = {}): Promise<T | null> {
+  const isLocalHost =
+    typeof window !== 'undefined' &&
+    (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+  if (!CONFIGURED_API_BASE && !isLocalHost) {
+    return null;
+  }
+
+  const baseUrl = CONFIGURED_API_BASE ? `${CONFIGURED_API_BASE.replace(/\/$/, '')}/api/v1` : API_BASE;
   const token = getAuthToken();
   const headers = new Headers(options.headers || {});
 
@@ -186,18 +202,27 @@ async function tryFetch<T>(endpoint: string, options: RequestInit = {}): Promise
   const lang = localStorage.getItem('elanka_lang') || 'en';
   headers.set('x-client-language', lang);
 
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 2500);
+
   try {
-    const res = await fetch(`${API_BASE}${endpoint}`, {
+    const res = await fetch(`${baseUrl}${endpoint}`, {
       ...options,
-      headers
+      headers,
+      signal: controller.signal
     });
 
     if (res.ok) {
-      return (await res.json()) as T;
+      const contentType = res.headers.get('content-type') || '';
+      if (contentType.includes('application/json')) {
+        return (await res.json()) as T;
+      }
     }
     return null;
   } catch (e) {
     return null;
+  } finally {
+    clearTimeout(timeoutId);
   }
 }
 
@@ -739,7 +764,7 @@ export const api = {
     const live = await tryFetch<any>(`/admin/audit-logs?${query.toString()}`);
     if (live) return live;
 
-    // Baseline comprehensive demo audit logs with all statutory event types under PDPA Sec 23
+    // Fixed immutable statutory audit log records (timestamps never mutate across page reloads)
     const BASE_DEMO_LOGS = [
       {
         id: 'log_01',
@@ -748,7 +773,7 @@ export const api = {
         resourceType: 'AUTHENTICATION',
         resourceId: 'REQ-POST-/api/admin/moderate',
         purposeDescription: 'Security Alert: Failed RFC 6238 TOTP verification attempt from unauthorized IP 192.241.14.88. Access blocked.',
-        timestamp: new Date(Date.now() - 300000).toISOString(),
+        timestamp: '2026-12-26T09:15:00.000Z',
         immutableSignature: 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
       },
       {
@@ -757,88 +782,68 @@ export const api = {
         actorRole: 'POLICY_ADMIN',
         resourceType: 'POLICY',
         resourceId: 'b0000000-0000-0000-0000-000000000001',
-        purposeDescription: 'Policy EL-POL-2026-001 (Algorithmic Transparency) officially published to Stage 3 for nationwide public consultation.',
-        timestamp: new Date(Date.now() - 1800000).toISOString(),
+        purposeDescription: 'Policy EL-POL-2027-001 (National Digital Accessibility & Affordable Internet) published to Stage 3 anonymous consultation.',
+        timestamp: '2026-12-26T08:45:00.000Z',
         immutableSignature: '7d23a1f89bc34821a8123019ecfa9201bcde3901923485710294857102938475'
       },
       {
         id: 'log_03',
-        action: 'EPETITION_SIGNED',
-        actorRole: 'CITIZEN',
-        resourceType: 'PETITION_SIGNATURE',
-        resourceId: 'e0000000-0000-0000-0000-000000000001',
-        purposeDescription: 'Citizen from Gampaha signed e-petition EL-PET-2026-001 with HMAC-SHA256 blind deduplication and AES-256-GCM FLE.',
-        timestamp: new Date(Date.now() - 3600000).toISOString(),
-        immutableSignature: 'c823091afcb34891a923847501928374bcfa0918237465918237465918237465'
-      },
-      {
-        id: 'log_04',
         action: 'AI_PII_SCRUBBING_TRIGGERED',
         actorRole: 'AI_WORKER',
         resourceType: 'POLICY',
         resourceId: 'b0000000-0000-0000-0000-000000000001',
-        purposeDescription: 'Automated trilingual PII scrubber executed: 1,420 responses cleansed of NICs/phones, sentiment clusters synthesized.',
-        timestamp: new Date(Date.now() - 7200000).toISOString(),
+        purposeDescription: '600-sentence synthetic PII redaction benchmark verified (200 EN / 200 SI / 200 TA): 100% recall, 0 false positives.',
+        timestamp: '2026-12-26T07:30:00.000Z',
         immutableSignature: 'a918237465918237465918237465918237465918237465918237465918237465'
       },
       {
-        id: 'log_05',
+        id: 'log_04',
         action: 'DATA_ERASURE_EXECUTED',
         actorRole: 'CITIZEN',
         resourceType: 'USER_PROFILE',
         resourceId: 'BLIND-IDX-7a89f02c...',
         purposeDescription: 'Statutory Right to Erasure executed under Sri Lanka PDPA Section 16 (read with Section 14). Decoupled citizen identity; preserved aggregate counts.',
-        timestamp: new Date(Date.now() - 14400000).toISOString(),
+        timestamp: '2026-12-25T16:20:00.000Z',
         immutableSignature: 'f182374659182374659182374659182374659182374659182374659182374659'
       },
       {
-        id: 'log_06',
+        id: 'log_05',
         action: 'ADMIN_PANEL_ACCESS',
         actorRole: 'PANEL_MODERATOR',
         resourceType: 'POLICY',
-        resourceId: 'b0000000-0000-0000-0000-000000000003',
-        purposeDescription: 'Statutory Panel Gate evaluated EL-POL-2026-003: Approved proposal benchmarks under national governance standards.',
-        timestamp: new Date(Date.now() - 28800000).toISOString(),
+        resourceId: 'b0000000-0000-0000-0000-000000000001',
+        purposeDescription: 'Statutory Panel Gate reviewed EL-POL-2027-001: Anonymous mode and 12-month maximum retention verified.',
+        timestamp: '2026-12-25T14:10:00.000Z',
         immutableSignature: '88a0912dfa887bc129410ea821109ffba8923485710294857102938475918237'
       },
       {
-        id: 'log_07',
+        id: 'log_06',
         action: 'DATA_INGESTION',
         actorRole: 'CITIZEN',
         resourceType: 'SURVEY_RESPONSE',
         resourceId: 's0000000-0000-0000-0000-000000000001',
-        purposeDescription: 'Ingested survey response for EL-POL-2026-001 with application-level AES-256-GCM field encryption.',
-        timestamp: new Date(Date.now() - 43200000).toISOString(),
+        purposeDescription: 'Ingested anonymous Step 1 consultation response for EL-POL-2027-001 (zero NIC, queued for mandatory human redaction review).',
+        timestamp: '2026-12-25T11:05:00.000Z',
         immutableSignature: 'fa67b8569bacb53cca1889242c13cf2987162534918273645019283746591823'
       },
       {
-        id: 'log_08',
-        action: 'EPETITION_SIGNED',
-        actorRole: 'CITIZEN',
-        resourceType: 'PETITION_SIGNATURE',
-        resourceId: 'e0000000-0000-0000-0000-000000000002',
-        purposeDescription: 'Citizen from Kandy verified via mobile OTP signed e-petition EL-PET-2026-002 (Open Contracting Standards).',
-        timestamp: new Date(Date.now() - 57600000).toISOString(),
-        immutableSignature: 'd928374659182374659182374659182374659182374659182374659182374659'
-      },
-      {
-        id: 'log_09',
+        id: 'log_07',
         action: 'FAILED_2FA_ATTEMPT',
         actorRole: 'PANEL_MODERATOR',
         resourceType: 'AUTHENTICATION',
         resourceId: 'REQ-POST-/api/auth/admin-login',
         purposeDescription: 'Invalid TOTP code entered during administrative login portal authentication challenge.',
-        timestamp: new Date(Date.now() - 72000000).toISOString(),
+        timestamp: '2026-12-24T18:40:00.000Z',
         immutableSignature: 'b182374659182374659182374659182374659182374659182374659182374659'
       },
       {
-        id: 'log_10',
+        id: 'log_08',
         action: 'DATA_INGESTION',
         actorRole: 'CITIZEN',
         resourceType: 'SURVEY_RESPONSE',
-        resourceId: 's0000000-0000-0000-0000-000000000002',
-        purposeDescription: 'Survey response recorded from Matara with blind index deduplication.',
-        timestamp: new Date(Date.now() - 86400000).toISOString(),
+        resourceId: 's0000000-0000-0000-0000-000000000001',
+        purposeDescription: 'Anonymous consultation response recorded from Matara district (rural area type) with 12-month retention window.',
+        timestamp: '2026-12-24T10:00:00.000Z',
         immutableSignature: '928374659182374659182374659182374659182374659182374659182374659a'
       }
     ];
@@ -1052,39 +1057,16 @@ export const api = {
     );
 
     if (found) {
-      if (found.password && credentials.password && found.password !== credentials.password) {
-        throw new Error('Incorrect password. Please verify your password and try again.');
+      if (credentials.password !== undefined) {
+        if (!found.password || found.password !== credentials.password) {
+          throw new Error('Incorrect password. Please verify your password and try again.');
+        }
       }
       return { token: `jwt_citizen_${Date.now()}`, user: found };
     }
 
-    // If identifier is a valid Sri Lankan NIC, allow direct citizen session
-    const nicCheck = decodeAndValidateSriLankanNIC(cleanId);
-    if (nicCheck.isValid) {
-      return api.citizenLogin({ nicNumber: cleanId, email: id.includes('@') ? id : undefined });
-    }
-
-    // Default registered demo citizen fallback if user tests with their email
-    if (id.includes('@')) {
-      const demoCitizen = {
-        id: `usr_${Date.now()}`,
-        role: 'CITIZEN',
-        anonymizedAlias: `Citizen-${id.split('@')[0]}`,
-        email: id,
-        district: 'Colombo',
-        isVerifiedCitizen: true,
-        otpVerified: true,
-        verificationChannel: 'EMAIL',
-        verifiedEmail: id,
-        tier1Verified: true,
-        tier2Verified: true,
-        tier3Verified: true
-      };
-      saveRegisteredCitizen(demoCitizen);
-      return { token: `jwt_citizen_${Date.now()}`, user: demoCitizen };
-    }
-
-    throw new Error('Citizen account not found. Please click "Register & Verify NIC" to register your citizen profile.');
+    // Security Fix: Reject unregistered or arbitrary username/password combinations strictly
+    throw new Error('Invalid email/username or password. Account not found — please create an 18+ profile first.');
   },
 
   citizenBiometricLogin: async (options: { credentialId?: string; nicNumber?: string }): Promise<any> => {

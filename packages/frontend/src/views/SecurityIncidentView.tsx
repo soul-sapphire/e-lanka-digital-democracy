@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 
 export const SecurityIncidentView: React.FC = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   const [reporterName, setReporterName] = useState('');
   const [reporterContact, setReporterContact] = useState('');
@@ -48,12 +48,17 @@ export const SecurityIncidentView: React.FC = () => {
       {/* Header Banner */}
       <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-10 text-white space-y-4 shadow-xl">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-950/80 border border-red-800 text-xs font-semibold text-red-300">
-          <ShieldAlert className="w-3.5 h-3.5" />
-          <span>Statutory Incident Response & Coordinated Disclosure</span>
+          <ShieldAlert className="w-3.5 h-3.5 shrink-0" />
+          <span>{t('pages.securityBadge')}</span>
         </div>
         <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-          Report a Security Issue & Incident Response
+          {t('pages.securityTitle')}
         </h1>
+        {i18n.language !== 'en' && (
+          <div className="p-3 rounded-xl bg-amber-950/50 border border-amber-700/50 text-amber-200 text-xs leading-relaxed">
+            {t('pages.translationReviewNotice')}
+          </div>
+        )}
         <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-3xl">
           We welcome responsible security research from ethical hackers, digital privacy advocates, and citizens. If you discover a potential vulnerability or data protection anomaly, please report it immediately so we can remediate it.
         </p>
@@ -100,7 +105,7 @@ export const SecurityIncidentView: React.FC = () => {
         <div className="space-y-1">
           <h2 className="text-lg font-bold text-white flex items-center gap-2">
             <Terminal className="w-5 h-5 text-lanka-gold" />
-            <span>Submit a Vulnerability or Incident Disclosure</span>
+            <span>{t('pages.securityFormTitle')}</span>
           </h2>
           <p className="text-xs text-slate-400">
             Reports may be submitted anonymously or with contact credentials for credit and coordinated disclosure updates.

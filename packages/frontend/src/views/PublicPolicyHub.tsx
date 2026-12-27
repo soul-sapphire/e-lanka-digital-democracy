@@ -63,11 +63,17 @@ export const PublicPolicyHub: React.FC = () => {
     const matchesStage = selectedStage === 'ALL' || p.stage === selectedStage;
 
     const title = p.title[currentLang] || p.title.en;
+    const headline = p.headline ? (p.headline[currentLang] || p.headline.en) : '';
     const summary = p.summary[currentLang] || p.summary.en;
+    const q = searchQuery.trim().toLowerCase();
     const matchesSearch =
-      title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      summary.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      p.code.toLowerCase().includes(searchQuery.toLowerCase());
+      !q ||
+      title.toLowerCase().includes(q) ||
+      headline.toLowerCase().includes(q) ||
+      summary.toLowerCase().includes(q) ||
+      p.code.toLowerCase().includes(q) ||
+      (p.targetMinistry || '').toLowerCase().includes(q) ||
+      (p.authorAgency || '').toLowerCase().includes(q);
 
     return matchesCategory && matchesStage && matchesSearch;
   });
@@ -82,33 +88,33 @@ export const PublicPolicyHub: React.FC = () => {
   );
 
   return (
-    <div className="space-y-10 pb-12">
+    <div className="space-y-8 sm:space-y-10 pb-12 overflow-x-hidden min-w-0">
       {/* Hero Civic Banner */}
-      <section className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 border border-slate-800 p-6 sm:p-12 text-white shadow-xl">
+      <section className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 border border-slate-800 p-4 sm:p-12 text-white shadow-xl">
         <div className="absolute top-0 right-0 w-96 h-96 bg-lanka-maroon/20 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute bottom-0 left-1/3 w-80 h-80 bg-lanka-gold/10 rounded-full blur-3xl pointer-events-none" />
 
-        <div className="relative z-10 max-w-3xl space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-800/80 border border-slate-700 text-xs text-lanka-gold font-medium">
-            <Radio className="w-3.5 h-3.5 text-emerald-400 animate-pulse" />
-            <span>Sri Lanka Sovereign Digital Democracy Platform</span>
+        <div className="relative z-10 max-w-3xl space-y-4 min-w-0">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-800/80 border border-slate-700 text-[11px] sm:text-xs text-lanka-gold font-medium max-w-full">
+            <Radio className="w-3.5 h-3.5 text-emerald-400 animate-pulse shrink-0" />
+            <span className="truncate">Sri Lanka Sovereign Digital Democracy Platform</span>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+          <h1 className="text-2xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight break-words">
             {t('hero.title')}
           </h1>
 
-          <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
+          <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl break-words">
             {t('hero.subtitle')}
           </p>
 
           {/* Above-the-fold Primary Action CTAs */}
-          <div className="pt-2 flex flex-wrap items-center gap-3">
+          <div className="pt-2 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3">
             <Link
               to="/petitions"
-              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-lanka-gold hover:bg-amber-400 text-slate-950 font-bold text-sm sm:text-base shadow-lg shadow-lanka-gold/20 hover:scale-[1.02] transition-all"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-lanka-gold hover:bg-amber-400 text-slate-950 font-bold text-sm sm:text-base shadow-lg shadow-lanka-gold/20 hover:scale-[1.02] transition-all text-center"
             >
-              <Vote className="w-5 h-5 text-slate-950" />
+              <Vote className="w-5 h-5 text-slate-950 shrink-0" />
               <span>{t('hero.signPetitionCta')}</span>
             </Link>
 
@@ -118,11 +124,11 @@ export const PublicPolicyHub: React.FC = () => {
                 e.preventDefault();
                 document.getElementById('consultations')?.scrollIntoView({ behavior: 'smooth' });
               }}
-              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm sm:text-base border border-slate-700 hover:border-slate-600 shadow-md transition-all"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm sm:text-base border border-slate-700 hover:border-slate-600 shadow-md transition-all text-center"
             >
-              <FileText className="w-5 h-5 text-lanka-gold" />
+              <FileText className="w-5 h-5 text-lanka-gold shrink-0" />
               <span>{t('hero.joinConsultationCta')}</span>
-              <ArrowRight className="w-4 h-4 text-slate-400" />
+              <ArrowRight className="w-4 h-4 text-slate-400 shrink-0" />
             </a>
           </div>
 
@@ -208,10 +214,10 @@ export const PublicPolicyHub: React.FC = () => {
       </section>
 
       {/* Policy Consultations Grid */}
-      <section id="consultations" className="space-y-4">
-        <div className="flex items-center justify-between">
-          <h2 className="text-xl font-bold text-white tracking-tight flex items-center gap-2">
-            <FileText className="w-5 h-5 text-lanka-gold" />
+      <section id="consultations" className="space-y-4 min-w-0">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-lg sm:text-xl font-bold text-white tracking-tight flex flex-wrap items-center gap-2">
+            <FileText className="w-5 h-5 text-lanka-gold shrink-0" />
             <span>Policy Consultation Initiatives</span>
             <span className="text-xs font-normal text-slate-400">
               ({filteredPolicies.length} available • {activeConsultationsCount} active in Stage 3)
@@ -249,49 +255,49 @@ export const PublicPolicyHub: React.FC = () => {
               return (
                 <div
                   key={policy.id}
-                  className="bg-slate-900 border border-slate-800 hover:border-slate-700 rounded-xl p-6 flex flex-col justify-between transition-all hover:shadow-lg group"
+                  className="bg-slate-900 border border-slate-800 hover:border-slate-700 rounded-xl p-4 sm:p-6 flex flex-col justify-between transition-all hover:shadow-lg group min-w-0 overflow-hidden"
                 >
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between gap-2">
+                  <div className="space-y-3 min-w-0">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="text-xs font-mono font-semibold text-lanka-gold bg-lanka-gold/10 px-2 py-0.5 rounded border border-lanka-gold/20">
                         {policy.code}
                       </span>
                       <LifecycleBadge stage={policy.stage} size="sm" />
                     </div>
 
-                    <div className="space-y-1">
-                      <h3 className="text-lg font-bold text-white group-hover:text-lanka-gold transition-colors leading-snug">
+                    <div className="space-y-1 min-w-0">
+                      <h3 className="text-base sm:text-lg font-bold text-white group-hover:text-lanka-gold transition-colors leading-snug break-words">
                         <Link to={`/policies/${policy.id}`}>{headline || title}</Link>
                       </h3>
                       {headline && (
-                        <div className="text-xs font-medium text-slate-400 flex items-center gap-1.5 pt-0.5">
+                        <div className="text-xs font-medium text-slate-400 flex items-center gap-1.5 pt-0.5 min-w-0">
                           <span className="text-[9px] uppercase tracking-wider font-semibold px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700/60 shrink-0">
                             Statutory Title
                           </span>
-                          <span className="italic line-clamp-1">{title}</span>
+                          <span className="italic line-clamp-1 min-w-0">{title}</span>
                         </div>
                       )}
                     </div>
 
-                    <p className="text-xs text-slate-400 line-clamp-3 leading-relaxed">
+                    <p className="text-xs text-slate-400 line-clamp-3 leading-relaxed break-words">
                       {summary}
                     </p>
                   </div>
 
-                  <div className="pt-5 mt-4 border-t border-slate-800/80 flex items-center justify-between text-xs">
-                    <div className="space-y-0.5">
-                      <span className="text-[11px] text-slate-400 block font-medium">
+                  <div className="pt-5 mt-4 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-3 text-xs">
+                    <div className="space-y-0.5 min-w-0">
+                      <span className="text-[11px] text-slate-400 block font-medium break-words">
                         {policy.targetMinistry}
                       </span>
                       <span className="text-slate-300 font-semibold flex items-center gap-1">
-                        <Users className="w-3.5 h-3.5 text-emerald-400" />
+                        <Users className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                         {policy.submissionCount.toLocaleString()} {t('policyDetail.submissions')}
                       </span>
                     </div>
 
                     <Link
                       to={`/policies/${policy.id}`}
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-lanka-maroon text-slate-200 hover:text-white font-medium transition-colors text-xs"
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-lanka-maroon text-slate-200 hover:text-white font-medium transition-colors text-xs shrink-0"
                     >
                       <span>Explore</span>
                       <ArrowRight className="w-3.5 h-3.5" />

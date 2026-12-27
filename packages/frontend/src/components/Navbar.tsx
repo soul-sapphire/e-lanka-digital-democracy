@@ -40,9 +40,16 @@ export const Navbar: React.FC = () => {
     };
   }, []);
 
-  // Sync user state on storage change
+  // Sync user state on navigation, login/logout custom event, or storage change
   useEffect(() => {
-    setUser(getStoredUser());
+    const syncAuth = () => setUser(getStoredUser());
+    syncAuth();
+    window.addEventListener('elanka-auth-changed', syncAuth);
+    window.addEventListener('storage', syncAuth);
+    return () => {
+      window.removeEventListener('elanka-auth-changed', syncAuth);
+      window.removeEventListener('storage', syncAuth);
+    };
   }, [location.pathname]);
 
   const changeLanguage = (lang: string) => {
@@ -61,7 +68,7 @@ export const Navbar: React.FC = () => {
   const navLinks = [
     { to: '/', label: t('nav.home'), icon: Landmark },
     { to: '/petitions', label: t('nav.petitions'), icon: Vote },
-    { to: '/profile', label: t('nav.dashboard'), icon: UserCheck },
+    ...(user && !isAdmin ? [{ to: '/profile', label: t('nav.dashboard'), icon: UserCheck }] : []),
     { to: '/academy', label: t('nav.lms'), icon: BookOpen }
   ];
 
@@ -120,25 +127,25 @@ export const Navbar: React.FC = () => {
       </div>
 
       {/* Main navigation header */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 gap-2 lg:gap-4 flex-nowrap">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 overflow-x-clip">
+        <div className="flex items-center justify-between h-16 gap-2 lg:gap-4 flex-nowrap min-w-0">
           {/* Logo — CSLK Official Version A Badge + E-Lanka Title */}
-          <Link to="/" className="flex items-center gap-2.5 sm:gap-3 group shrink-0">
-            <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-lg bg-[#0d280c] border border-emerald-500/40 overflow-hidden flex items-center justify-center shadow-inner shrink-0">
+          <Link to="/" className="flex items-center gap-2 sm:gap-3 group min-w-0 shrink">
+            <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-lg bg-[#0d280c] border border-emerald-500/40 overflow-hidden flex items-center justify-center shadow-inner shrink-0">
               <img
                 src="/logos/cslk-logo-green.jpg"
                 alt="Community Solutions Lanka (CSLK)"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform"
               />
             </div>
-            <div className="shrink-0">
+            <div className="min-w-0">
               <div className="flex items-center gap-1.5">
-                <span className="font-bold text-base sm:text-lg tracking-tight text-white whitespace-nowrap">E-LANKA</span>
-                <span className="text-[9px] sm:text-[10px] uppercase tracking-widest font-semibold px-1.5 py-0.5 rounded bg-lanka-gold text-slate-950 whitespace-nowrap">
+                <span className="font-bold text-sm sm:text-lg tracking-tight text-white whitespace-nowrap">E-LANKA</span>
+                <span className="hidden xs:inline-block sm:inline-block text-[9px] sm:text-[10px] uppercase tracking-widest font-semibold px-1.5 py-0.5 rounded bg-lanka-gold text-slate-950 whitespace-nowrap">
                   DEMOCRACY
                 </span>
               </div>
-              <p className="text-[10px] sm:text-[11px] text-slate-400 font-sinhala leading-none mt-0.5 whitespace-nowrap">
+              <p className="text-[10px] sm:text-[11px] text-slate-400 font-sinhala leading-none mt-0.5 truncate max-w-[145px] sm:max-w-none">
                 කමෙන්ටුවකින් ඔබ්බට ගිය පුරවැසි බලය
               </p>
             </div>
@@ -249,19 +256,19 @@ export const Navbar: React.FC = () => {
           </div>
 
           {/* Mobile hamburger button & quick sign-in */}
-          <div className="flex md:hidden items-center gap-2">
+          <div className="flex md:hidden items-center gap-1.5 shrink-0">
             {!user && (
               <button
                 onClick={() => setShowSignInModal(true)}
-                className="flex items-center gap-1 px-3 py-1.5 text-xs font-semibold rounded-lg bg-lanka-gold hover:bg-amber-400 text-slate-950 transition-colors shadow-sm"
+                className="sm:hidden flex items-center gap-1 px-2.5 py-1.5 text-[11px] font-semibold rounded-lg bg-lanka-gold hover:bg-amber-400 text-slate-950 transition-colors shadow-sm whitespace-nowrap shrink-0"
               >
-                <LogIn className="w-3.5 h-3.5" />
-                <span>Sign In</span>
+                <LogIn className="w-3.5 h-3.5 shrink-0" />
+                <span>{t('nav.login') || 'Sign In'}</span>
               </button>
             )}
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="p-2 rounded-md text-slate-400 hover:text-white hover:bg-slate-800 focus:outline-none"
+              className="p-2 rounded-md text-slate-400 hover:text-white hover:bg-slate-800 focus:outline-none shrink-0"
               aria-label="Toggle menu"
             >
               {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
