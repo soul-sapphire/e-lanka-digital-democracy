@@ -448,6 +448,45 @@ CREATE POLICY "Allow token ledger read and insert"
   USING (TRUE)
   WITH CHECK (TRUE);
 
+-- ----------------------------------------------------------------------------
+-- 6D. Automated 12-Month Retention Purge Function (CSLK PDPA Maximum Retention Rule)
+--     Deletes raw open-text & anonymizes records older than 12 months after expiry.
+--     Enable pg_cron in Supabase Pro and schedule monthly:
+--       SELECT cron.schedule('cslk-12mo-purge', '0 3 1 * *', 'SELECT purge_expired_consultations();');
+-- ----------------------------------------------------------------------------
+CREATE OR REPLACE FUNCTION purge_expired_consultations()
+RETURNS INT AS $$
+DECLARE
+  affected_rows INT;
+BEGIN
+  UPDATE anonymous_consultation_submissions
+  SET
+    raw_open_text = NULL,
+    auto_scrubbed_text = NULL,
+    human_approved_text = NULL,
+    answers_json = '[]'::jsonb,
+    moderation_status = 'PURGED_12MO_RETENTION'
+  WHERE retention_expires_at < NOW()
+    AND moderation_status <> 'PURGED_12MO_RETENTION';
+
+  GET DIAGNOSTICS affected_rows = ROW_COUNT;
+
+  IF affected_rows > 0 THEN
+    INSERT INTO pdpa_audit_logs (
+      action, actor_role, resource_type, purpose_description, immutable_signature
+    ) VALUES (
+      'PDPA_RETENTION_PURGE_12MO',
+      'SYSTEM_CRON',
+      'ANONYMOUS_CONSULTATION',
+      'Automated 12-month retention purge cleared ' || affected_rows || ' expired submission record(s); aggregate counts preserved.',
+      'HMAC_PURGE_' || EXTRACT(EPOCH FROM NOW())::TEXT
+    );
+  END IF;
+
+  RETURN affected_rows;
+END;
+$$ LANGUAGE plpgsql SECURITY DEFINER;
+
 -- AI Aggregates: Public read
 DROP POLICY IF EXISTS "Public read zero-pii aggregates" ON ai_consultation_aggregates;
 CREATE POLICY "Public read zero-pii aggregates"

@@ -20,11 +20,6 @@ import {
   ShieldAlert
 } from 'lucide-react';
 import {
-  decodeAndValidateSriLankanNIC,
-  formatSriLankanDate,
-  SriLankanNICDetails
-} from '@e-lanka/shared';
-import {
   api,
   setAuthToken,
   setStoredUser,
@@ -78,8 +73,8 @@ export const CitizenSignInModal: React.FC<CitizenSignInModalProps> = ({
   const [biometricDeviceName, setBiometricDeviceName] = useState('Fingerprint / Face ID');
   const [biometricInfoMsg, setBiometricInfoMsg] = useState<string | null>(null);
 
-  // Register Form States
-  const [nicNumber, setNicNumber] = useState('');
+  // Register Form States (Step 1: Zero NIC — self-declared Age Range only per Technical Review Section 3)
+  const [ageRange, setAgeRange] = useState<'UNSELECTED' | 'AGE_15' | 'AGE_16_17' | 'AGE_18_PLUS'>('UNSELECTED');
   const [district, setDistrict] = useState('Colombo');
   const [email, setEmail] = useState('');
   const [registerPassword, setRegisterPassword] = useState('');
@@ -97,18 +92,6 @@ export const CitizenSignInModal: React.FC<CitizenSignInModalProps> = ({
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [liveNicDetails, setLiveNicDetails] = useState<SriLankanNICDetails | null>(null);
-  const [guardianAssentGiven, setGuardianAssentGiven] = useState(false);
-
-  useEffect(() => {
-    const clean = nicNumber.trim().toUpperCase().replace(/[\s-]/g, '');
-    if (clean.length >= 9) {
-      const decoded = decodeAndValidateSriLankanNIC(clean);
-      setLiveNicDetails(decoded);
-    } else {
-      setLiveNicDetails(null);
-    }
-  }, [nicNumber]);
 
   useEffect(() => {
     if (resendCooldown <= 0) return;
@@ -257,20 +240,18 @@ export const CitizenSignInModal: React.FC<CitizenSignInModalProps> = ({
     }
   };
 
-  // Handle New Citizen Registration & NIC Verification
+  // Handle New Citizen Registration (Step 1: Age-Range Safeguard — Zero NIC / Zero ID Document Collection)
   const handleRegisterSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
 
-    const cleanNIC = nicNumber.trim().toUpperCase().replace(/[\s-]/g, '');
-    if (!cleanNIC) {
-      setError('Please enter your Sri Lankan National Identity Card (NIC) number.');
+    if (ageRange === 'UNSELECTED') {
+      setError('Please select your age range to continue (no identity document required).');
       return;
     }
 
-    const nicValidation = decodeAndValidateSriLankanNIC(cleanNIC);
-    if (!nicValidation.isValid) {
-      setError(nicValidation.validationError || 'Invalid Sri Lankan NIC format.');
+    if (ageRange === 'AGE_15' || ageRange === 'AGE_16_17') {
+      setError('Individual citizen accounts are reserved for ages 18 and over. Youth aged 15–17 can access the Online Course and anonymous Facilitated Youth Groups without creating an account.');
       return;
     }
 
@@ -285,41 +266,24 @@ export const CitizenSignInModal: React.FC<CitizenSignInModalProps> = ({
       return;
     }
 
-    if (!otpVerified) {
-      setError('Please verify your email address using the 6-digit code before completing registration.');
-      return;
-    }
-
-    const isMinor = nicValidation.isValid && !nicValidation.isVoterEligible;
-    if (isMinor && !guardianAssentGiven) {
-      setError('Under PDPA Section 14, youth registration (under 18) requires affirmative parental or legal guardian assent.');
-      return;
-    }
-
     setIsSubmitting(true);
     try {
+      const randomTag = Math.floor(1000 + Math.random() * 9000);
       const citizenUser = {
         id: `usr_${Date.now()}`,
         role: 'CITIZEN',
         username: cleanEmail.split('@')[0],
         email: cleanEmail,
         password: registerPassword,
-        nicNumber: cleanNIC,
+        ageRange: '18_PLUS',
         district,
-        anonymizedAlias: `Citizen-${district}-${cleanNIC.slice(-4)}`,
+        anonymizedAlias: `Citizen-${district}-${randomTag}`,
         isVerifiedCitizen: true,
-        calculatedDOB: formatSriLankanDate(nicValidation.calculatedDOB),
-        gender: nicValidation.gender,
-        isVoterEligible: nicValidation.isVoterEligible,
-        isMinorAccount: isMinor,
-        guardianAssentGiven: isMinor ? true : undefined,
-        nicDetails: nicValidation,
-        otpVerified: true,
+        isVoterEligible: true,
+        isMinorAccount: false,
+        otpVerified: otpVerified,
         verificationChannel: 'EMAIL',
         verifiedEmail: cleanEmail,
-        tier1Verified: true,
-        tier2Verified: true,
-        tier3Verified: true,
         registeredAt: new Date().toISOString()
       };
 
@@ -327,7 +291,7 @@ export const CitizenSignInModal: React.FC<CitizenSignInModalProps> = ({
       if (enableBiometricsOnRegister) {
         try {
           const bioRes = await registerBiometrics({
-            nicNumber: cleanNIC,
+            nicNumber: citizenUser.id,
             email: cleanEmail,
             username: cleanEmail.split('@')[0],
             displayName: citizenUser.anonymizedAlias
@@ -345,7 +309,6 @@ export const CitizenSignInModal: React.FC<CitizenSignInModalProps> = ({
         token: `jwt_citizen_${Date.now()}`,
         user: citizenUser
       };
-      res.user.nicNumber = cleanNIC;
       res.user.isVerifiedCitizen = true;
 
       saveRegisteredCitizen(citizenUser);
@@ -647,253 +610,168 @@ export const CitizenSignInModal: React.FC<CitizenSignInModalProps> = ({
                   }}
                   className="text-amber-400 hover:text-amber-300 font-semibold hover:underline"
                 >
-                  Register & Verify NIC &rarr;
+                  Create Anonymous Profile (18+) &rarr;
                 </button>
               </div>
             </form>
           )}
 
-          {/* TAB 2: REGISTER NEW CITIZEN PROFILE */}
+          {/* TAB 2: REGISTER NEW CITIZEN PROFILE (Step 1: Zero NIC — Age Range Selector Only) */}
           {authMode === 'REGISTER' && (
             <form onSubmit={handleRegisterSubmit} className="space-y-3.5">
-              <div>
-                <label className="block font-medium text-slate-300 mb-1">
-                  National Identity Card (NIC) *
-                </label>
-                <input
-                  type="text"
-                  placeholder="e.g. 200410805091 or 921234567V"
-                  value={nicNumber}
-                  onChange={(e) => setNicNumber(e.target.value)}
-                  className="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-white placeholder-slate-500 focus:outline-none focus:border-lanka-gold font-mono"
-                  required
-                />
-
-                {/* Live Mathematical Verification Feedback */}
-                {liveNicDetails && (
-                  <div
-                    className={`mt-2 p-2 rounded-lg border text-[11px] transition-all ${
-                      liveNicDetails.isValid
-                        ? 'bg-emerald-950/30 border-emerald-500/40 text-emerald-300'
-                        : 'bg-red-950/30 border-red-500/40 text-red-300'
-                    }`}
-                  >
-                    {liveNicDetails.isValid ? (
-                      <div className="space-y-1">
-                        <div className="flex items-center justify-between font-semibold">
-                          <span className="flex items-center gap-1.5">
-                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-                            <span>Valid Sri Lankan NIC ({liveNicDetails.format})</span>
-                          </span>
-                          <span className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono">
-                            {liveNicDetails.isVoterEligible ? 'Voter Eligible' : 'Non-Voter'}
-                          </span>
-                        </div>
-                        <div className="text-[10px] text-slate-300 flex items-center gap-3">
-                          <span>DOB: <strong className="font-mono text-white">{formatSriLankanDate(liveNicDetails.calculatedDOB)}</strong></span>
-                          <span>Gender: <strong className="font-mono text-white">{liveNicDetails.gender}</strong></span>
-                        </div>
-                      </div>
-                    ) : (
-                      <div className="flex items-center gap-1.5">
-                        <AlertCircle className="w-3.5 h-3.5 text-red-400 shrink-0" />
-                        <span>{liveNicDetails.validationError || 'Invalid NIC'}</span>
-                      </div>
-                    )}
-                  </div>
-                )}
+              <div className="p-2.5 rounded-xl bg-emerald-950/40 border border-emerald-700/50 text-[11px] text-emerald-200 leading-relaxed">
+                <strong>No Account Needed for Step 1 Consultations:</strong> You can participate in the January 2027 public consultation completely anonymously without signing up. E-Lanka <strong>never</strong> requests an NIC or identity document to verify age.
               </div>
 
               <div>
-                <label className="block font-medium text-slate-300 mb-1">
-                  Electoral District *
+                <label className="block font-medium text-slate-300 mb-1.5">
+                  Select Your Age Range *
                 </label>
-                <select
-                  value={district}
-                  onChange={(e) => setDistrict(e.target.value)}
-                  className="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-lanka-gold"
-                >
-                  {SRI_LANKAN_DISTRICTS.map((dist) => (
-                    <option key={dist} value={dist}>
-                      {dist}
-                    </option>
+                <div className="grid grid-cols-3 gap-2">
+                  {[
+                    { id: 'AGE_15', label: 'Age 15' },
+                    { id: 'AGE_16_17', label: 'Ages 16–17' },
+                    { id: 'AGE_18_PLUS', label: 'Age 18+' }
+                  ].map((opt) => (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => {
+                        setAgeRange(opt.id as any);
+                        setError(null);
+                      }}
+                      className={`py-2 px-2.5 rounded-lg border text-xs font-bold transition-all ${
+                        ageRange === opt.id
+                          ? opt.id === 'AGE_18_PLUS'
+                            ? 'bg-emerald-600/25 border-emerald-400 text-emerald-200'
+                            : 'bg-amber-500/20 border-amber-400 text-amber-200'
+                          : 'bg-slate-800 border-slate-700 text-slate-300 hover:border-slate-500'
+                      }`}
+                    >
+                      {opt.label}
+                    </button>
                   ))}
-                </select>
-              </div>
-
-              <div>
-                <label className="block font-medium text-slate-300 mb-1">
-                  Email Address *
-                </label>
-                <input
-                  type="email"
-                  placeholder="ruu035@gmail.com"
-                  value={email}
-                  disabled={otpVerified}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-white placeholder-slate-500 focus:outline-none focus:border-lanka-gold"
-                  required
-                />
-                <span className="text-[10px] text-slate-400 mt-0.5 block">
-                  Direct verification via dedicated elanka.portal@gmail.com gateway.
-                </span>
-              </div>
-
-              <div>
-                <label className="block font-medium text-slate-300 mb-1">
-                  Create Password *
-                </label>
-                <div className="relative">
-                  <input
-                    type={showRegisterPassword ? 'text' : 'password'}
-                    placeholder="Minimum 6 characters"
-                    value={registerPassword}
-                    onChange={(e) => setRegisterPassword(e.target.value)}
-                    className="w-full min-h-[42px] bg-slate-800 border border-slate-700 rounded-lg px-3 py-2.5 sm:py-2 text-sm sm:text-xs text-white placeholder-slate-500 focus:outline-none focus:border-lanka-gold pr-10"
-                    required
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowRegisterPassword(!showRegisterPassword)}
-                    className="absolute right-1 top-1 w-9 h-9 flex items-center justify-center text-slate-400 hover:text-white"
-                    aria-label="Toggle password visibility"
-                  >
-                    {showRegisterPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                  </button>
                 </div>
               </div>
 
-              {/* Official Email OTP Verification */}
-              <div className="p-3 rounded-xl bg-slate-800/80 border border-slate-700 space-y-2">
-                <div className="flex items-center justify-between">
-                  <span className="font-semibold text-white flex items-center gap-1.5">
-                    <Mail className="w-3.5 h-3.5 text-lanka-gold" />
-                    <span>Email OTP Verification</span>
-                  </span>
-                  {otpVerified ? (
-                    <span className="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-medium flex items-center gap-1">
-                      <CheckCircle2 className="w-3 h-3" />
-                      <span>Verified</span>
-                    </span>
-                  ) : (
-                    <span className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-medium">
-                      Official Gateway
-                    </span>
-                  )}
-                </div>
-
-                {!otpDispatched && !otpVerified && (
-                  <button
-                    type="button"
-                    onClick={() => handleSendOtp(email)}
-                    disabled={isSendingOtp || !email.trim() || !email.includes('@')}
-                    className="w-full min-h-[44px] py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold rounded-lg flex items-center justify-center gap-1.5 disabled:opacity-50 text-xs"
-                  >
-                    {isSendingOtp ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Send 6-Digit Email Code'}
-                  </button>
-                )}
-
-                {otpDispatched && !otpVerified && (
-                  <div className="space-y-2">
-                    <p className="text-[11px] text-slate-300">
-                      Passcode sent to <strong className="text-white">{maskedDestination || email}</strong> from <strong className="text-amber-400">elanka.portal@gmail.com</strong>.
-                    </p>
-                    <div className="flex gap-2">
-                      <input
-                        type="text"
-                        maxLength={6}
-                        placeholder="6-digit code"
-                        value={otpCode}
-                        onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, ''))}
-                        className="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-center text-white tracking-widest font-mono text-sm"
-                      />
-                      <button
-                        type="button"
-                        onClick={() => handleVerifyOtp(email)}
-                        disabled={isVerifyingOtp || otpCode.length !== 6}
-                        className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-lg disabled:opacity-50"
-                      >
-                        {isVerifyingOtp ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Verify'}
-                      </button>
-                    </div>
-                    {resendCooldown > 0 ? (
-                      <span className="text-[10px] text-slate-400 font-mono block">
-                        Resend code in {resendCooldown}s
-                      </span>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => handleSendOtp(email)}
-                        className="text-[10px] text-amber-400 hover:underline"
-                      >
-                        Resend code
-                      </button>
-                    )}
-                  </div>
-                )}
-              </div>
-
-              {/* Biometric Passkey Registration Option */}
-              <label className="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-800/90 border border-slate-700/80 cursor-pointer text-slate-300">
-                <input
-                  type="checkbox"
-                  checked={enableBiometricsOnRegister}
-                  onChange={(e) => setEnableBiometricsOnRegister(e.target.checked)}
-                  className="mt-0.5 rounded border-slate-700 bg-slate-900 text-emerald-500 focus:ring-0"
-                />
-                <div className="flex-1">
-                  <span className="font-semibold text-white flex items-center gap-1.5 text-[11px]">
-                    <Fingerprint className="w-3.5 h-3.5 text-emerald-400" />
-                    <span>Enable {biometricDeviceName} on this device (Recommended)</span>
-                  </span>
-                  <span className="text-[10px] text-slate-400 block mt-0.5 leading-tight">
-                    Allows 1-click biometric sign-in next time without entering passwords.
-                  </span>
-                </div>
-              </label>
-
-              {/* Minor Safeguards & Parental/Guardian Digital Assent (PDPA Sec. 14 / Online Safety Act 2024) */}
-              {liveNicDetails?.isValid && !liveNicDetails.isVoterEligible && (
-                <div className="p-3 rounded-xl bg-amber-950/40 border border-amber-600/50 space-y-2 text-left">
+              {(ageRange === 'AGE_15' || ageRange === 'AGE_16_17') && (
+                <div className="p-3.5 rounded-xl bg-amber-950/40 border border-amber-600/50 space-y-2 text-left">
                   <div className="flex items-center gap-2 text-amber-300 font-bold text-xs">
                     <ShieldAlert className="w-4 h-4 shrink-0 text-amber-400" />
-                    <span>Youth Citizen Safeguards (PDPA Sec. 14 & Online Safety Act 2024)</span>
+                    <span>Youth Safeguarding Notice ({ageRange === 'AGE_15' ? 'Age 15' : 'Ages 16–17'})</span>
                   </div>
-                  <p className="text-[11px] text-amber-200/90 leading-relaxed">
-                    Based on your NIC details, you are eligible for <strong>Youth Civic Education & Student Consultations</strong> (ages 15–17). In accordance with Section 14 of Sri Lanka's Personal Data Protection Act No. 9 of 2022, minor accounts require affirmative digital parental or legal guardian assent.
+                  <p className="text-[11px] text-amber-100/90 leading-relaxed">
+                    To protect participants under 18, individual accounts, petition accounts, and public profiles are not available for ages 15–17. You can take our free <strong>Online Course</strong> ({ageRange === 'AGE_15' ? 'guardian consent mandatory' : 'guardian consent recommended'}) and join anonymous <strong>Facilitated Youth Groups</strong> with zero personal names recorded.
                   </p>
-                  <label className="flex items-start gap-2.5 pt-1 cursor-pointer">
-                    <input
-                      type="checkbox"
-                      required
-                      checked={guardianAssentGiven}
-                      onChange={(e) => setGuardianAssentGiven(e.target.checked)}
-                      className="mt-0.5 rounded border-amber-600 bg-slate-900 text-amber-500 focus:ring-0"
-                    />
-                    <span className="text-[11px] text-amber-100 leading-tight">
-                      <strong>Parental/Guardian Assent:</strong> I confirm that I have obtained consent from my parent or legal guardian to participate in non-partisan youth civic education. E-Lanka enforces strict Zero-PII anonymization and does not sell or profile youth data.
-                    </span>
-                  </label>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onClose();
+                      navigate('/academy');
+                    }}
+                    className="w-full py-2 px-3 rounded-lg bg-lanka-gold hover:bg-amber-400 text-slate-950 font-bold text-xs"
+                  >
+                    Go to Online Course (Democracy Academy) &rarr;
+                  </button>
                 </div>
               )}
 
-              <button
-                type="submit"
-                disabled={isSubmitting || !otpVerified || !liveNicDetails?.isValid || (liveNicDetails && !liveNicDetails.isVoterEligible && !guardianAssentGiven)}
-                className="w-full py-2.5 px-4 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl transition-all flex items-center justify-center gap-2 disabled:opacity-50 shadow-lg shadow-emerald-600/10 text-xs mt-2"
-              >
-                {isSubmitting ? (
-                  <>
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                    <span>Registering...</span>
-                  </>
-                ) : (
-                  <>
-                    <span>Complete Citizen Registration</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </>
-                )}
-              </button>
+              {ageRange === 'AGE_18_PLUS' && (
+                <>
+                  <div>
+                    <label className="block font-medium text-slate-300 mb-1">
+                      District *
+                    </label>
+                    <select
+                      value={district}
+                      onChange={(e) => setDistrict(e.target.value)}
+                      className="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-lanka-gold"
+                    >
+                      {SRI_LANKAN_DISTRICTS.map((dist) => (
+                        <option key={dist} value={dist}>
+                          {dist}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block font-medium text-slate-300 mb-1">
+                      Email Address *
+                    </label>
+                    <input
+                      type="email"
+                      placeholder="you@example.com"
+                      value={email}
+                      disabled={otpVerified}
+                      onChange={(e) => setEmail(e.target.value)}
+                      className="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-white placeholder-slate-500 focus:outline-none focus:border-lanka-gold"
+                      required
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block font-medium text-slate-300 mb-1">
+                      Create Password *
+                    </label>
+                    <div className="relative">
+                      <input
+                        type={showRegisterPassword ? 'text' : 'password'}
+                        placeholder="Minimum 6 characters"
+                        value={registerPassword}
+                        onChange={(e) => setRegisterPassword(e.target.value)}
+                        className="w-full min-h-[42px] bg-slate-800 border border-slate-700 rounded-lg px-3 py-2.5 sm:py-2 text-sm sm:text-xs text-white placeholder-slate-500 focus:outline-none focus:border-lanka-gold pr-10"
+                        required
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowRegisterPassword(!showRegisterPassword)}
+                        className="absolute right-1 top-1 w-9 h-9 flex items-center justify-center text-slate-400 hover:text-white"
+                        aria-label="Toggle password visibility"
+                      >
+                        {showRegisterPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Biometric Passkey Registration Option */}
+                  <label className="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-800/90 border border-slate-700/80 cursor-pointer text-slate-300">
+                    <input
+                      type="checkbox"
+                      checked={enableBiometricsOnRegister}
+                      onChange={(e) => setEnableBiometricsOnRegister(e.target.checked)}
+                      className="mt-0.5 rounded border-slate-700 bg-slate-900 text-emerald-500 focus:ring-0"
+                    />
+                    <div className="flex-1">
+                      <span className="font-semibold text-white flex items-center gap-1.5 text-[11px]">
+                        <Fingerprint className="w-3.5 h-3.5 text-emerald-400" />
+                        <span>Enable {biometricDeviceName} on this device (Optional)</span>
+                      </span>
+                      <span className="text-[10px] text-slate-400 block mt-0.5 leading-tight">
+                        Allows 1-click biometric sign-in next time on this device.
+                      </span>
+                    </div>
+                  </label>
+
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="w-full py-2.5 px-4 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl transition-all flex items-center justify-center gap-2 disabled:opacity-50 shadow-lg shadow-emerald-600/10 text-xs mt-2"
+                  >
+                    {isSubmitting ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                        <span>Creating Profile...</span>
+                      </>
+                    ) : (
+                      <>
+                        <span>Complete Registration (18+ • No NIC)</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </>
+                    )}
+                  </button>
+                </>
+              )}
 
               <div className="pt-2 text-center text-slate-400 text-[11px]">
                 <span>Already registered? </span>

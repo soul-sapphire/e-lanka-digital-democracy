@@ -52,25 +52,17 @@ export const PolicyDetailView: React.FC = () => {
   const [viewMode, setViewMode] = useState<'INFOGRAPHIC' | 'CHARTS'>('INFOGRAPHIC');
 
   const getAiExecutiveSummary = (policyCode: string) => {
-    if (policyCode === 'EL-POL-2026-002') {
+    if (policyCode === 'EL-POL-2027-001') {
       return {
-        en: 'Broad rural public support (82%) for solar irrigation subsidies and guaranteed minimum floor pricing for smallholder paddy farmers, with strong requests for direct mobile subsidy transfers to prevent intermediary commission deductions.',
-        si: 'සූර්ය බලශක්ති වාරිමාර්ග සහනාධාර සහ කුඩා වී ගොවීන් සඳහා සහතික කළ අවම මිල සඳහා පුළුල් ග්‍රාමීය සහයක් (82%), අතරමැදි කොමිස් කප්පාදු වැළැක්වීම සඳහා සෘජු ජංගම සහනාධාර බැර කිරීම් සඳහා දැඩි ඉල්ලීම්.',
-        ta: 'சூரிய பாசன மானியங்கள் மற்றும் சிறு நெல் விவசாயிகளுக்கான உத்தரவாதமான குறைந்தபட்ச விலை ஆதரவுக்கு பரந்த கிராமப்புற ஆதரவு (82%), இடைத்தரகர் கமிஷன்களைத் தடுக்க நேரடி மொபைல் மானியப் பரிமாற்றங்களுக்கான வலுவான கோரிக்கைகள்.'
+        en: 'Anonymous Step 1 public consultation collecting district-level evidence on mobile data affordability, rural & estate 3G/4G reliability, and practical youth connectivity solutions for submission to TRCSL, the Ministry of Digital Economy, and Parliament of Sri Lanka.',
+        si: 'Anonymous Step 1 public consultation collecting district-level evidence on mobile data affordability, rural & estate 3G/4G reliability, and practical youth connectivity solutions for submission to TRCSL, the Ministry of Digital Economy, and Parliament of Sri Lanka.',
+        ta: 'Anonymous Step 1 public consultation collecting district-level evidence on mobile data affordability, rural & estate 3G/4G reliability, and practical youth connectivity solutions for submission to TRCSL, the Ministry of Digital Economy, and Parliament of Sri Lanka.'
       };
     }
-    if (policyCode === 'EL-POL-2026-003') {
-      return {
-        en: 'Significant public consensus (76%) supporting digital telemedicine links between rural divisional hospitals and Colombo tertiary specialists, provided that emergency ambulances and generic medicines remain free at the point of delivery.',
-        si: 'ග්‍රාමීය ප්‍රාදේශීය රෝහල් සහ කොළඹ විශේෂඥ වෛද්‍යවරුන් අතර ඩිජිටල් ටෙලිමෙඩිසින් සම්බන්ධතා සඳහා සැලකිය යුතු මහජන එකඟතාවයක් (76%), හදිසි ගිලන්රථ සහ ඖෂධ නොමිලේ සැපයීම සහතික කළ යුතුය.',
-        ta: 'கிராமப்புற பிரதேச மருத்துவமனைகள் மற்றும் கொழும்பு நிபுணர்களிடையே டிஜிட்டல் டெலிமெடிசின் இணைப்புகளுக்கு கணிசமான பொது ஒருமித்த கருத்து (76%), இலவச அவசர ஆம்புலன்ஸ் மற்றும் பொதுவான மருந்துகள் விநியோகிக்கப்பட வேண்டும்.'
-      };
-    }
-    // Default: EL-POL-2026-001 (AI Ethics)
     return {
-      en: 'Clear citizen consensus (68%) favoring independent algorithmic oversight and pre-deployment testing for language model fairness in Sinhala and Tamil, with specific safeguards against discriminatory automated hiring or credit scoring under PDPA No. 9 of 2022.',
-      si: 'ස්වාධීන ඇල්ගොරිතම අධීක්ෂණය සහ සිංහල සහ දෙමළ භාෂා ආකෘති සාධාරණත්වය සඳහා පූර්ව පරීක්ෂාව සඳහා පැහැදිලි පුරවැසි එකඟතාවයක් (68%), PDPA අංක 9 යටතේ ස්වයංක්‍රීය බඳවා ගැනීම් හෝ ණය ශ්‍රේණිගත කිරීම්වලට එරෙහිව නිශ්චිත ආරක්ෂණ සහිතව.',
-      ta: 'சுயாதீன அல்காரித மேற்பார்வை மற்றும் சிங்களம் மற்றும் தமிழ் மொழி மாதிரி நேர்மைக்கான முன் சோதனைக்கு தெளிவான குடிமக்கள் ஒருமித்த கருத்து (68%), PDPA எண் 9 இன் கீழ் பாகுபாடான தானியங்கி பணியமர்த்தல் அல்லது கடன் மதிப்பீட்டிற்கு எதிரான குறிப்பிட்ட பாதுகாப்புகளுடன்.'
+      en: 'Aggregated anonymous consultation insights will appear here once citizen responses are reviewed by CSLK moderators under Sri Lanka PDPA No. 9 of 2022.',
+      si: 'Aggregated anonymous consultation insights will appear here once citizen responses are reviewed by CSLK moderators under Sri Lanka PDPA No. 9 of 2022.',
+      ta: 'Aggregated anonymous consultation insights will appear here once citizen responses are reviewed by CSLK moderators under Sri Lanka PDPA No. 9 of 2022.'
     };
   };
 

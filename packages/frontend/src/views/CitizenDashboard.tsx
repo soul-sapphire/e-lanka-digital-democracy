@@ -37,7 +37,7 @@ export const CitizenDashboard: React.FC = () => {
 
   // Right to Erasure dialog state
   const [showErasureModal, setShowErasureModal] = useState(false);
-  const [erasureNic, setErasureNic] = useState(user?.nicNumber || '199256789012');
+  const [erasureNic, setErasureNic] = useState(user?.nicNumber || user?.email || '');
   const [isErasing, setIsErasing] = useState(false);
   const [erasureResult, setErasureResult] = useState<any>(null);
 

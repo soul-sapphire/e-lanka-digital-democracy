@@ -1373,10 +1373,10 @@ async function runTestSuite() {
     assert.strictEqual(nicResult.calculatedDOB, '2004-04-17');
     assert.strictEqual(nicResult.isVoterEligible, true);
 
-    // 2. Verify CitizenSignInModal performs mathematical validation and enriches user
+    // 2. Verify CitizenSignInModal enforces Step 1 Age-Range Safeguards (Zero NIC for age verification)
     const signInCode = fs.readFileSync(path.join(__dirname, '../packages/frontend/src/components/CitizenSignInModal.tsx'), 'utf8');
-    assert.ok(signInCode.includes('decodeAndValidateSriLankanNIC'), 'CitizenSignInModal must call decodeAndValidateSriLankanNIC');
-    assert.ok(signInCode.includes('res.user.nicNumber = cleanNIC'), 'CitizenSignInModal must persist verified NIC to user session');
+    assert.ok(signInCode.includes('ageRange'), 'CitizenSignInModal must use self-declared ageRange selector');
+    assert.ok(signInCode.includes('AGE_18_PLUS'), 'CitizenSignInModal must restrict individual citizen accounts to 18+');
     assert.ok(signInCode.includes('res.user.isVerifiedCitizen = true'), 'CitizenSignInModal must set isVerifiedCitizen flag');
 
     // 3. Verify PetitionSignModal checks getStoredUser and bypasses Step 1 & Step 2 for verified citizens
