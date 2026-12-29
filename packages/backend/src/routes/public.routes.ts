@@ -44,16 +44,16 @@ publicRouter.get('/lms-context', (req: Request, res: Response): void => {
           si: 'ඩිජිටල් ප්‍රජාතන්ත්‍රවාදය සහ අයිතිවාසිකම්',
           ta: 'டிஜிட்டல் ஜனநாயகம் மற்றும் உரிமைகள்'
         },
-        duration: '100% Free • 3 Hours • Self-Paced • Sinhala / தமிழ் / English • Automated E-Certificate',
-        level: 'All Sri Lankan Citizens & Youth',
+        duration: 'Free • 3 Hours • Self-Paced • Sinhala / தமிழ் / English • Automated E-Certificate',
+        level: 'Sri Lankan Youth & Citizens (Ages 15–35)',
         badgeUrl: 'https://www.cslk.org/badges/digital-democracy-rights.png',
-        enrollUrl: 'https://www.cslk.org/courses/digital-democracy-and-rights',
+        enrollUrl: 'https://www.cslk.org',
         modules: [
-          'Module 1: Digital Democracy & Civic Literacy',
-          'Module 2: Digital Safety, Online Safety Act 2024 & PDPA 2022',
-          'Module 3: Practical Guide to E-Lanka'
+          'Module 1: Digital Democracy and Civic Literacy',
+          'Module 2: Digital Safety, Privacy, and Sri Lanka’s Legal Framework',
+          'Module 3: Practical Use of the E-Lanka Platform and Policy Advocacy'
         ],
-        youthChampionsHighlight: 'The top 10 graduates will be selected as official CSLK Youth Champions.'
+        youthChampionsHighlight: 'Top graduates nationwide can apply for CSLK’s manually vetted Top 10 Youth Champions cohort and Hybrid Leadership Training Program.'
       }
     ]
   });

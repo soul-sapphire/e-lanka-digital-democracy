@@ -35,29 +35,29 @@ export const LMSAcademyView: React.FC = () => {
     modules: [
       {
         number: '01',
-        title: 'Module 1: Digital Democracy, Civic Literacy & Policy-Making',
+        title: 'Module 1: Digital Democracy and Civic Literacy',
         topics: [
-          'Participatory governance and citizen rights in Sri Lanka',
-          'How public policy is formulated and debated in Sri Lanka',
-          'Inclusive youth engagement across all districts and communities'
+          'Evolution of democracy, Sri Lanka’s democratic heritage (Gamsabhawa, 1931 franchise), and civic space',
+          '5-stage policy-making cycle and international civic-tech models (vTaiwan, Decidim, Change.org)',
+          'Sri Lanka’s digital divide, telecom taxes, and inclusive mobile-first civic tech'
         ]
       },
       {
         number: '02',
-        title: 'Module 2: Digital Safety, Privacy & Sri Lankan Law',
+        title: 'Module 2: Digital Safety, Privacy, and Sri Lanka’s Legal Framework',
         topics: [
-          'Personal Data Protection Act (PDPA) No. 9 of 2022 citizen rights',
-          'Online Safety Act awareness and responsible digital expression',
-          'Two-factor authentication (2FA), phishing defense, and digital hygiene'
+          'Sri Lanka PDPA (No. 9 of 2022 / 2025 Amendment) and Online Safety Act (OSA 2024) awareness',
+          'Surveillance, PII, digital footprints, data minimization, and honest platform transparency',
+          'Cyber hygiene, OGBV helplines (1938/109/101), strong passphrases, offline TOTP 2FA, and phishing defense'
         ]
       },
       {
         number: '03',
-        title: 'Module 3: Practical Guide to E-Lanka',
+        title: 'Module 3: Practical Use of the E-Lanka Platform and Policy Advocacy',
         topics: [
-          'How to join anonymous public consultations safely without sharing personal IDs',
-          'How to read public consultation dashboards and policy reports',
-          'How to participate responsibly in evidence-based civic advocacy'
+          'Offline-first PWA technology, AES-256-GCM encryption, blind indexing, and privacy boundaries',
+          'Drafting safe, non-partisan e-petitions, live counters, zero-cost sharing, and closing the feedback loop',
+          'E-consultations, AI semantic clustering with mandatory Human-in-the-Loop review, and policy drafting'
         ]
       }
     ]
@@ -257,7 +257,7 @@ export const LMSAcademyView: React.FC = () => {
             <span>Special Opportunity: CSLK Youth Champions Selection (Top 10)</span>
           </div>
           <p className="text-xs text-slate-200 leading-relaxed">
-            <strong>Community Solutions Lanka (CSLK)</strong> will <strong>manually review and select the top 10 Youth Champions</strong> ensuring regional and gender balance across Sri Lanka. Selected Youth Champions complete a dedicated <strong>4-day training program</strong> and apply strict community privacy and security protocols. <em>(No automatic account promotion — all selections are vetted directly by CSLK.)</em>
+            <strong>Community Solutions Lanka (CSLK)</strong> will <strong>manually review and select a diverse cohort of 10 Youth Champions</strong> ensuring balanced regional, gender, rural/estate, minority, and disability representation across Sri Lanka. Selected Youth Champions complete a <strong>Hybrid Leadership Training Program</strong> (combining online workshops and an in-person training bootcamp) and uphold strict community privacy protocols. <em>(No automatic account promotion — all selections are vetted directly by CSLK.)</em>
           </p>
           <div className="pt-1">
             <Link

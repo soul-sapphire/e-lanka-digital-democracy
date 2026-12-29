@@ -55,33 +55,31 @@ function verifyWebhookAuthenticity(req: Request): boolean {
  */
 webhookRouter.get('/lifterlms/status', (req: Request, res: Response): void => {
   res.json({
-    status: 'ACTIVE',
-    service: 'LifterLMS Webhook Ingestion Engine',
+    status: 'DISABLED_PER_CSLK_POLICY',
+    service: 'LifterLMS Webhook Ingestion Engine (Disabled for Strict Platform Separation)',
     portal: 'Community Solutions Lanka (CSLK)',
     portalUrl: 'https://www.cslk.org',
     targetCourse: 'Digital Democracy and Rights (LMS-CSLK-DDR)',
     webhookEndpoint: '/api/v1/webhooks/lifterlms',
-    acceptedEvents: [
-      'lifterlms_course_completed',
-      'course.completed',
-      'user.graduated',
-      'student.certified'
-    ],
-    rolePromotion: 'FIELD_CHAMPION (Youth Champion)',
-    pdpaCompliance: 'Sri Lanka PDPA No. 9 of 2022 Statutory Standard',
-    instructions: {
-      step1: 'In WordPress Admin > LifterLMS > Settings > Webhooks, click "Add Webhook".',
-      step2: 'Set Topic to "Course Completed", and paste Delivery URL: https://e-lanka-digital-democracy.vercel.app/api/v1/webhooks/lifterlms',
-      step3: 'Set Secret Header "x-lifterlms-secret" with your configured secret key.'
-    }
+    rolePromotion: 'MANUAL_VETTING_ONLY (CSLK Top 10 Youth Champions)',
+    pdpaCompliance: 'Sri Lanka PDPA No. 9 of 2022 — Zero shared logins, cookies, or automated LMS role promotion'
   });
 });
 
 /**
  * POST /api/v1/webhooks/lifterlms
- * Handles inbound graduation events from WordPress LifterLMS
+ * Disabled by default per CSLK Strict Platform Separation & Manual Vetting Policy.
+ * Enable only via explicit ALLOW_LIFTERLMS_WEBHOOK=true environment flag if approved later.
  */
 webhookRouter.post('/lifterlms', async (req: Request, res: Response): Promise<void> => {
+  if (process.env.ALLOW_LIFTERLMS_WEBHOOK !== 'true') {
+    res.status(403).json({
+      error: 'LIFTERLMS_WEBHOOK_DISABLED',
+      message: 'Automated LifterLMS webhooks are disabled per CSLK Strict Platform Separation policy. Top 10 Youth Champions are vetted manually by CSLK.'
+    });
+    return;
+  }
+
   // 1. Verify webhook authenticity
   const isAuthentic = verifyWebhookAuthenticity(req);
   if (!isAuthentic && process.env.NODE_ENV === 'production') {

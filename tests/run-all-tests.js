@@ -834,20 +834,20 @@ async function runTestSuite() {
     const routesContent = fs.readFileSync(path.join(__dirname, '../packages/backend/src/routes/public.routes.ts'), 'utf8');
     assert.ok(routesContent.includes('Digital Democracy and Rights'), 'public.routes.ts must feature Digital Democracy and Rights');
     assert.ok(routesContent.includes('3 Hours'), 'public.routes.ts must specify 3 Hours duration');
-    assert.ok(routesContent.includes('Module 1: Digital Democracy & Civic Literacy'), 'public.routes.ts must list Module 1');
-    assert.ok(routesContent.includes('Module 2: Digital Safety, Online Safety Act 2024 & PDPA 2022'), 'public.routes.ts must list Module 2');
-    assert.ok(routesContent.includes('Module 3: Practical Guide to E-Lanka'), 'public.routes.ts must list Module 3');
+    assert.ok(routesContent.includes('Module 1: Digital Democracy and Civic Literacy'), 'public.routes.ts must list Module 1');
+    assert.ok(routesContent.includes('Module 2: Digital Safety, Privacy, and Sri Lanka’s Legal Framework'), 'public.routes.ts must list Module 2');
+    assert.ok(routesContent.includes('Module 3: Practical Use of the E-Lanka Platform and Policy Advocacy'), 'public.routes.ts must list Module 3');
     assert.ok(routesContent.includes('Youth Champions'), 'public.routes.ts must highlight Youth Champions');
-    assert.ok(routesContent.includes('https://www.cslk.org/courses/digital-democracy-and-rights'), 'public.routes.ts must link to official LifterLMS course');
+    assert.ok(routesContent.includes('https://www.cslk.org'), 'public.routes.ts must link to official CSLK website');
 
     // 2. Check LMSAcademyView.tsx
     const academyContent = fs.readFileSync(path.join(__dirname, '../packages/frontend/src/views/LMSAcademyView.tsx'), 'utf8');
     assert.ok(academyContent.includes('Digital Democracy and Rights'), 'LMSAcademyView must feature official course');
     assert.ok(academyContent.includes('3 Hours'), 'LMSAcademyView must state 3 Hours');
     assert.ok(academyContent.includes('Youth Champions'), 'LMSAcademyView must feature Youth Champions highlight box');
-    assert.ok(academyContent.includes('Module 1: Digital Democracy, Civic Literacy & Policy-Making'), 'LMSAcademyView must include CSLK Module 1');
-    assert.ok(academyContent.includes('Module 2: Digital Safety, Privacy & Sri Lankan Law'), 'LMSAcademyView must include CSLK Module 2');
-    assert.ok(academyContent.includes('Module 3: Practical Guide to E-Lanka'), 'LMSAcademyView must include CSLK Module 3');
+    assert.ok(academyContent.includes('Module 1: Digital Democracy and Civic Literacy'), 'LMSAcademyView must include CSLK Module 1');
+    assert.ok(academyContent.includes('Module 2: Digital Safety, Privacy, and Sri Lanka’s Legal Framework'), 'LMSAcademyView must include CSLK Module 2');
+    assert.ok(academyContent.includes('Module 3: Practical Use of the E-Lanka Platform and Policy Advocacy'), 'LMSAcademyView must include CSLK Module 3');
     assert.ok(academyContent.includes('https://www.cslk.org'), 'LMSAcademyView must link externally to CSLK website');
 
     // 3. Check LMSCard.tsx

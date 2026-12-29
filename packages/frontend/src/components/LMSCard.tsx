@@ -52,7 +52,7 @@ export const LMSCard: React.FC<LMSCardProps> = ({
           </h4>
 
           <p className="text-xs text-slate-300 leading-relaxed">
-            Master the fundamentals of civic participation: (1) Digital Democracy & Civic Literacy, (2) Digital Safety, Online Safety Act 2024 & PDPA 2022, and (3) Practical Guide to E-Lanka. Automated e-certificate upon completion.
+            Master civic participation across 3 self-paced modules (9 sessions): (1) Digital Democracy and Civic Literacy, (2) Digital Safety, Privacy, and Sri Lanka&apos;s Legal Framework, and (3) Practical Use of the E-Lanka Platform and Policy Advocacy. Automated e-certificate upon completion (≥70% final score).
           </p>
 
           <div className="flex flex-wrap items-center gap-3 text-xs pt-0.5">

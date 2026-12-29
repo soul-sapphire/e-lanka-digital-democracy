@@ -122,6 +122,14 @@ export const Footer: React.FC = () => {
                 <ExternalLink className="w-3.5 h-3.5" />
                 <span>{t('footer.officialSiteLink')}</span>
               </a>
+              <a
+                href="https://wa.me/94766459441"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-emerald-400 hover:text-emerald-300 flex items-center gap-1.5 transition-colors font-mono text-[11px]"
+              >
+                <span>Helpline / WhatsApp: +94 76 645 9441</span>
+              </a>
             </div>
             <p className="text-[11px] text-emerald-400 flex items-center gap-1 pt-1">
               <Lock className="w-3 h-3" />
@@ -186,7 +194,7 @@ export const Footer: React.FC = () => {
                 .
               </p>
               <p className="text-[11px] text-slate-500">
-                Community Solutions Lanka (CSLK) • Registered under the Voluntary Social Service Organizations Act No. 31 of 1980
+                Community Solutions Lanka (CSLK) • Registered under the Voluntary Social Service Organizations Act No. 31 of 1980 (Reg. No: හෝමා/ආයතන/07/03/ස.ලි/2026/1)
               </p>
             </div>
           </div>

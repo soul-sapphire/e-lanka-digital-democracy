@@ -14,6 +14,43 @@ const SURVEY_QUEUE_KEY = 'elanka_offline_survey_queue';
 const SIGNATURE_QUEUE_KEY = 'elanka_offline_signature_queue';
 const COLLECTOR_SESSION_KEY = 'elanka_field_champion_session';
 const LAST_SYNC_KEY = 'elanka_offline_last_sync_time';
+const IDB_NAME = 'elanka_offline_db';
+const IDB_STORE = 'offline_queues';
+
+/**
+ * Mirror offline queues into browser IndexedDB (and register Background Sync when supported)
+ * so rural mobile submissions persist reliably across signal drops and browser restarts.
+ */
+function mirrorToIndexedDB(storeKey: string, payload: unknown): void {
+  if (typeof window === 'undefined' || !('indexedDB' in window)) return;
+  try {
+    const req = window.indexedDB.open(IDB_NAME, 1);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains(IDB_STORE)) {
+        db.createObjectStore(IDB_STORE);
+      }
+    };
+    req.onsuccess = () => {
+      try {
+        const db = req.result;
+        const tx = db.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).put(payload, storeKey);
+        tx.oncomplete = () => db.close();
+      } catch {
+        // Fallback already persisted in localStorage
+      }
+    };
+    // Request Service Worker Background Sync if supported by browser
+    if ('serviceWorker' in navigator && 'SyncManager' in window) {
+      navigator.serviceWorker.ready
+        .then((reg: any) => reg.sync?.register('elanka-offline-sync'))
+        .catch(() => {});
+    }
+  } catch {
+    // Non-blocking fallback
+  }
+}
 
 export interface QueuedSubmission {
   id: string;
@@ -64,6 +101,7 @@ export class OfflineQueueManager {
     };
     queue.push(item);
     localStorage.setItem(SURVEY_QUEUE_KEY, JSON.stringify(queue));
+    mirrorToIndexedDB(SURVEY_QUEUE_KEY, queue);
     return item;
   }
 

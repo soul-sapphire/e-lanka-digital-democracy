@@ -411,13 +411,11 @@ export const FieldCollectorView: React.FC = () => {
         <button
           type="button"
           onClick={() => setActiveTab('PETITION')}
-          className={`px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all ${
-            activeTab === 'PETITION'
-              ? 'bg-lanka-gold text-slate-950 shadow-md'
-              : 'bg-slate-900 text-slate-400 hover:text-white border border-slate-800'
-          }`}
+          disabled
+          title="Paused for Step 1 (January 2027) — Volunteers must never store readable citizen data or NICs on personal phones. Opens in Step 2 (April 2027) pending specialist privacy review."
+          className="px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all bg-slate-900/50 text-slate-500 border border-slate-800/80 cursor-not-allowed opacity-70"
         >
-          Step 2 Petition Mode (April 2027)
+          🔒 Step 2 Petition Mode (Paused Until April 2027)
         </button>
 
         <button

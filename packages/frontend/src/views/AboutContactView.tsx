@@ -140,16 +140,30 @@ export const AboutContactView: React.FC = () => {
                 Colombo District, Sri Lanka
               </p>
               <p className="text-[10px] text-slate-400 pt-1">
-                Registered under the Voluntary Social Service Organizations Act No. 31 of 1980
+                Registered under the Voluntary Social Service Organizations Act No. 31 of 1980<br />
+                Reg. No: <span className="text-emerald-300 font-semibold">හෝමා/ආයතන/07/03/ස.ලි/2026/1</span>
               </p>
             </div>
 
             <div className="p-3.5 rounded-xl bg-slate-800/60 border border-slate-700/60 space-y-1">
-              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Official Email Channels</span>
+              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Official Email &amp; Helpline Channels</span>
               <div className="space-y-1 font-mono text-[11px]">
                 <div>General &amp; Media Inquiries: <strong className="text-white">info@cslk.org</strong></div>
-                <div>Data Protection Officer (Provisional): <strong className="text-emerald-400">help@cslk.org</strong></div>
-                <div>Security &amp; Vulnerability Reporting (Provisional): <strong className="text-amber-400">help@cslk.org</strong></div>
+                <div>Data Protection Officer (CSLK): <strong className="text-emerald-400">help@cslk.org</strong></div>
+                <div>Security &amp; Vulnerability Reporting: <strong className="text-amber-400">help@cslk.org</strong></div>
+                <div className="pt-1 flex items-center gap-1.5 flex-wrap">
+                  <span>Public Helpline / WhatsApp:</span>
+                  <a href="tel:+94766459441" className="text-lanka-gold hover:underline font-bold">+94 76 645 9441</a>
+                  <span className="text-slate-600">•</span>
+                  <a
+                    href="https://wa.me/94766459441"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-emerald-400 hover:underline font-semibold"
+                  >
+                    WhatsApp Chat
+                  </a>
+                </div>
               </div>
             </div>
 
@@ -174,10 +188,16 @@ export const AboutContactView: React.FC = () => {
                   <ExternalLink className="w-3.5 h-3.5" />
                   <span>LinkedIn (CSLK)</span>
                 </a>
+                <a
+                  href="https://www.instagram.com/community_solutions_lanka/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-pink-900/40 hover:bg-pink-800/50 border border-pink-700/60 text-pink-200 font-semibold text-xs transition"
+                >
+                  <ExternalLink className="w-3.5 h-3.5" />
+                  <span>Instagram (@community_solutions_lanka)</span>
+                </a>
               </div>
-              <p className="text-[11px] text-slate-400">
-                Public Helpline / WhatsApp channel will be published here once finalized by CSLK.
-              </p>
             </div>
           </div>
         </div>

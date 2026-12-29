@@ -33,7 +33,7 @@ export const PrivacyPolicyView: React.FC = () => {
           </div>
         )}
         <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-3xl">
-          The E-Lanka Digital Democracy Platform is operated by <strong className="text-white">Community Solutions Lanka (CSLK)</strong> (registered under the Voluntary Social Service Organizations Act No. 31 of 1980). This notice explains what minimal data is collected, how long it is retained, and your rights under Sri Lanka&apos;s Personal Data Protection Act (PDPA), No. 9 of 2022.
+          The E-Lanka Digital Democracy Platform is operated by <strong className="text-white">Community Solutions Lanka (CSLK)</strong> (registered under the Voluntary Social Service Organizations Act No. 31 of 1980, Reg. No: <span className="text-emerald-300 font-semibold">හෝමා/ආයතන/07/03/ස.ලි/2026/1</span>). This notice explains what minimal data is collected, how long it is retained, and your rights under Sri Lanka&apos;s Personal Data Protection Act (PDPA), No. 9 of 2022 (as amended in 2025, Gazette No. 2498/16).
         </p>
         <div className="flex flex-wrap items-center gap-3 pt-2 text-[11px] text-slate-400 font-mono">
           <span>Step 1 Launch: January 2027 (Anonymous Consultation &amp; Online Course)</span>
@@ -79,7 +79,7 @@ export const PrivacyPolicyView: React.FC = () => {
       <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 space-y-4">
         <h2 className="text-lg font-bold text-white flex items-center gap-2">
           <span className="text-lanka-gold font-mono">01.</span>
-          <span>Data Minimization &amp; 12-Month Retention Policy (PDPA Section 6)</span>
+          <span>Data Minimization (PDPA Section 7) &amp; 12-Month Retention Limit (Sections 8–9)</span>
         </h2>
         <p className="text-slate-300 leading-relaxed text-xs sm:text-sm">
           E-Lanka collects only the minimum information required for each stage of civic participation. All individual records are permanently deleted or converted into aggregate anonymous statistics within a <strong className="text-white">maximum of 12 months</strong> after the relevant consultation or petition closes.
@@ -126,21 +126,25 @@ export const PrivacyPolicyView: React.FC = () => {
           <span>Your Statutory Rights Under PDPA No. 9 of 2022</span>
         </h2>
 
+        <p className="text-xs text-slate-400 leading-relaxed">
+          Under the 2025 PDPA Amendment Act and Extraordinary Gazette No. 2498/16, Part I (core processing principles) and Part III (organizational security, DPO, and breach reporting) take effect on January 1, 2027, while Part II (formal citizen rights, Sections 13–19) awaits a future ministerial gazette. <strong className="text-slate-200">CSLK voluntarily honors all Part II citizen rights below from Day 1.</strong>
+        </p>
+
         <div className="space-y-3">
           <div className="p-4 rounded-xl bg-slate-800/60 border border-slate-700/60 space-y-1">
             <h4 className="font-bold text-white text-xs sm:text-sm flex items-center justify-between">
               <span>Section 13 — Right of Access</span>
-              <span className="text-[10px] text-emerald-400 bg-emerald-950 px-2 py-0.5 rounded border border-emerald-800">ENFORCEABLE</span>
+              <span className="text-[10px] text-emerald-400 bg-emerald-950 px-2 py-0.5 rounded border border-emerald-800">HONORED BY CSLK</span>
             </h4>
             <p className="text-xs text-slate-300 leading-relaxed">
-              Where any personal data is held, you may request access to your records via our Data Protection contact or <Link to="/profile" className="text-lanka-gold underline">My Citizen Dashboard</Link>.
+              Where any personal data is held, you may request access to your records via our Data Protection Officer email (<code className="text-emerald-300">help@cslk.org</code>) or <Link to="/profile" className="text-lanka-gold underline">My Citizen Dashboard</Link>.
             </p>
           </div>
 
           <div className="p-4 rounded-xl bg-slate-800/60 border border-slate-700/60 space-y-1">
             <h4 className="font-bold text-white text-xs sm:text-sm flex items-center justify-between">
               <span>Section 14 — Right to Withdraw Consent</span>
-              <span className="text-[10px] text-emerald-400 bg-emerald-950 px-2 py-0.5 rounded border border-emerald-800">ENFORCEABLE</span>
+              <span className="text-[10px] text-emerald-400 bg-emerald-950 px-2 py-0.5 rounded border border-emerald-800">HONORED BY CSLK</span>
             </h4>
             <p className="text-xs text-slate-300 leading-relaxed">
               Participation is completely voluntary. You may withdraw consent at any time without penalty.
@@ -172,7 +176,7 @@ export const PrivacyPolicyView: React.FC = () => {
           <li><strong>Immediate Containment:</strong> Affected systems and credentials are isolated and investigated upon detection.</li>
           <li><strong>Statutory Reporting within 72 Hours:</strong> CSLK notifies both <strong className="text-white">Sri Lanka CERT|CC (<code className="text-amber-300">cert@cert.gov.lk</code>)</strong> and the <strong className="text-white">Data Protection Authority of Sri Lanka (DPA)</strong> in accordance with PDPA Section 23.</li>
           <li><strong>Citizen Notification:</strong> Where a breach poses a significant risk to participants, affected individuals are notified promptly with clear mitigation guidance.</li>
-          <li><strong>Public Reporting Channel:</strong> Suspected vulnerabilities or incidents can be reported directly via our <Link to="/security" className="text-amber-400 underline">Security Incident Reporting page</Link> or <code className="text-amber-300">help@cslk.org</code>.</li>
+          <li><strong>Public Reporting Channel:</strong> Suspected platform vulnerabilities or incidents can be reported directly via our <Link to="/security" className="text-amber-400 underline">Security Incident Reporting page</Link> or <code className="text-amber-300">help@cslk.org</code>. <em>(For personal online harassment, OGBV, or social media scams, citizens should contact Sri Lanka CERT Hotline <strong>101</strong>, Women&apos;s Helpline <strong>1938</strong>, or Police Child &amp; Women Bureau <strong>109</strong> rather than emailing cert@cert.gov.lk.)</em></li>
         </ul>
       </div>
 
@@ -278,10 +282,11 @@ export const PrivacyPolicyView: React.FC = () => {
           For personal data inquiries, erasure requests, or PDPA compliance questions, please contact:
         </p>
         <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 font-mono text-xs space-y-1.5">
-          <div>Data Controller: <strong>Community Solutions Lanka (CSLK)</strong></div>
+          <div>Data Controller: <strong>Community Solutions Lanka (CSLK)</strong> (Reg. No: <strong>හෝමා/ආයතන/07/03/ස.ලි/2026/1</strong>)</div>
           <div>Address: <strong>No. 164/3, Panaluwa, Watareka, Padukka, Colombo District, Sri Lanka</strong></div>
-          <div>DPO &amp; Security Contact (Provisional): <strong className="text-emerald-400">help@cslk.org</strong> (General: <strong>info@cslk.org</strong>)</div>
-          <div>Breach Reporting Authorities: <strong>Sri Lanka CERT (cert@cert.gov.lk) &amp; Data Protection Authority of Sri Lanka (DPA)</strong></div>
+          <div>Data Protection Officer (CSLK) &amp; Security Email: <strong className="text-emerald-400">help@cslk.org</strong> (General: <strong>info@cslk.org</strong>)</div>
+          <div>Public Helpline / WhatsApp: <strong className="text-lanka-gold">+94 76 645 9441</strong></div>
+          <div>Institutional Breach Reporting Authorities: <strong>Sri Lanka CERT (cert@cert.gov.lk) &amp; Data Protection Authority of Sri Lanka (DPA)</strong></div>
         </div>
       </div>
     </div>
