@@ -382,12 +382,12 @@ export const CitizenSignInModal: React.FC<CitizenSignInModalProps> = ({
             </div>
             <div>
               <h3 className="text-base font-bold text-white">
-                {authMode === 'LOGIN' ? 'Citizen Sign In' : 'Register Citizen Profile'}
+                {authMode === 'LOGIN' ? t('auth.citizenSignIn') : t('auth.registerTitle')}
               </h3>
               <p className="text-[11px] text-slate-400 leading-tight">
                 {authMode === 'LOGIN'
-                  ? 'Access your democratic rights, civic profile & signed petitions'
-                  : 'Link your Sri Lankan NIC to activate 1-click petition signing'}
+                  ? t('auth.loginSubtitle')
+                  : t('auth.registerSubtitle')}
               </p>
             </div>
           </div>
@@ -400,14 +400,13 @@ export const CitizenSignInModal: React.FC<CitizenSignInModalProps> = ({
                 setAuthMode('LOGIN');
                 setError(null);
               }}
-              className={`py-2.5 px-3 min-h-[40px] rounded-lg font-semibold flex items-center justify-center gap-1.5 transition-all ${
-                authMode === 'LOGIN'
+              className={`py-2.5 px-3 min-h-[40px] rounded-lg font-semibold flex items-center justify-center gap-1.5 transition-all ${authMode === 'LOGIN'
                   ? 'bg-amber-500/20 text-lanka-gold border border-amber-500/40 shadow-sm'
                   : 'text-slate-400 hover:text-slate-200'
-              }`}
+                }`}
             >
               <KeyRound className="w-3.5 h-3.5" />
-              <span>Sign In</span>
+              <span>{t('auth.signInTab')}</span>
             </button>
             <button
               type="button"
@@ -415,14 +414,13 @@ export const CitizenSignInModal: React.FC<CitizenSignInModalProps> = ({
                 setAuthMode('REGISTER');
                 setError(null);
               }}
-              className={`py-2.5 px-3 min-h-[40px] rounded-lg font-semibold flex items-center justify-center gap-1.5 transition-all ${
-                authMode === 'REGISTER'
+              className={`py-2.5 px-3 min-h-[40px] rounded-lg font-semibold flex items-center justify-center gap-1.5 transition-all ${authMode === 'REGISTER'
                   ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shadow-sm'
                   : 'text-slate-400 hover:text-slate-200'
-              }`}
+                }`}
             >
               <UserPlus className="w-3.5 h-3.5" />
-              <span>Register (New)</span>
+              <span>{t('auth.registerTab')}</span>
             </button>
           </div>
         </div>
@@ -441,7 +439,7 @@ export const CitizenSignInModal: React.FC<CitizenSignInModalProps> = ({
           <div className="p-2.5 rounded-xl bg-slate-800/80 border border-slate-700/60 text-[11px] text-slate-300 flex items-center justify-between">
             <span className="flex items-center gap-1.5 text-lanka-gold font-medium">
               <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
-              <span>Sri Lanka PDPA No. 9 of 2022 Protected</span>
+              <span>{t('auth.pdpaProtected')}</span>
             </span>
           </div>
 
@@ -467,7 +465,7 @@ export const CitizenSignInModal: React.FC<CitizenSignInModalProps> = ({
                 <div className="flex items-center justify-between">
                   <span className="text-[11px] font-semibold text-slate-200 flex items-center gap-1.5">
                     <Fingerprint className="w-4 h-4 text-lanka-gold" />
-                    <span>Biometric Passkey Sign In</span>
+                    <span>{t('auth.biometricPasskeyTitle') || 'Biometric Passkey Sign In'}</span>
                   </span>
                   <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/20 text-lanka-gold font-mono font-medium flex items-center gap-1">
                     <ScanFace className="w-3 h-3" />
@@ -483,12 +481,12 @@ export const CitizenSignInModal: React.FC<CitizenSignInModalProps> = ({
                   {isAuthenticatingBiometrics ? (
                     <>
                       <Loader2 className="w-4 h-4 animate-spin text-slate-950" />
-                      <span>Touch Sensor or Glance at Camera...</span>
+                      <span>{t('auth.signingIn')}</span>
                     </>
                   ) : (
                     <>
                       <Fingerprint className="w-4 h-4" />
-                      <span>Sign In with {biometricDeviceName}</span>
+                      <span>{t('auth.biometricSignIn')}</span>
                     </>
                   )}
                 </button>
@@ -498,23 +496,23 @@ export const CitizenSignInModal: React.FC<CitizenSignInModalProps> = ({
                   </p>
                 )}
                 <p className="text-[10px] text-slate-400 text-center">
-                  Protected by your device hardware. No password required.
+                  {t('auth.biometricHardwareNote')}
                 </p>
               </div>
 
               <div className="relative flex py-0.5 items-center">
                 <div className="flex-grow border-t border-slate-800"></div>
-                <span className="flex-shrink mx-2 text-[10px] text-slate-500 uppercase tracking-wider font-semibold">Or with password / OTP</span>
+                <span className="flex-shrink mx-2 text-[10px] text-slate-500 uppercase tracking-wider font-semibold">{t('auth.orPasswordOtp')}</span>
                 <div className="flex-grow border-t border-slate-800"></div>
               </div>
 
               <div>
                 <label className="block font-medium text-slate-300 mb-1">
-                  Username, Email, or NIC Number *
+                  {t('auth.identifierLabel')}
                 </label>
                 <input
                   type="text"
-                  placeholder="e.g. ruu035@gmail.com or 200410805091"
+                  placeholder="e.g. citizen@example.com"
                   value={loginIdentifier}
                   onChange={(e) => setLoginIdentifier(e.target.value)}
                   className="w-full min-h-[42px] bg-slate-800 border border-slate-700 rounded-lg px-3 py-2.5 sm:py-2 text-sm sm:text-xs text-white placeholder-slate-500 focus:outline-none focus:border-lanka-gold font-mono"
@@ -525,19 +523,19 @@ export const CitizenSignInModal: React.FC<CitizenSignInModalProps> = ({
               {!isPasswordlessMode ? (
                 <div>
                   <div className="flex items-center justify-between mb-1">
-                    <label className="font-medium text-slate-300">Password *</label>
+                    <label className="font-medium text-slate-300">{t('auth.passwordLabel')}</label>
                     <button
                       type="button"
                       onClick={() => setIsPasswordlessMode(true)}
                       className="text-[10px] text-amber-400 hover:text-amber-300 hover:underline py-1"
                     >
-                      Sign in with Email OTP instead
+                      {t('auth.useEmailOtpLink')}
                     </button>
                   </div>
                   <div className="relative">
                     <input
                       type={showLoginPassword ? 'text' : 'password'}
-                      placeholder="Enter your password"
+                      placeholder={t('auth.passwordPlaceholder')}
                       value={loginPassword}
                       onChange={(e) => setLoginPassword(e.target.value)}
                       className="w-full min-h-[42px] bg-slate-800 border border-slate-700 rounded-lg px-3 py-2.5 sm:py-2 text-sm sm:text-xs text-white placeholder-slate-500 focus:outline-none focus:border-lanka-gold pr-10"
@@ -558,14 +556,14 @@ export const CitizenSignInModal: React.FC<CitizenSignInModalProps> = ({
                   <div className="flex items-center justify-between">
                     <span className="font-semibold text-white flex items-center gap-1.5">
                       <Mail className="w-4 h-4 text-lanka-gold" />
-                      <span>Passwordless Email OTP Sign In</span>
+                      <span>{t('auth.passwordlessOtpTitle')}</span>
                     </span>
                     <button
                       type="button"
                       onClick={() => setIsPasswordlessMode(false)}
                       className="text-[10px] text-slate-400 hover:text-white hover:underline py-1"
                     >
-                      Use password
+                      {t('auth.usePasswordLink')}
                     </button>
                   </div>
 
@@ -576,7 +574,7 @@ export const CitizenSignInModal: React.FC<CitizenSignInModalProps> = ({
                       disabled={isSendingOtp || !loginIdentifier.trim()}
                       className="w-full min-h-[44px] py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold rounded-lg flex items-center justify-center gap-1.5 disabled:opacity-50 text-xs"
                     >
-                      {isSendingOtp ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Send 6-Digit Email Code'}
+                      {isSendingOtp ? <Loader2 className="w-4 h-4 animate-spin" /> : t('auth.sendEmailCodeBtn')}
                     </button>
                   ) : (
                     <div className="space-y-2">
@@ -595,7 +593,7 @@ export const CitizenSignInModal: React.FC<CitizenSignInModalProps> = ({
                           disabled={isVerifyingOtp || otpCode.length !== 6 || otpVerified}
                           className="px-4 py-2 min-h-[42px] bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-lg disabled:opacity-50 text-xs"
                         >
-                          {isVerifyingOtp ? <Loader2 className="w-4 h-4 animate-spin" /> : otpVerified ? '✓ Verified' : 'Verify'}
+                          {isVerifyingOtp ? <Loader2 className="w-4 h-4 animate-spin" /> : otpVerified ? '✓' : t('auth.verifyBtn')}
                         </button>
                       </div>
                       {otpError && (
@@ -607,7 +605,7 @@ export const CitizenSignInModal: React.FC<CitizenSignInModalProps> = ({
                       {otpVerified && (
                         <p className="text-[11px] text-emerald-400 flex items-center gap-1">
                           <CheckCircle2 className="w-3.5 h-3.5" />
-                          <span>Email verified successfully. Click Sign In below.</span>
+                          <span>{t('auth.otpVerifiedBadge')}</span>
                         </p>
                       )}
                     </div>
@@ -623,7 +621,7 @@ export const CitizenSignInModal: React.FC<CitizenSignInModalProps> = ({
                     onChange={(e) => setRememberMe(e.target.checked)}
                     className="w-4 h-4 rounded border-slate-700 bg-slate-800 text-amber-500 focus:ring-0"
                   />
-                  <span>Remember this device</span>
+                  <span>{t('auth.rememberDevice')}</span>
                 </label>
               </div>
 
@@ -635,18 +633,18 @@ export const CitizenSignInModal: React.FC<CitizenSignInModalProps> = ({
                 {isSubmitting ? (
                   <>
                     <Loader2 className="w-4 h-4 animate-spin" />
-                    <span>Signing in...</span>
+                    <span>{t('auth.signingIn')}</span>
                   </>
                 ) : (
                   <>
-                    <span>Sign In to Dashboard</span>
+                    <span>{t('auth.signInBtn')}</span>
                     <ArrowRight className="w-4 h-4" />
                   </>
                 )}
               </button>
 
               <div className="pt-2 text-center text-slate-400 text-[11px]">
-                <span>New to E-Lanka? </span>
+                <span>{t('auth.newToElanka')} </span>
                 <button
                   type="button"
                   onClick={() => {
@@ -655,7 +653,7 @@ export const CitizenSignInModal: React.FC<CitizenSignInModalProps> = ({
                   }}
                   className="text-amber-400 hover:text-amber-300 font-semibold hover:underline"
                 >
-                  Create Anonymous Profile (18+) &rarr;
+                  {t('auth.createProfileLink')} &rarr;
                 </button>
               </div>
             </form>
@@ -665,18 +663,18 @@ export const CitizenSignInModal: React.FC<CitizenSignInModalProps> = ({
           {authMode === 'REGISTER' && (
             <form onSubmit={handleRegisterSubmit} className="space-y-3.5">
               <div className="p-2.5 rounded-xl bg-emerald-950/40 border border-emerald-700/50 text-[11px] text-emerald-200 leading-relaxed">
-                <strong>No Account Needed for Step 1 Consultations:</strong> You can participate in the January 2027 public consultation completely anonymously without signing up. E-Lanka <strong>never</strong> requests an NIC or identity document to verify age.
+                {t('auth.noAccountNeededNotice')}
               </div>
 
               <div>
                 <label className="block font-medium text-slate-300 mb-1.5">
-                  Select Your Age Range *
+                  {t('auth.selectAgeRangeLabel')}
                 </label>
                 <div className="grid grid-cols-3 gap-2">
                   {[
-                    { id: 'AGE_15', label: 'Age 15' },
-                    { id: 'AGE_16_17', label: 'Ages 16–17' },
-                    { id: 'AGE_18_PLUS', label: 'Age 18+' }
+                    { id: 'AGE_15', label: t('auth.age15') },
+                    { id: 'AGE_16_17', label: t('auth.age1617') },
+                    { id: 'AGE_18_PLUS', label: t('auth.age18Plus') }
                   ].map((opt) => (
                     <button
                       key={opt.id}
@@ -685,13 +683,12 @@ export const CitizenSignInModal: React.FC<CitizenSignInModalProps> = ({
                         setAgeRange(opt.id as any);
                         setError(null);
                       }}
-                      className={`py-2 px-2.5 rounded-lg border text-xs font-bold transition-all ${
-                        ageRange === opt.id
+                      className={`py-2 px-2.5 rounded-lg border text-xs font-bold transition-all ${ageRange === opt.id
                           ? opt.id === 'AGE_18_PLUS'
                             ? 'bg-emerald-600/25 border-emerald-400 text-emerald-200'
                             : 'bg-amber-500/20 border-amber-400 text-amber-200'
                           : 'bg-slate-800 border-slate-700 text-slate-300 hover:border-slate-500'
-                      }`}
+                        }`}
                     >
                       {opt.label}
                     </button>
@@ -703,10 +700,10 @@ export const CitizenSignInModal: React.FC<CitizenSignInModalProps> = ({
                 <div className="p-3.5 rounded-xl bg-amber-950/40 border border-amber-600/50 space-y-2 text-left">
                   <div className="flex items-center gap-2 text-amber-300 font-bold text-xs">
                     <ShieldAlert className="w-4 h-4 shrink-0 text-amber-400" />
-                    <span>Youth Safeguarding Notice ({ageRange === 'AGE_15' ? 'Age 15' : 'Ages 16–17'})</span>
+                    <span>{t('auth.youthSafeguardTitle')} ({ageRange === 'AGE_15' ? t('auth.age15') : t('auth.age1617')})</span>
                   </div>
                   <p className="text-[11px] text-amber-100/90 leading-relaxed">
-                    To protect participants under 18, individual accounts, petition accounts, and public profiles are not available for ages 15–17. You can take our free <strong>Online Course</strong> ({ageRange === 'AGE_15' ? 'guardian consent mandatory' : 'guardian consent recommended'}) and join anonymous <strong>Facilitated Youth Groups</strong> with zero personal names recorded.
+                    {t('auth.youthSafeguardBody')}
                   </p>
                   <button
                     type="button"
@@ -716,7 +713,7 @@ export const CitizenSignInModal: React.FC<CitizenSignInModalProps> = ({
                     }}
                     className="w-full py-2 px-3 rounded-lg bg-lanka-gold hover:bg-amber-400 text-slate-950 font-bold text-xs"
                   >
-                    Go to Online Course (Democracy Academy) &rarr;
+                    {t('auth.goToAcademyBtn')} &rarr;
                   </button>
                 </div>
               )}
@@ -725,7 +722,7 @@ export const CitizenSignInModal: React.FC<CitizenSignInModalProps> = ({
                 <>
                   <div>
                     <label className="block font-medium text-slate-300 mb-1">
-                      District *
+                      {t('auth.districtRequiredLabel')}
                     </label>
                     <select
                       value={district}
@@ -742,7 +739,7 @@ export const CitizenSignInModal: React.FC<CitizenSignInModalProps> = ({
 
                   <div>
                     <label className="block font-medium text-slate-300 mb-1">
-                      Email Address *
+                      {t('auth.emailRequiredLabel')}
                     </label>
                     <input
                       type="email"
@@ -757,12 +754,12 @@ export const CitizenSignInModal: React.FC<CitizenSignInModalProps> = ({
 
                   <div>
                     <label className="block font-medium text-slate-300 mb-1">
-                      Create Password *
+                      {t('auth.createPasswordLabel')}
                     </label>
                     <div className="relative">
                       <input
                         type={showRegisterPassword ? 'text' : 'password'}
-                        placeholder="Minimum 6 characters"
+                        placeholder={t('auth.passwordMinPlaceholder')}
                         value={registerPassword}
                         onChange={(e) => setRegisterPassword(e.target.value)}
                         className="w-full min-h-[42px] bg-slate-800 border border-slate-700 rounded-lg px-3 py-2.5 sm:py-2 text-sm sm:text-xs text-white placeholder-slate-500 focus:outline-none focus:border-lanka-gold pr-10"
@@ -790,10 +787,10 @@ export const CitizenSignInModal: React.FC<CitizenSignInModalProps> = ({
                     <div className="flex-1">
                       <span className="font-semibold text-white flex items-center gap-1.5 text-[11px]">
                         <Fingerprint className="w-3.5 h-3.5 text-emerald-400" />
-                        <span>Enable {biometricDeviceName} on this device (Optional)</span>
+                        <span>{t('auth.enableBiometricOption')}</span>
                       </span>
                       <span className="text-[10px] text-slate-400 block mt-0.5 leading-tight">
-                        Allows 1-click biometric sign-in next time on this device.
+                        {t('auth.enableBiometricHint')}
                       </span>
                     </div>
                   </label>
@@ -806,11 +803,11 @@ export const CitizenSignInModal: React.FC<CitizenSignInModalProps> = ({
                     {isSubmitting ? (
                       <>
                         <Loader2 className="w-4 h-4 animate-spin" />
-                        <span>Creating Profile...</span>
+                        <span>{t('auth.creatingProfile')}</span>
                       </>
                     ) : (
                       <>
-                        <span>Complete Registration (18+ • No NIC)</span>
+                        <span>{t('auth.completeRegistrationBtn')}</span>
                         <ArrowRight className="w-4 h-4" />
                       </>
                     )}
@@ -819,7 +816,7 @@ export const CitizenSignInModal: React.FC<CitizenSignInModalProps> = ({
               )}
 
               <div className="pt-2 text-center text-slate-400 text-[11px]">
-                <span>Already registered? </span>
+                <span>{t('auth.alreadyRegistered')} </span>
                 <button
                   type="button"
                   onClick={() => {
@@ -828,7 +825,7 @@ export const CitizenSignInModal: React.FC<CitizenSignInModalProps> = ({
                   }}
                   className="text-amber-400 hover:text-amber-300 font-semibold hover:underline"
                 >
-                  Sign In &rarr;
+                  {t('auth.signInTab')} &rarr;
                 </button>
               </div>
             </form>

@@ -1268,7 +1268,7 @@ export const AdminModerationPanel: React.FC = () => {
             </div>
           </div>
           <Link
-            to="/admin/login"
+            to="/admin/login?switch=1"
             className="text-xs text-amber-400 hover:text-amber-300 underline underline-offset-2 flex items-center gap-1 font-medium"
           >
             <Lock className="w-3 h-3" />

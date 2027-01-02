@@ -241,13 +241,13 @@ export const FieldCollectorView: React.FC = () => {
           <div className="space-y-2">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-lanka-gold/20 border border-lanka-gold/40 text-lanka-gold text-xs font-bold uppercase tracking-wider">
               <Trophy className="w-3.5 h-3.5" />
-              <span>Official CSLK Youth Champion • Offline Field Collector Mode</span>
+              <span>{t('collector.badge')}</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-              Rural Village Civic Enumeration Hub
+              {t('collector.title')}
             </h1>
             <p className="text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
-              Equipping CSLK's top 10 Youth Champions to collect 10,000+ verified petition signatures and 1,000+ policy survey responses in remote areas with zero network connectivity.
+              {t('collector.subtitle')}
             </p>
           </div>
 
@@ -259,11 +259,11 @@ export const FieldCollectorView: React.FC = () => {
                 : 'bg-amber-950/80 border-amber-700 text-amber-300'
             }`}>
               {isOnline ? <Wifi className="w-4 h-4 text-emerald-400" /> : <WifiOff className="w-4 h-4 text-amber-400" />}
-              <span>{isOnline ? 'Network Online (Ready to Sync)' : 'Ultra-Low Bandwidth Offline Active'}</span>
+              <span>{isOnline ? t('collector.networkOnline') : t('collector.networkOffline')}</span>
             </div>
 
             <div className="text-[11px] text-slate-400 font-mono">
-              Last Sync: {queueStats.lastSyncedAt ? formatSriLankanTimestamp(queueStats.lastSyncedAt) : 'Pending First Sync'}
+              {t('collector.lastSync')}: {queueStats.lastSyncedAt ? formatSriLankanTimestamp(queueStats.lastSyncedAt) : t('collector.pendingFirstSync')}
             </div>
           </div>
         </div>
@@ -272,7 +272,7 @@ export const FieldCollectorView: React.FC = () => {
         <div className="mt-6 pt-6 border-t border-slate-800 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
           <div>
             <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block mb-1">
-              Active Youth Champion:
+              {t('collector.activeChampionLabel')}
             </label>
             <select
               value={selectedChampionId}
@@ -289,7 +289,7 @@ export const FieldCollectorView: React.FC = () => {
 
           <div>
             <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block mb-1">
-              Field District:
+              {t('collector.fieldDistrictLabel')}
             </label>
             <select
               value={championDistrict}
@@ -300,7 +300,7 @@ export const FieldCollectorView: React.FC = () => {
               className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-lanka-gold font-medium"
             >
               {SRI_LANKAN_DISTRICTS.map(d => (
-                <option key={d} value={d}>{d} District</option>
+                <option key={d} value={d}>{d}</option>
               ))}
             </select>
           </div>
@@ -313,7 +313,7 @@ export const FieldCollectorView: React.FC = () => {
               className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-lanka-gold hover:bg-amber-400 text-slate-950 font-bold text-xs uppercase tracking-wider transition-all disabled:opacity-40 shadow-md"
             >
               <CloudUpload className="w-4 h-4" />
-              <span>{isSyncing ? 'Syncing...' : `Batch Sync (${queueStats.totalPending})`}</span>
+              <span>{isSyncing ? t('collector.syncing') : `${t('collector.batchSyncBtn')} (${queueStats.totalPending})`}</span>
             </button>
 
             <button
@@ -347,37 +347,37 @@ export const FieldCollectorView: React.FC = () => {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 text-white space-y-1 shadow-md">
           <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
-            Pending Petition Signatures
+            {t('collector.metricSignatures')}
           </span>
           <div className="text-2xl font-black text-lanka-gold">
             {queueStats.pendingSignatures}
           </div>
           <span className="text-[10px] text-slate-400 block">
-            Deduplicated locally by NIC blind indexing
+            {t('collector.metricSignaturesSub')}
           </span>
         </div>
 
         <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 text-white space-y-1 shadow-md">
           <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
-            Pending Policy Surveys
+            {t('collector.metricSurveys')}
           </span>
           <div className="text-2xl font-black text-sky-400">
             {queueStats.pendingSurveys}
           </div>
           <span className="text-[10px] text-slate-400 block">
-            Cached for trilingual AI synthesis
+            {t('collector.metricSurveysSub')}
           </span>
         </div>
 
         <div className="p-5 rounded-2xl bg-slate-900 border border-slate-800 text-white space-y-1 shadow-md">
           <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
-            Total Device Queue
+            {t('collector.metricTotal')}
           </span>
           <div className="text-2xl font-black text-emerald-400">
             {queueStats.totalPending}
           </div>
           <span className="text-[10px] text-slate-400 block">
-            Ready for instant batch sync upon reconnect
+            {t('collector.metricTotalSub')}
           </span>
         </div>
       </div>
@@ -393,7 +393,7 @@ export const FieldCollectorView: React.FC = () => {
               : 'bg-slate-900 text-slate-400 hover:text-white border border-slate-800'
           }`}
         >
-          ★ Primary: Citizen QR &amp; Link (Zero Device Data)
+          ★ {t('collector.tabQr')}
         </button>
 
         <button
@@ -405,7 +405,7 @@ export const FieldCollectorView: React.FC = () => {
               : 'bg-slate-900 text-slate-400 hover:text-white border border-slate-800'
           }`}
         >
-          Anonymous Offline Survey Fallback
+          {t('collector.tabSurvey')}
         </button>
 
         <button
@@ -415,7 +415,7 @@ export const FieldCollectorView: React.FC = () => {
           title="Paused for Step 1 (January 2027) — Volunteers must never store readable citizen data or NICs on personal phones. Opens in Step 2 (April 2027) pending specialist privacy review."
           className="px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all bg-slate-900/50 text-slate-500 border border-slate-800/80 cursor-not-allowed opacity-70"
         >
-          🔒 Step 2 Petition Mode (Paused Until April 2027)
+          🔒 {t('collector.tabPetitionPaused')}
         </button>
 
         <button
@@ -427,7 +427,7 @@ export const FieldCollectorView: React.FC = () => {
               : 'bg-slate-900 text-slate-400 hover:text-white border border-slate-800'
           }`}
         >
-          3. Offline Queue & Device Security ({queueStats.totalPending})
+          {t('collector.tabQueue')} ({queueStats.totalPending})
         </button>
       </div>
 
@@ -438,13 +438,13 @@ export const FieldCollectorView: React.FC = () => {
             <div className="space-y-1">
               <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-400">
                 <ShieldCheck className="w-4 h-4" />
-                <span>CSLK Field Security Protocol • Zero Citizen Data on Field Phones</span>
+                <span>{t('collector.qrProtocolBadge')}</span>
               </div>
               <h2 className="text-lg sm:text-xl font-bold text-white">
-                Share Anonymous Step 1 Consultation via QR Code or Direct Link
+                {t('collector.qrTitle')}
               </h2>
               <p className="text-xs text-slate-300 leading-relaxed max-w-2xl">
-                Field phones must never store readable citizen data. Ask participants (aged 18+) to scan this QR code or open the link directly on their own mobile phone to submit anonymous feedback.
+                {t('collector.qrDesc')}
               </p>
             </div>
           </div>
@@ -458,10 +458,10 @@ export const FieldCollectorView: React.FC = () => {
               />
               <div className="text-center">
                 <div className="font-extrabold text-xs uppercase tracking-wider text-slate-900">
-                  Scan on Citizen&apos;s Own Phone
+                  {t('collector.scanOwnPhone')}
                 </div>
                 <div className="text-[11px] text-slate-600">
-                  Anonymous Consultation • No Name or NIC Needed
+                  {t('collector.scanOwnPhoneSub')}
                 </div>
               </div>
             </div>
@@ -469,7 +469,7 @@ export const FieldCollectorView: React.FC = () => {
             <div className="space-y-4 text-xs">
               <div className="p-4 rounded-xl bg-slate-800/70 border border-slate-700 space-y-2">
                 <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                  Direct Anonymous Consultation Link
+                  {t('collector.directLinkLabel')}
                 </div>
                 <div className="font-mono text-[11px] text-emerald-300 break-all bg-slate-950 p-2.5 rounded-lg border border-slate-800">
                   {directConsultationUrl}
@@ -480,7 +480,7 @@ export const FieldCollectorView: React.FC = () => {
                     onClick={handleCopyConsultationLink}
                     className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition"
                   >
-                    {copiedQrLink ? '✓ Link Copied!' : 'Copy Direct Link'}
+                    {copiedQrLink ? `✓ ${t('collector.linkCopiedBtn')}` : t('collector.copyLinkBtn')}
                   </button>
                   <a
                     href={`https://wa.me/?text=${encodeURIComponent(`Join CSLK's Anonymous Public Consultation on Fair, Fast & Affordable Internet for Sri Lankan Youth (No name or NIC required): ${directConsultationUrl}`)}`}
@@ -488,15 +488,15 @@ export const FieldCollectorView: React.FC = () => {
                     rel="noopener noreferrer"
                     className="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-bold text-xs transition"
                   >
-                    Share via WhatsApp
+                    {t('collector.shareWhatsappBtn')}
                   </a>
                 </div>
               </div>
 
               <div className="p-4 rounded-xl bg-amber-950/30 border border-amber-700/40 text-amber-100/90 space-y-1.5">
-                <div className="font-bold text-amber-300">Youth Safeguarding Reminder (Ages 15–17):</div>
+                <div className="font-bold text-amber-300">{t('collector.youthReminderTitle')}</div>
                 <p className="leading-relaxed text-[11px]">
-                  Participants aged 15–17 must not submit individual online forms — facilitate anonymous group listening sessions (with zero personal names recorded) and invite them to the free <strong>Digital Democracy and Rights</strong> online course.
+                  {t('collector.youthReminderDesc')}
                 </p>
               </div>
             </div>
@@ -655,21 +655,21 @@ export const FieldCollectorView: React.FC = () => {
             <div>
               <h2 className="text-lg font-bold text-white flex items-center gap-2">
                 <Database className="w-5 h-5 text-sky-400" />
-                <span>Rapid Policy Survey Collector</span>
+                <span>{t('collector.surveyTitle') || 'Rapid Policy Survey Collector'}</span>
               </h2>
               <p className="text-xs text-slate-400 mt-0.5">
-                Collect citizen opinions on pending national legislative frameworks in rural communities.
+                {t('collector.surveyDesc')}
               </p>
             </div>
             <span className="text-[11px] font-mono text-sky-400 font-bold">
-              District: {championDistrict}
+              {t('dashboard.district')}: {championDistrict}
             </span>
           </div>
 
           <form onSubmit={handleSaveSurvey} className="space-y-4">
             <div>
               <label className="text-xs font-bold text-slate-300 block mb-1">
-                Policy Consultation:
+                {t('collector.policyConsultationLabel')}
               </label>
               <select
                 value={selectedPolicyId}
@@ -686,7 +686,7 @@ export const FieldCollectorView: React.FC = () => {
 
             <div>
               <label className="text-xs font-bold text-slate-300 block mb-1">
-                Citizen Opinion Stance:
+                {t('collector.opinionStanceLabel')}
               </label>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                 {['Strongly Support', 'Somewhat Support', 'Neutral / Deliberative', 'Require Amendments'].map(opt => (
@@ -708,13 +708,13 @@ export const FieldCollectorView: React.FC = () => {
 
             <div>
               <label className="text-xs font-bold text-slate-300 block mb-1">
-                Citizen Feedback / Community Concerns:
+                {t('collector.citizenFeedbackLabel')}
               </label>
               <textarea
                 rows={3}
                 value={surveyFeedback}
                 onChange={(e) => setSurveyFeedback(e.target.value)}
-                placeholder="Enter citizen's verbal remarks (Sinhala, Tamil, or English). PII is automatically scrubbed."
+                placeholder={t('collector.citizenFeedbackPlaceholder')}
                 className="w-full bg-slate-800 border border-slate-700 rounded-xl p-3 text-xs text-white focus:outline-none focus:border-lanka-gold leading-relaxed"
               />
             </div>
@@ -724,7 +724,7 @@ export const FieldCollectorView: React.FC = () => {
                 type="submit"
                 className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs uppercase tracking-wider transition-all shadow-md"
               >
-                <span>Save Survey & Next Citizen</span>
+                <span>{t('collector.saveSurveyBtn')}</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>
@@ -740,10 +740,10 @@ export const FieldCollectorView: React.FC = () => {
               <div>
                 <h3 className="text-lg font-bold text-white flex items-center gap-2">
                   <Database className="w-5 h-5 text-emerald-400" />
-                  <span>Local Device Offline Queue Ledger</span>
+                  <span>{t('collector.queueTitle')}</span>
                 </h3>
                 <p className="text-xs text-slate-400 mt-0.5">
-                  All items are held in client-side storage until an internet connection is established.
+                  {t('collector.queueDesc')}
                 </p>
               </div>
 
@@ -755,7 +755,7 @@ export const FieldCollectorView: React.FC = () => {
                   className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-wider transition-all shadow-md disabled:opacity-40"
                 >
                   <CloudUpload className="w-4 h-4" />
-                  <span>Sync Now</span>
+                  <span>{t('collector.syncNowBtn')}</span>
                 </button>
                 <button
                   type="button"
@@ -763,7 +763,7 @@ export const FieldCollectorView: React.FC = () => {
                   className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold transition-all"
                 >
                   <Download className="w-4 h-4" />
-                  <span>Export JSON</span>
+                  <span>{t('collector.exportJsonBtn')}</span>
                 </button>
               </div>
             </div>
@@ -810,7 +810,7 @@ export const FieldCollectorView: React.FC = () => {
                   {queueStats.totalPending === 0 && (
                     <tr>
                       <td colSpan={5} className="py-6 text-center text-slate-500 font-sans">
-                        No submissions in offline queue. All collected records are synced.
+                        {t('collector.queueEmpty')}
                       </td>
                     </tr>
                   )}
@@ -823,10 +823,10 @@ export const FieldCollectorView: React.FC = () => {
           <div className="p-6 rounded-3xl bg-slate-900 border border-emerald-800/50 text-white space-y-2 shadow-lg">
             <div className="flex items-center gap-2 text-emerald-400 font-bold text-sm">
               <ShieldCheck className="w-5 h-5 shrink-0" />
-              <span>Sri Lanka PDPA No. 9 of 2022 & Checkpoint Seizure Safeguard</span>
+              <span>{t('collector.seizureTitle') || 'Checkpoint Seizure Safeguard'}</span>
             </div>
             <p className="text-xs text-slate-300 leading-relaxed">
-              If this mobile device is inspected, seized, or searched at a police or military checkpoint during rural field enumeration, <strong>citizen identities cannot be compromised</strong>. All offline queue items are protected by irreversible HMAC-SHA256 salted blind indexing. Raw citizen names, National Identity Card (NIC) numbers, and phone numbers are never stored in plain text anywhere on the device.
+              {t('collector.seizureDesc')}
             </p>
           </div>
         </div>

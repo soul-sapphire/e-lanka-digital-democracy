@@ -190,10 +190,10 @@ export const CitizenDashboard: React.FC = () => {
           </div>
           <div className="space-y-2">
             <h1 className="text-xl sm:text-2xl font-extrabold text-white">
-              Citizen Sign In Required
+              {t('dashboard.signInRequiredTitle')}
             </h1>
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              Your personal Citizen Dashboard is protected and only visible after signing in. Note that <strong className="text-white">no account is required</strong> to participate in the anonymous Step 1 public consultation.
+              {t('dashboard.signInRequiredDesc')}
             </p>
           </div>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
@@ -202,13 +202,13 @@ export const CitizenDashboard: React.FC = () => {
               onClick={() => setShowLoginModal(true)}
               className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-lanka-gold hover:bg-amber-400 text-slate-950 font-bold text-xs uppercase tracking-wider transition-all"
             >
-              Sign In / Create 18+ Profile
+              {t('dashboard.signInCreateBtn')}
             </button>
             <Link
               to="/"
               className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs transition-all"
             >
-              Return to Policy Hub
+              {t('dashboard.returnPolicyHubBtn')}
             </Link>
           </div>
         </div>
@@ -232,7 +232,7 @@ export const CitizenDashboard: React.FC = () => {
       <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-10 text-white space-y-3 shadow-xl">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-800 text-xs font-semibold text-emerald-400">
           <Shield className="w-3.5 h-3.5" />
-          <span>My Citizen Dashboard</span>
+          <span>{t('dashboard.title') || 'My Citizen Dashboard'}</span>
         </div>
         <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
           {t('dashboard.profileTitle') || t('dashboard.title')}
@@ -273,7 +273,7 @@ export const CitizenDashboard: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="p-4 rounded-xl bg-slate-800/70 border border-slate-700 space-y-2">
             <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block">
-              Verified Credential
+              {t('dashboard.verifiedCredentialLabel')}
             </span>
             {verifiedEmail ? (
               <div className="flex items-center gap-2 text-xs font-mono text-emerald-300">
@@ -288,11 +288,11 @@ export const CitizenDashboard: React.FC = () => {
             ) : (
               <div className="flex items-center gap-2 text-xs font-mono text-slate-300">
                 <Shield className="w-4 h-4 text-lanka-gold shrink-0" />
-                <span>NIC Decoupled via HMAC-SHA256</span>
+                <span>{t('dashboard.identityDecoupled')}</span>
               </div>
             )}
             <div className="text-[10px] text-slate-400">
-              Verified & protected under Sri Lanka PDPA No. 9 of 2022. No raw PII exposed.
+              {t('dashboard.verifiedCredentialNote')}
             </div>
           </div>
 
@@ -340,13 +340,13 @@ export const CitizenDashboard: React.FC = () => {
             </div>
             <div>
               <h3 className="text-base font-bold text-white flex items-center gap-2">
-                <span>Biometric Passkeys & Fast Login</span>
+                <span>{t('dashboard.biometricTitle') || 'Biometric Passkeys & Fast Login'}</span>
                 <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-mono">
                   WebAuthn Standard
                 </span>
               </h3>
               <p className="text-xs text-slate-400">
-                Log in and sign civic petitions securely using your device fingerprint scanner, Face ID, or Windows Hello.
+                {t('dashboard.biometricDesc')}
               </p>
             </div>
           </div>
@@ -355,11 +355,11 @@ export const CitizenDashboard: React.FC = () => {
             {biometricsList.length > 0 ? (
               <span className="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-semibold flex items-center gap-1 border border-emerald-500/30">
                 <CheckCircle2 className="w-3.5 h-3.5" />
-                <span>Enrolled on Device</span>
+                <span>{t('dashboard.biometricEnrolled')}</span>
               </span>
             ) : (
               <span className="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-400 text-xs font-medium border border-slate-700">
-                Not Enrolled
+                {t('dashboard.biometricNotEnrolled')}
               </span>
             )}
           </div>
@@ -384,7 +384,7 @@ export const CitizenDashboard: React.FC = () => {
 
         <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
           <div className="space-y-1 text-xs">
-            <span className="text-slate-300 block font-medium">Device Authenticator:</span>
+            <span className="text-slate-300 block font-medium">{t('dashboard.deviceAuthenticator')}</span>
             <span className="text-slate-400 flex items-center gap-1.5 font-mono text-[11px]">
               <ScanFace className="w-3.5 h-3.5 text-lanka-gold" />
               <span>{detectPlatformName()}</span>
@@ -407,7 +407,7 @@ export const CitizenDashboard: React.FC = () => {
                 ) : (
                   <>
                     <Fingerprint className="w-3.5 h-3.5" />
-                    <span>Enable Fingerprint / Face ID</span>
+                    <span>{t('dashboard.enableBiometricBtn')}</span>
                   </>
                 )}
               </button>
@@ -424,14 +424,14 @@ export const CitizenDashboard: React.FC = () => {
                   ) : (
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
                   )}
-                  <span>Test Biometric Sensor</span>
+                  <span>{t('dashboard.testBiometricBtn')}</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => handleRemoveBiometrics(biometricsList[0].id)}
                   className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-red-950/40 hover:bg-red-900/60 text-red-300 font-medium text-xs border border-red-800/60 transition-all min-h-[44px] flex items-center justify-center"
                 >
-                  Remove Key
+                  {t('dashboard.removeKeyBtn')}
                 </button>
               </>
             )}
@@ -464,7 +464,7 @@ export const CitizenDashboard: React.FC = () => {
               <span>{t('dashboard.signedPetitions')}</span>
             </h3>
             <p className="text-xs text-slate-400 mt-0.5">
-              Real-time parliamentary and legislative tracker of civic petitions supported by your verified voice.
+              {t('dashboard.signedPetitionsSubtitle')}
             </p>
           </div>
           <span className="self-start sm:self-auto text-xs font-mono font-bold px-3 py-1 rounded-full bg-lanka-gold/15 text-lanka-gold border border-lanka-gold/30">
@@ -617,7 +617,7 @@ export const CitizenDashboard: React.FC = () => {
           <div className="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-6 text-white space-y-4 shadow-2xl">
             <h3 className="text-lg font-bold text-red-400 flex items-center gap-2">
               <AlertTriangle className="w-5 h-5" />
-              Delete My Account & Data Request (PDPA Section 16)
+              {t('dashboard.erasureModalTitle') || 'Delete My Account & Data'}
             </h3>
             <p className="text-xs text-slate-300 leading-relaxed">
               {t('dashboard.confirmErasure')}
@@ -625,7 +625,7 @@ export const CitizenDashboard: React.FC = () => {
 
             <div className="space-y-1 text-xs">
               <label className="block font-medium text-slate-300">
-                Verify National Identity Card (NIC) for Decoupling:
+                {t('dashboard.erasureVerifyLabel')}
               </label>
               <input
                 type="text"
@@ -641,7 +641,7 @@ export const CitizenDashboard: React.FC = () => {
                 onClick={() => setShowErasureModal(false)}
                 className="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300"
               >
-                Cancel
+                {t('auth.cancel')}
               </button>
               <button
                 type="button"
@@ -655,7 +655,7 @@ export const CitizenDashboard: React.FC = () => {
                     <span>Processing...</span>
                   </>
                 ) : (
-                  <span>Confirm Delete My Account & Data</span>
+                  <span>{t('dashboard.confirmErasureBtn')}</span>
                 )}
               </button>
             </div>

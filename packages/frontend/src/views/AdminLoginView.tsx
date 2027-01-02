@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
   Lock,
@@ -19,14 +19,18 @@ import { api, getStoredUser, setAuthToken, setStoredUser } from '../services/api
 export const AdminLoginView: React.FC = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const isSwitchRoleMode = searchParams.get('switch') === '1';
 
   // Redirect directly to Admin Portal if already authenticated as an administrator
+  // (unless the admin explicitly clicked "Switch Role / Re-authenticate")
   useEffect(() => {
+    if (isSwitchRoleMode) return;
     const existingUser = getStoredUser();
     if (existingUser && ['PANEL_MODERATOR', 'POLICY_ADMIN', 'SYSTEM_AUDITOR'].includes(existingUser.role)) {
       navigate('/admin', { replace: true });
     }
-  }, [navigate]);
+  }, [navigate, isSwitchRoleMode]);
 
   const [email, setEmail] = useState('admin@cslk.org');
   const [password, setPassword] = useState('E-LankaAdmin2026!');
